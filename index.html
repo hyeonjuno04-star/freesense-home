@@ -14,7 +14,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2316202E'/><text x='16' y='23' font-size='19' font-family='sans-serif' font-weight='700' fill='%23ffffff' text-anchor='middle'>F</text></svg>">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
-:root{--brand:#16202E;--ink:#15181E;--muted:#4F5663;--line:#E2E5EA;
+:root{--brand:#16202E;--ink:#15181E;--muted:#2F343C;--line:#E2E5EA;
   --t-title:clamp(34px,3.6vw,50px);--t-head:23px;--t-body:20px;--t-small:18px;--t-num:32px}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
@@ -171,36 +171,85 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
 .prod strong{font-size:var(--t-body);color:var(--pc)}
 @media (max-width:1000px){.prod{grid-template-columns:1fr}}
 @media (min-width:1400px){.prod{grid-template-columns:repeat(3,1fr)}.pg .in:has(.prod){max-width:1500px}}
+.chatex{position:relative;border:2px solid var(--c);border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 18px 40px rgba(20,30,50,.14)}
+.chatex .ex{left:16px;top:14px}
+.ch-top{background:#FEE500;padding:54px 20px 12px;color:#191919}
+.ch-top b{display:block;font-size:var(--t-head)}
+.ch-top small{font-size:var(--t-small);color:#4a4a2a}
+.ch-body{background:#B2C7D9;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.ch-body p{max-width:84%;padding:10px 14px;border-radius:14px;font-size:var(--t-body);line-height:1.45;margin:0}
+.ch-body .me{align-self:flex-end;background:#FEE500}
+.ch-body .bot{align-self:flex-start;background:#fff}
+.ch-body .bot em{display:block;font-style:normal;font-size:var(--t-small);font-weight:800;color:var(--c)}
+.ch-body .bot b{color:var(--c)}
+.btns{display:flex;flex-wrap:wrap;gap:7px}
+.btns span{background:#fff;border:1.5px solid var(--c);color:var(--c);font-weight:700;font-size:var(--t-small);padding:5px 13px;border-radius:99px}
+.ch-say{padding:14px 20px;font-size:var(--t-body);font-weight:600;background:var(--s);border-top:1.5px solid var(--b);line-height:1.5}
+.ch-say b{color:var(--c)}
+.webex{position:relative;border:2px solid var(--c);border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 18px 40px rgba(20,30,50,.14)}
+.webex .ex{left:16px;top:52px}
+.wb-bar{display:flex;align-items:center;gap:6px;background:#e9ecef;padding:10px 14px}
+.wb-bar i{width:11px;height:11px;border-radius:50%;background:#c4c9cf}
+.wb-bar span{margin-left:10px;flex:1;background:#fff;border-radius:99px;padding:3px 14px;font-size:var(--t-small);color:var(--muted)}
+.wb-hd{padding:48px 20px 12px;border-bottom:3px solid var(--c)}
+.wb-hd b{display:block;font-size:var(--t-head);color:var(--c);margin-bottom:6px}
+.wb-hd nav{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:var(--t-small);font-weight:700}
+.wb-hero{background:var(--c);color:#fff;padding:18px 20px}
+.wb-hero b{display:block;font-size:var(--t-head)}
+.wb-hero span{font-size:var(--t-small);opacity:.9}
+.wb-list{list-style:none;margin:0;padding:6px 20px}
+.wb-list li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:var(--t-body);font-weight:600}
+.wb-list li:last-child{border-bottom:0}
+.wb-list em{font-style:normal;flex:none;font-size:16px;font-weight:800;color:var(--c);background:var(--s);border:1.5px solid var(--b);border-radius:6px;padding:1px 8px}
+.wb-list small{margin-left:auto;flex:none;color:var(--muted);font-size:16px}
+.jb h2 small{font-size:var(--t-head);color:var(--muted);margin-left:6px}
+.when{background:var(--s);border:1.5px solid var(--b);border-radius:14px;padding:12px 18px;margin:0 0 16px}
+.when h3{font-size:var(--t-body);color:var(--c);margin:0 0 4px}
+.when ul{margin:0;padding-left:22px;font-size:var(--t-body);font-weight:600;line-height:1.6}
+.how-h{font-size:var(--t-head);color:var(--c);margin:0 0 10px}
+.how{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.how li{display:flex;gap:12px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:10px}
+.how li:last-child{border-bottom:0}
+.how i{flex:none;width:36px;height:36px;border-radius:50%;background:var(--c);color:#fff;font-style:normal;font-weight:800;font-size:20px;display:grid;place-items:center}
+.how .t{display:block;font-size:var(--t-body);font-weight:700;color:var(--ink)}
+.how .t b,.how span b{color:var(--c)}
+.how span{display:block;font-size:var(--t-small);color:var(--muted);line-height:1.5}
+.jb-side{display:flex;flex-direction:column;gap:14px}
+@media (max-width:1000px){.jb-side{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.jb-side{align-items:stretch}.jb-shot{grid-row:1/4;display:flex;flex-direction:column}.jb-shot img{flex:1;height:0;min-height:100%;aspect-ratio:auto}.jb-try{flex-direction:column;align-items:flex-start;gap:8px}}
+.jb-shot{position:relative;padding-top:14px}
+.jb-shot img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top left;border-radius:14px;border:2px solid var(--c);box-shadow:0 14px 34px rgba(20,30,50,.15)}
+.shops{margin:0;font-size:var(--t-small);font-weight:600;line-height:1.55;border:2px solid var(--b);background:var(--s);border-radius:14px;padding:10px 14px}
+.shops b{display:block;color:var(--c);font-size:var(--t-small)}
+.jb-try{display:flex;align-items:center;gap:16px;border:2px solid var(--c);border-radius:14px;padding:12px 16px}
+.jb-try img{width:96px;height:96px;flex:none}
+.jb-try b{display:block;font-size:var(--t-head);color:var(--c)}
+.jb-try span{font-size:var(--t-small);color:var(--muted)}
+.wide-qr{grid-column:1/-1}
+.in>.wide{grid-column:1/-1}
+.hd .goods a i{font-style:normal;font-size:13px;font-weight:800;color:#13722c;margin-right:4px}
+.hd .goods a.on{background:#13722c;color:#fff;border-color:#13722c}.hd .goods a.on i{color:#fff}
 </style>
 </head>
 <body>
 
 <header class="hd">
   <a class="logo" href="index.html"><i>F</i>프리쎈스 <small>freesense.kr</small></a>
-  <nav class="goods" aria-label="취급 상품 전체">
-    <a href="#p6">회사 홈페이지</a>
-    <a href="#p11">서버 올리기·주소 연결</a>
-    <a href="#p11">서버 관리</a>
-    <a href="#p7">카톡 상담 챗봇</a>
-    <a href="#p6">가게 홈페이지</a>
-    <a href="#p7">자막 홍보 쇼츠</a>
-    <a href="#p8">원격 PC 점검</a>
-    <a href="#p8">견적서·거래명세서</a>
-    <a href="#p8">발주 자동화</a>
-    <a href="#p8">주간 보고서 자동화</a>
-    <a href="#p9">곳간장부(재고)</a>
-    <a href="#p9">돈길장부(매출·지출)</a>
-    <a href="#p9">픽업장부(카톡 주문)</a>
-    <a href="#p9">단골장부(도장 적립)</a>
-    <a href="#p9">공구 포스터</a>
-    <a href="#p9">카드뉴스</a>
-    <a href="#p9">문의 자동 정리</a>
-    <a href="#p9">리뷰 답글</a>
-    <a href="#p9">셀러 통합 엑셀</a>
-    <a href="#p10">기관 홈페이지</a>
-    <a href="#p10">기관 유지관리</a>
-    <a href="#p10">조달 공고 알리미</a>
-    <a href="#p4">도메인 원가 연결</a>
+  <nav class="goods" aria-label="쪽 목록">
+    <a href="#p1"><i>1</i>회사 소개</a>
+    <a href="#p2"><i>2</i>취급 상품 23가지</a>
+    <a href="#p3"><i>3</i>상품 소개 1</a>
+    <a href="#p4"><i>4</i>상품 소개 2</a>
+    <a href="#p5"><i>5</i>약속·일하는 순서</a>
+    <a href="#p6"><i>6</i>카톡 챗봇·쇼츠</a>
+    <a href="#p7"><i>7</i>공공기관·학교</a>
+    <a href="#p8"><i>8</i>컴퓨터·업무 자동화</a>
+    <a href="#p9"><i>9</i>곳간장부(재고)</a>
+    <a href="#p10"><i>10</i>돈길장부(매출·지출)</a>
+    <a href="#p11"><i>11</i>픽업장부(카톡 주문)</a>
+    <a href="#p12"><i>12</i>단골장부(도장 적립)</a>
+    <a href="#p13"><i>13</i>하는 일 한눈에</a>
+    <a href="#p14"><i>14</i>홈페이지</a>
+    <a href="#p15"><i>15</i>서버 올리기·주소 연결</a>
   </nav>
   <a class="call" href="tel:01046825900">☎ 010-4682-5900</a>
 </header>
@@ -245,28 +294,28 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
       <div class="dom"><img src="app/img/qr-freesense.png" alt="freesense.kr QR코드"><div><b>freesense.kr</b><span>휴대폰 카메라로 찍으면<br>이 소개가 바로 열립니다</span></div></div>
     </div>
     <div class="all"><h3>취급 상품 23가지</h3><ol>
-        <li><a href="#p6" style="--tc:#13722c"><i>1</i>회사 홈페이지</a></li>
-        <li><a href="#p11" style="--tc:#667d17"><i>2</i>서버 올리기·주소 연결</a></li>
-        <li><a href="#p11" style="--tc:#667d17"><i>3</i>서버 관리</a></li>
-        <li><a href="#p7" style="--tc:#a94e14"><i>4</i>카톡 상담 챗봇</a></li>
-        <li><a href="#p6" style="--tc:#13722c"><i>5</i>가게 홈페이지</a></li>
-        <li><a href="#p7" style="--tc:#a94e14"><i>6</i>자막 홍보 쇼츠</a></li>
+        <li><a href="#p14" style="--tc:#13722c"><i>1</i>회사 홈페이지</a></li>
+        <li><a href="#p15" style="--tc:#667d17"><i>2</i>서버 올리기·주소 연결</a></li>
+        <li><a href="#p15" style="--tc:#667d17"><i>3</i>서버 관리</a></li>
+        <li><a href="#p6" style="--tc:#a94e14"><i>4</i>카톡 상담 챗봇</a></li>
+        <li><a href="#p14" style="--tc:#13722c"><i>5</i>가게 홈페이지</a></li>
+        <li><a href="#p6" style="--tc:#a94e14"><i>6</i>자막 홍보 쇼츠</a></li>
         <li><a href="#p8" style="--tc:#2d8066"><i>7</i>원격 PC 점검</a></li>
         <li><a href="#p8" style="--tc:#2d8066"><i>8</i>견적서·거래명세서</a></li>
         <li><a href="#p8" style="--tc:#2d8066"><i>9</i>발주 자동화</a></li>
         <li><a href="#p8" style="--tc:#2d8066"><i>10</i>주간 보고서 자동화</a></li>
         <li><a href="#p9" style="--tc:#7b6a24"><i>11</i>곳간장부(재고)</a></li>
-        <li><a href="#p9" style="--tc:#7b6a24"><i>12</i>돈길장부(매출·지출)</a></li>
-        <li><a href="#p9" style="--tc:#7b6a24"><i>13</i>픽업장부(카톡 주문)</a></li>
-        <li><a href="#p9" style="--tc:#7b6a24"><i>14</i>단골장부(도장 적립)</a></li>
-        <li><a href="#p9" style="--tc:#7b6a24"><i>15</i>공구 포스터</a></li>
-        <li><a href="#p9" style="--tc:#7b6a24"><i>16</i>카드뉴스</a></li>
-        <li><a href="#p9" style="--tc:#7b6a24"><i>17</i>문의 자동 정리</a></li>
-        <li><a href="#p9" style="--tc:#7b6a24"><i>18</i>리뷰 답글</a></li>
-        <li><a href="#p9" style="--tc:#7b6a24"><i>19</i>셀러 통합 엑셀</a></li>
-        <li><a href="#p10" style="--tc:#1b6b74"><i>20</i>기관 홈페이지</a></li>
-        <li><a href="#p10" style="--tc:#1b6b74"><i>21</i>기관 유지관리</a></li>
-        <li><a href="#p10" style="--tc:#1b6b74"><i>22</i>조달 공고 알리미</a></li>
+        <li><a href="#p10" style="--tc:#7b6a24"><i>12</i>돈길장부(매출·지출)</a></li>
+        <li><a href="#p11" style="--tc:#7b6a24"><i>13</i>픽업장부(카톡 주문)</a></li>
+        <li><a href="#p12" style="--tc:#7b6a24"><i>14</i>단골장부(도장 적립)</a></li>
+        <li><a href="#p4" style="--tc:#7b6a24"><i>15</i>공구 포스터</a></li>
+        <li><a href="#p4" style="--tc:#7b6a24"><i>16</i>카드뉴스</a></li>
+        <li><a href="#p4" style="--tc:#7b6a24"><i>17</i>문의 자동 정리</a></li>
+        <li><a href="#p4" style="--tc:#7b6a24"><i>18</i>리뷰 답글</a></li>
+        <li><a href="#p4" style="--tc:#7b6a24"><i>19</i>셀러 통합 엑셀</a></li>
+        <li><a href="#p7" style="--tc:#1b6b74"><i>20</i>기관 홈페이지</a></li>
+        <li><a href="#p7" style="--tc:#1b6b74"><i>21</i>기관 유지관리</a></li>
+        <li><a href="#p4" style="--tc:#1b6b74"><i>22</i>조달 공고 알리미</a></li>
         <li><a href="#p4" style="--tc:#667d17"><i>23</i>도메인 원가 연결</a></li>
       </ol></div>
   </div>
@@ -340,27 +389,6 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
     </div>
   </div>
 </section>
-<section class="pg" style="--c:#13722c;--b:#b8d5c0;--s:#eef5f0" aria-label="5 / 10 홈페이지">
-  <div class="in">
-    <div>
-      <span class="no">홈페이지</span>
-      <h2>홈페이지 만들기</h2>
-      <p class="one">이름을 검색하면 우리 홈페이지가 내 주소로 나옵니다.</p>
-      <ul class="chips"><li>휴대폰 맞춤</li><li>전화·길찾기·카톡 버튼</li><li>내 주소(도메인)</li><li>서버 1년</li><li>검색 등록</li></ul>
-      <div class="price">
-        <div><span>3페이지<small>메인·소개·오시는 길 · 수정 2회</small></span><b>15<i>만 원</i></b></div>
-        <div><span>5페이지<small>+ 메뉴·가격·사진 · 수정 3회</small></span><b>25<i>만 원</i></b></div>
-        <div><span>8페이지<small>+ 후기·문의 알림·쇼츠 1편 · 수정 5회</small></span><b>35<i>만 원</i></b></div>
-        <div class="opt"><span>관리 (선택)<small>사진·글 교체 · 1년 미리 내면 10만 원</small></span><b>월 1<i>만 원</i></b></div>
-      </div>
-      <p class="vat">부가세 포함</p>
-    </div>
-    <div class="pics mix"><span class="ex">예시 · 칫솔 회사 8페이지</span>
-      <a href="https://360efons.com/" target="_blank" rel="noopener"><img class="pc" src="app/img/360-pc.jpg" alt="회사 홈페이지 예시"></a>
-      <a href="https://hyeonjuno04-star.github.io/homepage-samples/cafe.html" target="_blank" rel="noopener"><img class="ph" src="app/img/w/cafe.jpg" alt="카페 홈페이지 예시"></a>
-    </div>
-  </div>
-</section>
 <section class="pg" style="--c:#a94e14;--b:#e5cab8;--s:#f9f3ef" aria-label="6 / 10 카톡 챗봇과 쇼츠">
   <div class="in">
     <div>
@@ -376,9 +404,44 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
       </div>
       <p class="vat">부가세 포함 · 5일 안에 완성</p>
     </div>
-    <div class="pics"><span class="ex">예시</span>
-      <a href="samples/hair-bot.html"><img class="ph" src="app/img/w/smp-hair-bot.jpg" alt="카톡 상담 챗봇 예시"></a>
-      <a href="samples/bakery-shorts.html"><img class="ph" src="app/img/w/smp-bakery-shorts.jpg" alt="홍보 쇼츠 예시"></a>
+    <div class="chatex"><span class="ex">예시 · 미용실 카톡 챗봇</span>
+      <div class="ch-top"><b>OO헤어 카카오톡 채널</b><small>밤 11시 20분, 사장님은 쉬는 시간</small></div>
+      <div class="ch-body">
+        <p class="me">내일 오후에 펌 예약 돼요?</p>
+        <p class="bot"><em>챗봇</em>네, 내일 오후 <b>2시</b>와 <b>4시</b>에 자리가 있어요. 원하시는 시간을 눌러 주세요.</p>
+        <div class="btns"><span>2시 예약</span><span>4시 예약</span><span>가격 보기</span></div>
+        <p class="me">펌은 얼마예요?</p>
+        <p class="bot"><em>챗봇</em>일반 펌 <b>6만 원</b>, 셋팅 펌 <b>9만 원</b>이에요. 머리가 길면 1만 원 더해요.</p>
+      </div>
+      <p class="ch-say">손님이 카톡으로 물으면, 사장님 대신 <b>챗봇이 바로 답</b>합니다.<br>모르는 질문만 사장님 휴대폰으로 넘어갑니다.</p>
+    </div>
+  </div>
+</section>
+<section class="pg" style="--c:#1b6b74;--b:#bbd3d5;--s:#eff5f5" aria-label="9 / 10 공공기관·학교">
+  <div class="in">
+    <div>
+      <span class="no">공공기관·학교</span>
+      <h2>공공기관·학교 상품</h2>
+      <p class="one">기관 홈페이지부터 1년 관리까지, 연간 계약으로 맡습니다.</p>
+      <ul class="chips"><li>여성기업</li><li>장애인기업</li><li>창업기업</li><li>SW사업자</li><li>나라장터·학교장터</li></ul>
+      <div class="price">
+        <div><span>기관 홈페이지<small>휴대폰 맞춤 5페이지 + 첫 달 관리</small></span><b>89<i>만 원</i></b></div>
+        <div><span>상담 챗봇<small>기본 19만 원 · 확장 59만 원</small></span><b>19<i>만 원~</i></b></div>
+        <div><span>홈페이지·서버 유지관리<small>1개 사이트 · 연간 계약</small></span><b>264<i>만 원</i></b></div>
+        <div><span>PC 원격 점검<small>PC 10대 · 연간 계약</small></span><b>264<i>만 원</i></b></div>
+      </div>
+      <p class="vat">부가세 포함 · 수의계약 가능</p>
+    </div>
+    <div class="webex"><span class="ex">예시 · 동 행정복지센터 홈페이지</span>
+      <div class="wb-bar"><i></i><i></i><i></i><span>oo-dong.go.kr</span></div>
+      <div class="wb-hd"><b>OO동 행정복지센터</b><nav><span>공지사항</span><span>민원 안내</span><span>프로그램 신청</span><span>오시는 길</span></nav></div>
+      <div class="wb-hero"><b>주민 여러분, 반갑습니다</b><span>평일 09:00~18:00 · ☎ 032-000-0000</span></div>
+      <ul class="wb-list">
+        <li><em>공지</em>12월 주민자치 프로그램 수강생 모집<small>12-01</small></li>
+        <li><em>민원</em>전입신고 준비 서류 안내<small>11-28</small></li>
+        <li><em>행사</em>김장 나눔 행사 자원봉사자 모집<small>11-25</small></li>
+      </ul>
+      <p class="ch-say">기관 홈페이지를 <b>휴대폰·PC 맞춤</b>으로 만들고,<br>공지 올리기·서버 관리를 <b>1년 동안</b> 맡습니다.</p>
     </div>
   </div>
 </section>
@@ -406,55 +469,117 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
           <div><span>확장<small>+ 쿠팡 주문 수집 · 자료 2종 합치기</small></span><b>32<i>만 원</i></b></div>
           <div><span>완성<small>+ 발주 사이트 올리기 · 주간+월간 보고서</small></span><b>59<i>만 원</i></b></div>
         </div>
-        <div class="thumb"><img src="app/img/w/smp-mall-order.jpg" alt="발주 자동화 예시"><img src="app/img/w/smp-agency-report.jpg" alt="주간 보고서 예시"></div>
       </div>
     </div>
   </div>
 </section>
-<section class="pg" style="--c:#7b6a24;--b:#d7d2bd;--s:#f6f5f0" aria-label="8 / 10 사장님 장부 앱">
+<section class="pg jb" style="--c:#5f7a1c;--b:#cfd9b4;--s:#f3f6ec" aria-label="곳간장부">
   <div class="in">
     <div>
-      <span class="no">사장님 장부 앱</span>
-      <h2>사장님 장부 4가지</h2>
-      <p class="one">휴대폰에 앱으로 깔아 두고 가게에서 바로 씁니다.</p>
-      <p class="txt">재고, 매출·지출, 카톡 주문 픽업, 단골 도장까지. 지금 눌러서 무료로 써 보세요. 우리 가게 품목·메뉴로 맞춰 드립니다.</p>
-      <div class="tools">
-        <a href="https://app.m2g.kr/tools/check/home.html" target="_blank" rel="noopener">📲 앱 설치</a>
-        <a href="https://app.m2g.kr/tools/check/poster.html" target="_blank" rel="noopener">공구 포스터</a>
-        <a href="https://app.m2g.kr/tools/check/index.html" target="_blank" rel="noopener">가게 진단표</a>
-        <a href="https://app.m2g.kr/tools/inbox/#demo" target="_blank" rel="noopener">문의 자동 정리</a>
-        <a href="https://app.m2g.kr/tools/review/#demo" target="_blank" rel="noopener">리뷰 답글</a>
-        <a href="https://app.m2g.kr/tools/cards/#demo" target="_blank" rel="noopener">카드뉴스</a>
-        <a href="https://app.m2g.kr/tools/seller/" target="_blank" rel="noopener">셀러 통합 엑셀</a>
-      </div>
-      <div class="price"><div><span>우리 가게에 맞게 고치기<small>가게 이름·품목·메뉴 넣어 드림</small></span><b>3<i>만 원</i></b></div></div>
+      <span class="no">사장님 장부 · 곳간장부</span>
+      <h2>🌾 곳간장부 <small>재고</small></h2>
+      <p class="one">물건이 몇 개 남았는지, 세지 않아도 휴대폰에 바로 나옵니다.</p>
+      <div class="when"><h3>이럴 때 씁니다</h3><ul><li>물건이 몇 개 남았는지 매번 세기 힘들 때</li><li>모자란 걸 늦게 알아서 주문을 놓칠 때</li></ul></div>
+      <h3 class="how-h">쓰는 순서</h3>
+      <ol class="how"><li><i>1</i><div><b class="t"><b>「+ 품목 추가」</b>로 물건을 적어요</b><span>이름·분류·단위·단가, 지금 있는 수(<b>시작 재고</b>), 이 밑으로 떨어지면 안 되는 수(<b>안전 재고</b>)</span></div></li><li><i>2</i><div><b class="t">물건이 들어오면 <b>「+ 입출고 적기」 → 입고</b></b><span>수량만 넣고 저장</span></div></li><li><i>3</i><div><b class="t">팔리거나 쓰면 같은 곳에서 <b>출고</b></b><span>현재 재고가 저절로 줄어요</span></div></li><li><i>4</i><div><b class="t">첫 화면 <b>「품목 재고」</b>에서 확인</b><span>모자란 품목이 숫자로 뜨고, <b>「모자란 것만」</b>을 누르면 주문할 것만 보여요</span></div></li><li><i>5</i><div><b class="t"><b>「날짜별 입출고」</b>에서 날마다 보기</b><span>최근 14일 막대를 누르면 그날 기록이 나와요</span></div></li><li><i>6</i><div><b class="t"><b>「저장·내보내기」</b></b><span>가게 열쇠를 만들면 폰과 가게 컴퓨터에 같은 장부가 보여요. 엑셀로도 받아요</span></div></li></ol>
     </div>
-    <div class="quad">
-      <a href="https://app.m2g.kr/tools/check/stock.html" target="_blank" rel="noopener"><img src="app/img/w/jb-stock.jpg" alt="곳간장부"><b>곳간장부<small>재고</small></b></a>
-      <a href="https://app.m2g.kr/tools/check/money.html" target="_blank" rel="noopener"><img src="app/img/w/jb-money.jpg" alt="돈길장부"><b>돈길장부<small>매출·지출</small></b></a>
-      <a href="https://app.m2g.kr/tools/check/pickup.html" target="_blank" rel="noopener"><img src="app/img/w/jb-pickup.jpg" alt="픽업장부"><b>픽업장부<small>카톡 주문</small></b></a>
-      <a href="https://app.m2g.kr/tools/check/stamp.html" target="_blank" rel="noopener"><img src="app/img/w/jb-stamp.jpg" alt="단골장부"><b>단골장부<small>도장 적립</small></b></a>
+    <div class="jb-side">
+      <div class="jb-shot"><span class="ex">예시 화면</span><img src="app/img/w/jb-stock.jpg" alt="곳간장부 화면 예시"></div>
+      <p class="shops"><b>이런 가게에 좋아요</b>식재료를 쓰는 식당·카페·반찬가게, 소모품이 많은 사무실·학원, 물건을 쌓아 두고 파는 작은 쇼핑몰. 공책이나 엑셀에 재고를 적던 곳이면 바로 바꿔 쓸 수 있어요.</p>
+      <div class="jb-try"><img src="app/img/qr-stock.png" alt="곳간장부 QR코드"><div><b>무료로 써 보기</b><span>휴대폰 카메라로 찍으면<br>프리쎈스 freesense.kr에서 바로 열려요</span></div></div>
+      <div class="price"><div><span>우리 가게에 맞게 고치기<small>가게 이름을 넣고, 품목·메뉴·항목을 우리 가게 것으로 미리 채워 드립니다. 휴대폰에 앱으로 깔아 드리고, 처음 쓰는 법도 알려 드려요.</small></span><b>3<i>만 원</i></b></div></div>
     </div>
   </div>
 </section>
-<section class="pg" style="--c:#1b6b74;--b:#bbd3d5;--s:#eff5f5" aria-label="9 / 10 공공기관·학교">
+<section class="pg jb" style="--c:#2a5ea8;--b:#bccbe3;--s:#eef2f9" aria-label="돈길장부">
   <div class="in">
     <div>
-      <span class="no">공공기관·학교</span>
-      <h2>공공기관·학교 상품</h2>
-      <p class="one">기관 홈페이지부터 1년 관리까지, 연간 계약으로 맡습니다.</p>
-      <ul class="chips"><li>여성기업</li><li>장애인기업</li><li>창업기업</li><li>SW사업자</li><li>나라장터·학교장터</li></ul>
+      <span class="no">사장님 장부 · 돈길장부</span>
+      <h2>💰 돈길장부 <small>매출·지출</small></h2>
+      <p class="one">이 달에 얼마 들어오고 얼마 나갔는지, 한 장에 나옵니다.</p>
+      <div class="when"><h3>이럴 때 씁니다</h3><ul><li>이 달에 얼마 벌고 얼마 썼는지 모를 때</li><li>세금 신고 때 영수증 찾느라 힘들 때</li></ul></div>
+      <h3 class="how-h">쓰는 순서</h3>
+      <ol class="how"><li><i>1</i><div><b class="t">돈이 들어오면 <b>「+ 들어온 돈」</b></b><span>날짜·항목(카드 매출 등)·거래처·금액·결제(카드·현금·이체)</span></div></li><li><i>2</i><div><b class="t">돈이 나가면 <b>「+ 나간 돈」</b></b><span><b>증빙</b>(세금계산서·카드 영수증·없음)도 골라 둬요</span></div></li><li><i>3</i><div><b class="t">위 네 칸은 저절로 계산</b><span><b>들어온 돈 · 나간 돈 · 남은 돈 · 증빙 없는 지출</b></span></div></li><li><i>4</i><div><b class="t"><b>「◀ 전달 · 다음달 ▶」</b>로 달 넘기기</b><span>칸 안 글씨를 바로 고치면 그대로 저장돼요</span></div></li><li><i>5</i><div><b class="t"><b>「한눈에 보기」</b></b><span>최근 12달 막대, 항목별로 나간 돈, 많이 거래한 곳</span></div></li><li><i>6</i><div><b class="t">세금 신고 때 <b>「이 달 장부 엑셀로 받기」</b></b><span>받은 파일을 세무사에게 그대로 보내요</span></div></li></ol>
+    </div>
+    <div class="jb-side">
+      <div class="jb-shot"><span class="ex">예시 화면</span><img src="app/img/w/jb-money.jpg" alt="돈길장부 화면 예시"></div>
+      <p class="shops"><b>이런 가게에 좋아요</b>매출 장부를 따로 안 쓰는 동네 가게, 1인 회사·프리랜서, 영수증을 상자에 모아 두는 곳. 세금 신고 때 세무사에게 넘길 자료가 필요한 곳이면 다 좋아요.</p>
+      <div class="jb-try"><img src="app/img/qr-money.png" alt="돈길장부 QR코드"><div><b>무료로 써 보기</b><span>휴대폰 카메라로 찍으면<br>프리쎈스 freesense.kr에서 바로 열려요</span></div></div>
+      <div class="price"><div><span>우리 가게에 맞게 고치기<small>가게 이름을 넣고, 품목·메뉴·항목을 우리 가게 것으로 미리 채워 드립니다. 휴대폰에 앱으로 깔아 드리고, 처음 쓰는 법도 알려 드려요.</small></span><b>3<i>만 원</i></b></div></div>
+    </div>
+  </div>
+</section>
+<section class="pg jb" style="--c:#2f7d3a;--b:#bcd8c0;--s:#eff6f0" aria-label="픽업장부">
+  <div class="in">
+    <div>
+      <span class="no">사장님 장부 · 픽업장부</span>
+      <h2>🛒 픽업장부 <small>카톡 주문</small></h2>
+      <p class="one">단톡방으로 받은 주문, 누가 언제 찾으러 오는지 한눈에 봅니다.</p>
+      <div class="when"><h3>이럴 때 씁니다</h3><ul><li>카톡·단톡방으로 공동구매 주문을 받을 때</li><li>누가 뭘 언제 찾으러 오는지 헷갈릴 때</li></ul></div>
+      <h3 class="how-h">쓰는 순서</h3>
+      <ol class="how"><li><i>1</i><div><b class="t">카톡에 주문이 오면 <b>「+ 주문 적기」</b></b><span>손님 이름·<b>휴대폰 뒷자리</b>·물건·수량·회원가·<b>찾으러 오는 날</b></span></div></li><li><i>2</i><div><b class="t">금액은 저절로</b><span>수량 × 회원가</span></div></li><li><i>3</i><div><b class="t">상태를 누를 때마다 다음 단계로</b><span><b>준비중 → 빼놓음 → 찾아감</b></span></div></li><li><i>4</i><div><b class="t">위에서 골라 보기</b><span><b>오늘 찾으러 옴 · 내일 찾으러 옴 · 날짜 지났는데 안 찾아감</b></span></div></li><li><i>5</i><div><b class="t">손님이 오면 뒷자리로 찾기</b><span>건네고 <b>「찾아감」</b>으로 바꿔요</span></div></li><li><i>6</i><div><b class="t"><b>「엑셀로 받기」</b></b><span>한 달 주문을 파일로 남겨요</span></div></li></ol>
+    </div>
+    <div class="jb-side">
+      <div class="jb-shot"><span class="ex">예시 화면</span><img src="app/img/w/jb-pickup.jpg" alt="픽업장부 화면 예시"></div>
+      <p class="shops"><b>이런 가게에 좋아요</b>반찬가게·정육점·과일가게·떡집, 아파트 단톡방 공동구매처럼 미리 주문받고 날짜 맞춰 내주는 곳. 주문을 공책이나 카톡 대화창으로만 챙기던 곳에 좋아요.</p>
+      <div class="jb-try"><img src="app/img/qr-pickup.png" alt="픽업장부 QR코드"><div><b>무료로 써 보기</b><span>휴대폰 카메라로 찍으면<br>프리쎈스 freesense.kr에서 바로 열려요</span></div></div>
+      <div class="price"><div><span>우리 가게에 맞게 고치기<small>가게 이름을 넣고, 품목·메뉴·항목을 우리 가게 것으로 미리 채워 드립니다. 휴대폰에 앱으로 깔아 드리고, 처음 쓰는 법도 알려 드려요.</small></span><b>3<i>만 원</i></b></div></div>
+    </div>
+  </div>
+</section>
+<section class="pg jb" style="--c:#8a2d52;--b:#dcbcc9;--s:#f8eff3" aria-label="단골장부">
+  <div class="in">
+    <div>
+      <span class="no">사장님 장부 · 단골장부</span>
+      <h2>⭐ 단골장부 <small>도장 적립</small></h2>
+      <p class="one">종이 쿠폰 없이, 휴대폰 뒷자리 4개로 도장을 찍어 줍니다.</p>
+      <div class="when"><h3>이럴 때 씁니다</h3><ul><li>손님이 종이 쿠폰을 자꾸 잃어버릴 때</li><li>한동안 안 오는 단골을 챙기고 싶을 때</li></ul></div>
+      <h3 class="how-h">쓰는 순서</h3>
+      <ol class="how"><li><i>1</i><div><b class="t">처음 한 번 <b>「설정」</b></b><span><b>도장 몇 개에 선물</b>(예: 10개에 커피 1잔), <b>안 온 손님 기준</b>(예: 30일)</span></div></li><li><i>2</i><div><b class="t"><b>「계산대」</b>에 손님 휴대폰 <b>뒷자리 4개</b></b><span>회원이면 도장 1개, 처음이면 바로 가입돼요</span></div></li><li><i>3</i><div><b class="t">하루에 도장 1개</b><span>몇 개를 사도 1개. 같은 날 두 번 누르면 한 번 더 물어봐요</span></div></li><li><i>4</i><div><b class="t">도장이 다 차면 <b>「선물 받을 손님」</b>에 떠요</b><span>선물을 드리고 기록해요</span></div></li><li><i>5</i><div><b class="t"><b>「회원 명단」</b>의 주황색 줄</b><span>한 달 넘게 안 온 손님이에요. 카톡으로 안부를 보내요</span></div></li><li><i>6</i><div><b class="t"><b>「엑셀로 받기」</b></b><span>회원 명단·도장 기록을 파일로 받아요</span></div></li></ol>
+    </div>
+    <div class="jb-side">
+      <div class="jb-shot"><span class="ex">예시 화면</span><img src="app/img/w/jb-stamp.jpg" alt="단골장부 화면 예시"></div>
+      <p class="shops"><b>이런 가게에 좋아요</b>카페·미용실·빵집·세탁소·네일숍·분식집처럼 손님이 자주 다시 오는 가게. 종이 쿠폰에 도장을 찍어 주던 곳이면 그대로 바꿔 쓰면 돼요.</p>
+      <div class="jb-try"><img src="app/img/qr-stamp.png" alt="단골장부 QR코드"><div><b>무료로 써 보기</b><span>휴대폰 카메라로 찍으면<br>프리쎈스 freesense.kr에서 바로 열려요</span></div></div>
+      <div class="price"><div><span>우리 가게에 맞게 고치기<small>가게 이름을 넣고, 품목·메뉴·항목을 우리 가게 것으로 미리 채워 드립니다. 휴대폰에 앱으로 깔아 드리고, 처음 쓰는 법도 알려 드려요.</small></span><b>3<i>만 원</i></b></div></div>
+    </div>
+  </div>
+</section>
+<section class="pg" style="--c:#318122;--b:#c1d9bd;--s:#f1f6f0" aria-label="하는 일 한눈에">
+  <div class="in">
+    <div class="wide">
+      <span class="no">하는 일 한눈에</span>
+      <h2>이런 일을 맡습니다</h2>
+    </div>
+    <div class="work">
+      <a href="#p14" style="--wc:#13722c"><span class="ic">🏠</span><b>홈페이지</b><span>가게·회사 홈페이지를 만들고 내 주소(도메인)까지 연결. 도메인이 필요하면 연결까지 원가에 해 드립니다</span><strong>15만 원부터 ›</strong></a>
+      <a href="#p6" style="--wc:#a94e14"><span class="ic">💬</span><b>카톡 챗봇·쇼츠</b><span>밤에도 답하는 카톡 상담, 가게 홍보 쇼츠 5편</span><strong>19만 원부터 ›</strong></a>
+      <a href="#p8" style="--wc:#2d8066"><span class="ic">🖥️</span><b>컴퓨터 지킴이</b><span>방문 없이 원격 점검해 드립니다</span><strong>7만 원부터 ›</strong></a>
+      <a href="#p8" style="--wc:#2d8066"><span class="ic">⚙️</span><b>업무 자동화</b><span>발주 엑셀 나누기, 주간 보고서 자동</span><strong>13만 원부터 ›</strong></a>
+      <a href="#p9" style="--wc:#7b6a24"><span class="ic">📒</span><b>사장님 장부 앱</b><span>재고·매출·픽업·단골 장부를 한눈에 보실 수 있어요</span><strong>3만 원부터 ›</strong></a>
+      <a href="#p7" style="--wc:#1b6b74"><span class="ic">🏛️</span><b>공공기관·학교</b><span>기관 홈페이지, 연간 유지관리, 원격 관리</span><strong>89만 원부터 ›</strong></a>
+    </div>
+    <div class="dom wide-qr"><img src="app/img/qr-freesense.png" alt="freesense.kr QR코드"><div><b>freesense.kr</b><span>QR 찍으시면 홈페이지가 연결됩니다</span></div></div>
+  </div>
+</section>
+<section class="pg" style="--c:#13722c;--b:#b8d5c0;--s:#eef5f0" aria-label="5 / 10 홈페이지">
+  <div class="in">
+    <div>
+      <span class="no">홈페이지</span>
+      <h2>홈페이지 만들기</h2>
+      <p class="one">이름을 검색하면 우리 홈페이지가 내 주소로 나옵니다.</p>
+      <ul class="chips"><li>휴대폰 맞춤</li><li>전화·길찾기·카톡 버튼</li><li>내 주소(도메인)</li><li>서버 1년</li><li>검색 등록</li></ul>
       <div class="price">
-        <div><span>기관 홈페이지<small>휴대폰 맞춤 5페이지 + 첫 달 관리</small></span><b>89<i>만 원</i></b></div>
-        <div><span>상담 챗봇<small>기본 19만 원 · 확장 59만 원</small></span><b>19<i>만 원~</i></b></div>
-        <div><span>홈페이지·서버 유지관리<small>1개 사이트 · 연간 계약</small></span><b>264<i>만 원</i></b></div>
-        <div><span>PC 원격 점검<small>PC 10대 · 연간 계약</small></span><b>264<i>만 원</i></b></div>
+        <div><span>3페이지<small>메인·소개·오시는 길 · 수정 2회</small></span><b>15<i>만 원</i></b></div>
+        <div><span>5페이지<small>+ 메뉴·가격·사진 · 수정 3회</small></span><b>25<i>만 원</i></b></div>
+        <div><span>8페이지<small>+ 후기·문의 알림·쇼츠 1편 · 수정 5회</small></span><b>35<i>만 원</i></b></div>
+        <div class="opt"><span>관리 (선택)<small>사진·글 교체 · 1년 미리 내면 10만 원</small></span><b>월 1<i>만 원</i></b></div>
       </div>
-      <p class="vat">부가세 포함 · 수의계약 가능</p>
+      <p class="vat">부가세 포함</p>
     </div>
-    <div class="pics"><span class="ex">예시</span>
-      <a href="https://app.m2g.kr/chatbot" target="_blank" rel="noopener"><img class="ph" src="app/img/w/chatbot.jpg" alt="상담 챗봇 예시"></a>
-      <a href="https://app.m2g.kr/office/alimi" target="_blank" rel="noopener"><img class="ph" src="app/img/w/alimi.jpg" alt="공고 알리미 화면"></a>
+    <div class="pics mix"><span class="ex">예시 · 학원 홈페이지</span>
+      <a href="https://hyeonjuno04-star.github.io/homepage-samples/academy.html" target="_blank" rel="noopener"><img class="pc" src="app/img/w/pc-academy.jpg" alt="학원 홈페이지 예시"></a>
+      <a href="https://hyeonjuno04-star.github.io/homepage-samples/cafe.html" target="_blank" rel="noopener"><img class="ph" src="app/img/w/cafe.jpg" alt="카페 홈페이지 예시"></a>
     </div>
   </div>
 </section>
@@ -499,13 +624,13 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
 
 <script>
 (function(){
-var NAMES=["1 / 11","2 / 11","3 / 11","4 / 11","5 / 11","6 / 11","7 / 11","8 / 11","9 / 11","10 / 11","11 / 11"];
+var NAMES=[];(function(){var c=document.getElementById("pages").children.length;for(var q=1;q<=c;q++)NAMES.push(q+" / "+c)})();
 var wrap=document.getElementById('pages'),pg=wrap.children,n=pg.length,i=0,
     cnt=document.querySelector('.cnt b'),L=document.querySelector('.side.l'),R=document.querySelector('.side.r'),lock=0;
 function show(k){
   i=Math.max(0,Math.min(n-1,k));
   wrap.style.transform='translateX('+(-100*i)+'%)';
-  cnt.textContent=NAMES[i];cnt.parentNode.hidden=!NAMES[i];L.disabled=i===0;R.disabled=i===n-1;
+  cnt.textContent=NAMES[i];document.querySelectorAll('.hd .goods a').forEach(function(a,k){a.classList.toggle('on',k===i);if(k===i){var g=a.parentNode;var r=a.getBoundingClientRect(),q=g.getBoundingClientRect();g.scrollLeft+=r.left-q.left-(q.width-r.width)/2}});cnt.parentNode.hidden=!NAMES[i];L.disabled=i===0;R.disabled=i===n-1;
   pg[i].scrollTop=0;
   try{history.replaceState(null,'','#p'+(i+1))}catch(e){}
 }
