@@ -28,10 +28,10 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
 .hd nav{display:flex;align-items:center;gap:18px;font-size:var(--t-small)}
 .hd nav a{text-decoration:none;color:var(--muted);white-space:nowrap}
 .hd .call{background:var(--brand);color:#fff;padding:7px 13px;border-radius:9px;font-weight:700}
-.deck{position:relative;height:calc(100vh - 58px);height:calc(100dvh - 58px);overflow:hidden;overflow:clip}
+.deck{position:relative;height:calc(100vh - 58px - var(--fh));height:calc(100dvh - 58px - var(--fh));overflow:hidden;overflow:clip}
 .pages{display:flex;height:100%;transition:transform .45s ease;will-change:transform}
 .pg{flex:0 0 100%;width:100%;height:100%;overflow-y:auto;background:#fff;border-top:8px solid var(--c,#16202E);padding:28px 96px 96px}
-.in{max-width:1220px;margin:0 auto;min-height:calc(100% - 150px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center}
+.in{max-width:1220px;margin:0 auto;min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center}
 .no{display:inline-block;font-weight:800;font-size:var(--t-small);color:#fff;background:var(--c);padding:5px 12px;border-radius:99px;margin-bottom:12px}
 .pg h1,.pg h2{font-size:var(--t-title);line-height:1.2;margin:0 0 14px;letter-spacing:-1px;color:var(--c)}
 .pg h3,.pg h4{font-size:var(--t-head)}
@@ -135,9 +135,11 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
 .cover .dom .tel{display:table;margin-top:8px;padding:6px 12px;font-size:var(--t-small)}
 .cover .in{row-gap:22px}
 @media (max-width:1000px){.cover .toc{grid-template-columns:1fr 1fr}}
-.foot{max-width:1220px;margin:26px auto 0;padding-top:14px;border-top:1px solid var(--line);font-size:var(--t-small);color:var(--muted);text-align:center;line-height:1.7}
-.foot b{color:var(--ink)}
 @media (min-width:1001px){.cnt{left:auto;right:22px;bottom:auto;top:22px;transform:none}}
+:root{--fh:50px}
+.ft{height:var(--fh);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;column-gap:14px;padding:4px 16px;background:#F3F5F8;border-top:1px solid var(--line);font-size:13px;color:var(--muted);text-align:center;line-height:1.45}
+.ft b{color:var(--ink)}
+@media (max-width:1000px){:root{--fh:62px}.ft{font-size:11.5px}}
 </style>
 </head>
 <body>
@@ -158,31 +160,30 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
 <section class="pg cover" style="--c:#13722c;--b:#b8d5c0;--s:#eef5f0" aria-label="표지">
   <div class="in">
     <div>
-      <span class="no">프리쎈스 · IT 서비스 회사</span>
+      <span class="no">01 · 프리쎈스</span>
       <h1>홈페이지는 프리쎈스</h1>
       <p class="one">가게·회사 홈페이지를 15만 원부터, 5일 안에 만들어 드립니다.</p>
       <p class="txt">카톡 상담 챗봇, 컴퓨터 관리, 업무 자동화, 사장님 장부 앱도 함께 맡습니다. IT 담당자가 없는 가게·회사·기관의 컴퓨터 일을 대신 합니다.</p>
       <div class="dom"><img src="app/img/qr-freesense.png" alt="freesense.kr QR코드"><div><b>freesense.kr</b><span>휴대폰 카메라로 찍으면<br>이 소개가 바로 열립니다</span><a class="tel" href="tel:01046825900">☎ 010-4682-5900</a></div></div>
     </div>
     <ul class="toc">
-      <li class="main"><a href="#p2" style="--tc:#13722c"><i>01</i>홈페이지 <em>주력</em></a></li>
-      <li><a href="#p3" style="--tc:#2c4587"><i>02</i>회사 소개·인증</a></li>
-      <li><a href="#p4" style="--tc:#318122"><i>03</i>하는 일 한눈에</a></li>
-      <li><a href="#p5" style="--tc:#7a1a1c"><i>04</i>약속·일하는 순서</a></li>
-      <li><a href="#p6" style="--tc:#a94e14"><i>05</i>카톡 챗봇·쇼츠</a></li>
-      <li><a href="#p7" style="--tc:#2d8066"><i>06</i>컴퓨터·업무 자동화</a></li>
-      <li><a href="#p8" style="--tc:#7b6a24"><i>07</i>사장님 장부 앱</a></li>
-      <li><a href="#p9" style="--tc:#1b6b74"><i>08</i>공공기관·학교</a></li>
-      <li><a href="#p10" style="--tc:#667d17"><i>09</i>연락처</a></li>
+      <li class="main"><a href="#p2" style="--tc:#13722c"><i>02</i>홈페이지 <em>주력</em></a></li>
+      <li><a href="#p3" style="--tc:#2c4587"><i>03</i>회사 소개·인증</a></li>
+      <li><a href="#p4" style="--tc:#318122"><i>04</i>하는 일 한눈에</a></li>
+      <li><a href="#p5" style="--tc:#7a1a1c"><i>05</i>약속·일하는 순서</a></li>
+      <li><a href="#p6" style="--tc:#a94e14"><i>06</i>카톡 챗봇·쇼츠</a></li>
+      <li><a href="#p7" style="--tc:#2d8066"><i>07</i>컴퓨터·업무 자동화</a></li>
+      <li><a href="#p8" style="--tc:#7b6a24"><i>08</i>사장님 장부 앱</a></li>
+      <li><a href="#p9" style="--tc:#1b6b74"><i>09</i>공공기관·학교</a></li>
+      <li><a href="#p10" style="--tc:#667d17"><i>10</i>연락처</a></li>
     </ul>
   </div>
-  <p class="foot"><b>프리쎈스</b> · 대표 노현주 · 사업자등록번호 552-06-03586 · 통신판매업 2025-인천남동구-2045<br>인천광역시 남동구 담방로21번길 55, 뉴서울아파트상가 2층 225호 · 전화 010-4682-5900 · 팩스 070-4324-8226 · freesense.kr</p>
 </section>
 
 <section class="pg" style="--c:#13722c;--b:#b8d5c0;--s:#eef5f0" aria-label="5 / 10 홈페이지">
   <div class="in">
     <div>
-      <span class="no">01 · 홈페이지 · 주력</span>
+      <span class="no">02 · 홈페이지 · 주력</span>
       <h2>홈페이지 만들기</h2>
       <p class="one">이름을 검색하면 우리 홈페이지가 내 주소로 나옵니다.</p>
       <ul class="chips"><li>휴대폰 맞춤</li><li>전화·길찾기·카톡 버튼</li><li>내 주소(도메인)</li><li>서버 1년</li><li>검색 등록</li></ul>
@@ -199,13 +200,12 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
       <a href="https://hyeonjuno04-star.github.io/homepage-samples/cafe.html" target="_blank" rel="noopener"><img class="ph" src="app/img/w/cafe.jpg" alt="카페 홈페이지 예시"></a>
     </div>
   </div>
-  <p class="foot"><b>프리쎈스</b> · 대표 노현주 · 사업자등록번호 552-06-03586 · 통신판매업 2025-인천남동구-2045<br>인천광역시 남동구 담방로21번길 55, 뉴서울아파트상가 2층 225호 · 전화 010-4682-5900 · 팩스 070-4324-8226 · freesense.kr</p>
 </section>
 
 <section class="pg" style="--c:#2c4587;--b:#c0c7db;--s:#f0f2f7" aria-label="2 / 10 회사 소개">
   <div class="in">
     <div>
-      <span class="no">02 · 회사 소개</span>
+      <span class="no">03 · 회사 소개</span>
       <h2>프리쎈스는<br>이런 회사입니다</h2>
       <p class="txt">큰 회사처럼 IT 담당자를 둘 수 없는 곳을 위해, 필요한 일만 정해진 가격으로 맡아 끝까지 책임집니다. 상담부터 완성까지 대표가 직접 맡습니다.</p>
       <table class="info">
@@ -227,13 +227,12 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
       <div class="cert" style="grid-column:1/-1"><b>공공 조달 등록</b><span>나라장터·학교장터 업체 등록</span></div>
     </div>
   </div>
-  <p class="foot"><b>프리쎈스</b> · 대표 노현주 · 사업자등록번호 552-06-03586 · 통신판매업 2025-인천남동구-2045<br>인천광역시 남동구 담방로21번길 55, 뉴서울아파트상가 2층 225호 · 전화 010-4682-5900 · 팩스 070-4324-8226 · freesense.kr</p>
 </section>
 
 <section class="pg" style="--c:#318122;--b:#c1d9bd;--s:#f1f6f0" aria-label="3 / 10 하는 일">
   <div class="in">
     <div class="wide">
-      <span class="no">03 · 하는 일 한눈에</span>
+      <span class="no">04 · 하는 일 한눈에</span>
       <h2>이런 일을 맡습니다</h2>
     </div>
     <div class="work">
@@ -245,13 +244,12 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
       <a href="#p9" style="--wc:#1b6b74"><span class="ic">🏛️</span><b>공공기관·학교</b><span>기관 홈페이지, 챗봇, 연간 유지관리</span><strong>19만 원부터 ›</strong></a>
     </div>
   </div>
-  <p class="foot"><b>프리쎈스</b> · 대표 노현주 · 사업자등록번호 552-06-03586 · 통신판매업 2025-인천남동구-2045<br>인천광역시 남동구 담방로21번길 55, 뉴서울아파트상가 2층 225호 · 전화 010-4682-5900 · 팩스 070-4324-8226 · freesense.kr</p>
 </section>
 
 <section class="pg" style="--c:#7a1a1c;--b:#d7babb;--s:#f6efef" aria-label="4 / 10 약속과 일하는 순서">
   <div class="in">
     <div>
-      <span class="no">04 · 약속</span>
+      <span class="no">05 · 약속</span>
       <h2>프리쎈스의<br>네 가지 약속</h2>
       <div class="promise">
         <div><b>가격 공개</b><span>모든 가격을 미리 공개합니다. 추가 비용은 작업 전에 먼저 말씀드립니다.</span></div>
@@ -270,13 +268,12 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
       </ol>
     </div>
   </div>
-  <p class="foot"><b>프리쎈스</b> · 대표 노현주 · 사업자등록번호 552-06-03586 · 통신판매업 2025-인천남동구-2045<br>인천광역시 남동구 담방로21번길 55, 뉴서울아파트상가 2층 225호 · 전화 010-4682-5900 · 팩스 070-4324-8226 · freesense.kr</p>
 </section>
 
 <section class="pg" style="--c:#a94e14;--b:#e5cab8;--s:#f9f3ef" aria-label="6 / 10 카톡 챗봇과 쇼츠">
   <div class="in">
     <div>
-      <span class="no">05 · 카톡 챗봇·쇼츠</span>
+      <span class="no">06 · 카톡 챗봇·쇼츠</span>
       <h2>카톡 챗봇 + 쇼츠 5편</h2>
       <p class="one">밤에도 카톡에 답이 나가고, 쇼츠 5편이 가게를 알립니다.</p>
       <ul class="chips"><li>자주 묻는 질문 답</li><li>메뉴 버튼</li><li>모르는 질문은 사장님께</li><li>세로 쇼츠 5편</li></ul>
@@ -293,13 +290,12 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
       <a href="samples/bakery-shorts.html"><img class="ph" src="app/img/w/smp-bakery-shorts.jpg" alt="홍보 쇼츠 예시"></a>
     </div>
   </div>
-  <p class="foot"><b>프리쎈스</b> · 대표 노현주 · 사업자등록번호 552-06-03586 · 통신판매업 2025-인천남동구-2045<br>인천광역시 남동구 담방로21번길 55, 뉴서울아파트상가 2층 225호 · 전화 010-4682-5900 · 팩스 070-4324-8226 · freesense.kr</p>
 </section>
 
 <section class="pg" style="--c:#2d8066;--b:#c0d9d1;--s:#f0f6f4" aria-label="7 / 10 컴퓨터 지킴이와 업무 자동화">
   <div class="in">
     <div class="wide">
-      <span class="no">06 · 컴퓨터·업무 자동화</span>
+      <span class="no">07 · 컴퓨터·업무 자동화</span>
       <h2>컴퓨터는 지키고, 엑셀 일은 자동으로</h2>
     </div>
     <div class="two">
@@ -324,13 +320,12 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
       </div>
     </div>
   </div>
-  <p class="foot"><b>프리쎈스</b> · 대표 노현주 · 사업자등록번호 552-06-03586 · 통신판매업 2025-인천남동구-2045<br>인천광역시 남동구 담방로21번길 55, 뉴서울아파트상가 2층 225호 · 전화 010-4682-5900 · 팩스 070-4324-8226 · freesense.kr</p>
 </section>
 
 <section class="pg" style="--c:#7b6a24;--b:#d7d2bd;--s:#f6f5f0" aria-label="8 / 10 사장님 장부 앱">
   <div class="in">
     <div>
-      <span class="no">07 · 사장님 장부 앱</span>
+      <span class="no">08 · 사장님 장부 앱</span>
       <h2>사장님 장부 4가지</h2>
       <p class="one">휴대폰에 앱으로 깔아 두고 가게에서 바로 씁니다.</p>
       <p class="txt">재고, 매출·지출, 카톡 주문 픽업, 단골 도장까지. 지금 눌러서 무료로 써 보세요. 우리 가게 품목·메뉴로 맞춰 드립니다.</p>
@@ -352,13 +347,12 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
       <a href="https://app.m2g.kr/tools/check/stamp.html" target="_blank" rel="noopener"><img src="app/img/w/jb-stamp.jpg" alt="단골장부"><b>단골장부<small>도장 적립</small></b></a>
     </div>
   </div>
-  <p class="foot"><b>프리쎈스</b> · 대표 노현주 · 사업자등록번호 552-06-03586 · 통신판매업 2025-인천남동구-2045<br>인천광역시 남동구 담방로21번길 55, 뉴서울아파트상가 2층 225호 · 전화 010-4682-5900 · 팩스 070-4324-8226 · freesense.kr</p>
 </section>
 
 <section class="pg" style="--c:#1b6b74;--b:#bbd3d5;--s:#eff5f5" aria-label="9 / 10 공공기관·학교">
   <div class="in">
     <div>
-      <span class="no">08 · 공공기관·학교</span>
+      <span class="no">09 · 공공기관·학교</span>
       <h2>공공기관·학교 상품</h2>
       <p class="one">기관 홈페이지부터 1년 관리까지, 연간 계약으로 맡습니다.</p>
       <ul class="chips"><li>여성기업</li><li>장애인기업</li><li>창업기업</li><li>SW사업자</li><li>나라장터·학교장터</li></ul>
@@ -375,13 +369,12 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
       <a href="https://app.m2g.kr/office/alimi" target="_blank" rel="noopener"><img class="ph" src="app/img/w/alimi.jpg" alt="공고 알리미 화면"></a>
     </div>
   </div>
-  <p class="foot"><b>프리쎈스</b> · 대표 노현주 · 사업자등록번호 552-06-03586 · 통신판매업 2025-인천남동구-2045<br>인천광역시 남동구 담방로21번길 55, 뉴서울아파트상가 2층 225호 · 전화 010-4682-5900 · 팩스 070-4324-8226 · freesense.kr</p>
 </section>
 
 <section class="pg" style="--c:#667d17;--b:#d1d8b9;--s:#f4f6ef" aria-label="10 / 10 연락처">
   <div class="in">
     <div>
-      <span class="no">09 · 연락처</span>
+      <span class="no">10 · 연락처</span>
       <h2>필요한 일만<br>말씀해 주세요</h2>
       <p class="one">할 수 있는 일인지, 얼마인지, 며칠 걸리는지 바로 답해 드립니다.</p>
       <div class="dom"><img src="app/img/qr-freesense.png" alt="freesense.kr QR코드"><div><b>freesense.kr</b><span>찍어서 저장해 두세요</span></div></div>
@@ -400,12 +393,13 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
 </div>
 <button class="side l" type="button" aria-label="이전 쪽">‹</button>
 <button class="side r" type="button" aria-label="다음 쪽">›</button>
-<span class="cnt"><b>표지</b></span>
+<span class="cnt"><b>1 / 10</b></span>
 </main>
+<footer class="ft"><span><b>프리쎈스</b> · 대표 노현주 · 사업자등록번호 552-06-03586 · 통신판매업 2025-인천남동구-2045</span><span>인천광역시 남동구 담방로21번길 55, 뉴서울아파트상가 2층 225호 · 전화 010-4682-5900 · 팩스 070-4324-8226</span></footer>
 
 <script>
 (function(){
-var NAMES=["표지","1쪽 · 홈페이지","2쪽 · 회사 소개","3쪽 · 하는 일","4쪽 · 약속","5쪽 · 카톡 챗봇","6쪽 · 컴퓨터·자동화","7쪽 · 장부 앱","8쪽 · 공공기관","9쪽 · 연락처"];
+var NAMES=["1 / 10","2 / 10","3 / 10","4 / 10","5 / 10","6 / 10","7 / 10","8 / 10","9 / 10","10 / 10"];
 var wrap=document.getElementById('pages'),pg=wrap.children,n=pg.length,i=0,
     cnt=document.querySelector('.cnt b'),L=document.querySelector('.side.l'),R=document.querySelector('.side.r'),lock=0;
 function show(k){
