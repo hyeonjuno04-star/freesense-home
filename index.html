@@ -18,19 +18,19 @@
   --t-title:clamp(30px,3.2vw,44px);--t-head:20px;--t-body:17px;--t-small:15px;--t-num:28px}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
-body{font-family:Pretendard,-apple-system,"Malgun Gothic",sans-serif;font-size:var(--t-body);line-height:1.55;color:var(--ink);overflow:hidden;background:#fff;-webkit-font-smoothing:antialiased;word-break:keep-all}
+body{display:flex;flex-direction:column;height:100vh;height:100dvh;font-family:Pretendard,-apple-system,"Malgun Gothic",sans-serif;font-size:var(--t-body);line-height:1.55;color:var(--ink);overflow:hidden;background:#fff;-webkit-font-smoothing:antialiased;word-break:keep-all}
 a{color:inherit}
 h1,h2,h3,h4,p,ul,ol{margin:0}
-.hd{height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 22px;background:#fff;border-bottom:1px solid var(--line);position:relative;z-index:6}
+.hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:8px 22px;background:#fff;border-bottom:1px solid var(--line);position:relative;z-index:6}
 .logo{display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:800;font-size:var(--t-head);white-space:nowrap}
 .logo i{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--brand);color:#fff;font-style:normal;font-size:17px}
 .logo small{font-size:var(--t-small);font-weight:700;color:var(--muted)}
-.hd .goods{display:flex;align-items:center;gap:6px;font-size:var(--t-small);flex:1;justify-content:center;min-width:0}
-.hd .goods a{text-decoration:none;color:var(--ink);font-weight:700;white-space:nowrap;padding:6px 11px;border-radius:99px;border:1.5px solid var(--line)}
+.hd .goods{order:3;flex:0 0 100%;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:2px 0 4px}
+.hd .goods a{text-decoration:none;color:var(--ink);font-weight:700;font-size:13.5px;white-space:nowrap;padding:4px 10px;border-radius:99px;border:1.5px solid var(--line);background:#fff}
 .hd .goods a:hover{border-color:#13722c;color:#13722c}
 .hd .call{text-decoration:none;white-space:nowrap}
 .hd .call{background:var(--brand);color:#fff;padding:7px 13px;border-radius:9px;font-weight:700}
-.deck{position:relative;height:calc(100vh - 58px - var(--fh));height:calc(100dvh - 58px - var(--fh));overflow:hidden;overflow:clip}
+.deck{position:relative;flex:1;min-height:0;overflow:hidden;overflow:clip}
 .pages{display:flex;height:100%;transition:transform .45s ease;will-change:transform}
 .pg{flex:0 0 100%;width:100%;height:100%;overflow-y:auto;background:#fff;border-top:8px solid var(--c,#16202E);padding:28px 96px 96px}
 .in{max-width:1220px;margin:0 auto;min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center}
@@ -138,7 +138,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
 @media (max-width:1000px){.cover .toc{grid-template-columns:1fr 1fr}}
 @media (min-width:1001px){.cnt{left:auto;right:22px;bottom:auto;top:22px;transform:none}}
 :root{--fh:118px}
-.ft{height:var(--fh);background:#EEF5F0;color:var(--muted);display:flex;align-items:center;border-top:3px solid #13722c}
+.ft{flex:none;height:var(--fh);background:#EEF5F0;color:var(--muted);display:flex;align-items:center;border-top:3px solid #13722c}
 .ft-in{width:100%;max-width:1220px;margin:0 auto;padding:0 28px;display:flex;align-items:center;gap:40px}
 .ft-logo{display:flex;align-items:center;gap:12px;flex:none}
 .ft-logo i{display:grid;place-items:center;width:44px;height:44px;border-radius:11px;background:#13722c;color:#fff;font-style:normal;font-weight:800;font-size:23px}
@@ -154,26 +154,36 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
   .ft-info{padding:0;border:0;font-size:11.5px;line-height:1.6}
   .ft-info em{margin:0 4px 0 8px}
 }
-@media (max-width:1250px){
-  .hd{flex-wrap:wrap;height:auto;row-gap:6px;padding:8px 14px}
-  .hd .goods{order:3;flex:0 0 100%;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
-  .hd .goods::-webkit-scrollbar{display:none}
-  .deck{height:calc(100vh - 104px - var(--fh));height:calc(100dvh - 104px - var(--fh))}
-}
+@media (max-width:1000px){.hd{padding:8px 12px}.hd .goods{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.hd .goods::-webkit-scrollbar{display:none}}
 </style>
 </head>
 <body>
 
 <header class="hd">
   <a class="logo" href="index.html"><i>F</i>프리쎈스 <small>freesense.kr</small></a>
-  <nav class="goods" aria-label="취급 상품">
-    <a href="#p2">홈페이지</a>
-    <a href="#p6">카톡 챗봇·쇼츠</a>
-    <a href="#p7">컴퓨터 점검·견적서</a>
-    <a href="#p7">업무 자동화</a>
-    <a href="#p8">사장님 장부 앱</a>
-    <a href="#p9">공공기관·학교</a>
-    <a href="#p10">서버·주소 연결</a>
+  <nav class="goods" aria-label="취급 상품 전체">
+    <a href="#p2">가게 홈페이지</a>
+    <a href="#p2">회사 홈페이지</a>
+    <a href="#p10">서버 올리기·주소 연결</a>
+    <a href="#p10">서버 관리</a>
+    <a href="#p6">카톡 상담 챗봇</a>
+    <a href="#p6">자막 홍보 쇼츠</a>
+    <a href="#p7">원격 PC 점검</a>
+    <a href="#p7">견적서·거래명세서</a>
+    <a href="#p7">발주 자동화</a>
+    <a href="#p7">주간 보고서 자동화</a>
+    <a href="#p8">곳간장부(재고)</a>
+    <a href="#p8">돈길장부(매출·지출)</a>
+    <a href="#p8">픽업장부(카톡 주문)</a>
+    <a href="#p8">단골장부(도장 적립)</a>
+    <a href="#p8">공구 포스터</a>
+    <a href="#p8">카드뉴스</a>
+    <a href="#p8">문의 자동 정리</a>
+    <a href="#p8">리뷰 답글</a>
+    <a href="#p8">셀러 통합 엑셀</a>
+    <a href="#p9">기관 홈페이지</a>
+    <a href="#p9">기관 유지관리</a>
+    <a href="#p9">조달 공고 알리미</a>
   </nav>
   <a class="call" href="tel:01046825900">☎ 010-4682-5900</a>
 </header>
