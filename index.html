@@ -136,10 +136,23 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
 .cover .in{row-gap:22px}
 @media (max-width:1000px){.cover .toc{grid-template-columns:1fr 1fr}}
 @media (min-width:1001px){.cnt{left:auto;right:22px;bottom:auto;top:22px;transform:none}}
-:root{--fh:50px}
-.ft{height:var(--fh);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;column-gap:14px;padding:4px 16px;background:#F3F5F8;border-top:1px solid var(--line);font-size:13px;color:var(--muted);text-align:center;line-height:1.45}
-.ft b{color:var(--ink)}
-@media (max-width:1000px){:root{--fh:62px}.ft{font-size:11.5px}}
+:root{--fh:118px}
+.ft{height:var(--fh);background:var(--brand);color:#C9D1DC;display:flex;align-items:center}
+.ft-in{width:100%;max-width:1220px;margin:0 auto;padding:0 28px;display:flex;align-items:center;gap:40px}
+.ft-logo{display:flex;align-items:center;gap:12px;flex:none}
+.ft-logo i{display:grid;place-items:center;width:44px;height:44px;border-radius:11px;background:#fff;color:var(--brand);font-style:normal;font-weight:800;font-size:23px}
+.ft-logo b{display:block;color:#fff;font-size:22px;line-height:1.2}
+.ft-logo small{font-size:13px;color:#9AA6B6}
+.ft-info{list-style:none;margin:0;padding:0 0 0 40px;border-left:1px solid rgba(255,255,255,.18);font-size:14px;line-height:1.75;color:#E6EAF0}
+.ft-info em{font-style:normal;color:#8E9AAB;margin:0 6px 0 14px}
+.ft-info li em:first-child{margin-left:0}
+@media (max-width:1000px){
+  :root{--fh:104px}
+  .ft-in{padding:0 14px;gap:0}
+  .ft-logo{display:none}
+  .ft-info{padding:0;border:0;font-size:11.5px;line-height:1.6}
+  .ft-info em{margin:0 4px 0 8px}
+}
 </style>
 </head>
 <body>
@@ -395,7 +408,17 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
 <button class="side r" type="button" aria-label="다음 쪽">›</button>
 <span class="cnt"><b>1 / 10</b></span>
 </main>
-<footer class="ft"><span><b>프리쎈스</b> · 대표 노현주 · 사업자등록번호 552-06-03586 · 통신판매업 2025-인천남동구-2045</span><span>인천광역시 남동구 담방로21번길 55, 뉴서울아파트상가 2층 225호 · 전화 010-4682-5900 · 팩스 070-4324-8226</span></footer>
+<footer class="ft">
+  <div class="ft-in">
+    <div class="ft-logo"><i>F</i><div><b>프리쎈스</b><small>Freesense · IT 서비스 회사</small></div></div>
+    <ul class="ft-info">
+      <li><em>대표</em>노현주 <em>사업자등록번호</em>552-06-03586</li>
+      <li><em>통신판매업</em>2025-인천남동구-2045 <em>업종</em>정보통신업</li>
+      <li><em>주소</em>인천광역시 남동구 담방로21번길 55, 뉴서울아파트상가 2층 225호</li>
+      <li><em>전화</em>010-4682-5900 <em>팩스</em>070-4324-8226 <em>홈페이지</em>freesense.kr</li>
+    </ul>
+  </div>
+</footer>
 
 <script>
 (function(){
