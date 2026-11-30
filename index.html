@@ -25,8 +25,10 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
 .logo{display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:800;font-size:var(--t-head);white-space:nowrap}
 .logo i{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--brand);color:#fff;font-style:normal;font-size:17px}
 .logo small{font-size:var(--t-small);font-weight:700;color:var(--muted)}
-.hd nav{display:flex;align-items:center;gap:18px;font-size:var(--t-small)}
-.hd nav a{text-decoration:none;color:var(--muted);white-space:nowrap}
+.hd .goods{display:flex;align-items:center;gap:6px;font-size:var(--t-small);flex:1;justify-content:center;min-width:0}
+.hd .goods a{text-decoration:none;color:var(--ink);font-weight:700;white-space:nowrap;padding:6px 11px;border-radius:99px;border:1.5px solid var(--line)}
+.hd .goods a:hover{border-color:#13722c;color:#13722c}
+.hd .call{text-decoration:none;white-space:nowrap}
 .hd .call{background:var(--brand);color:#fff;padding:7px 13px;border-radius:9px;font-weight:700}
 .deck{position:relative;height:calc(100vh - 58px - var(--fh));height:calc(100dvh - 58px - var(--fh));overflow:hidden;overflow:clip}
 .pages{display:flex;height:100%;transition:transform .45s ease;will-change:transform}
@@ -110,7 +112,6 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
   .in{grid-template-columns:1fr;gap:22px;align-items:start;min-height:0}
   .work{grid-template-columns:1fr 1fr}
   .two{grid-template-columns:1fr}
-  .hd nav a:not(.call){display:none}
   .side{top:auto;bottom:12px;transform:none;width:58px;height:58px}
   .side.l{left:16px}.side.r{right:16px}
   .cnt{bottom:22px}
@@ -153,18 +154,28 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
   .ft-info{padding:0;border:0;font-size:11.5px;line-height:1.6}
   .ft-info em{margin:0 4px 0 8px}
 }
+@media (max-width:1250px){
+  .hd{flex-wrap:wrap;height:auto;row-gap:6px;padding:8px 14px}
+  .hd .goods{order:3;flex:0 0 100%;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .hd .goods::-webkit-scrollbar{display:none}
+  .deck{height:calc(100vh - 104px - var(--fh));height:calc(100dvh - 104px - var(--fh))}
+}
 </style>
 </head>
 <body>
 
 <header class="hd">
   <a class="logo" href="index.html"><i>F</i>프리쎈스 <small>freesense.kr</small></a>
-  <nav>
-    <a href="portfolio.html">제작 사례</a>
-    <a href="about.html">회사 소개</a>
-    <a href="contact.html">문의</a>
-    <a class="call" href="tel:01046825900">☎ 010-4682-5900</a>
+  <nav class="goods" aria-label="취급 상품">
+    <a href="#p2">홈페이지</a>
+    <a href="#p6">카톡 챗봇·쇼츠</a>
+    <a href="#p7">컴퓨터 점검·견적서</a>
+    <a href="#p7">업무 자동화</a>
+    <a href="#p8">사장님 장부 앱</a>
+    <a href="#p9">공공기관·학교</a>
+    <a href="#p10">서버·주소 연결</a>
   </nav>
+  <a class="call" href="tel:01046825900">☎ 010-4682-5900</a>
 </header>
 
 <main class="deck" id="deck">
