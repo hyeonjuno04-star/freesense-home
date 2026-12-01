@@ -276,6 +276,37 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
   .jb .price div>b{margin-left:auto}
 }
 
+
+/* 12/1 8쪽 새로: 원격 PC 점검 결과 예시를 그림 대신 글씨로 */
+.pcex{position:relative;border:2px solid var(--c);border-radius:14px;background:#fff;padding-top:14px;box-shadow:0 10px 26px rgba(20,30,50,.10)}
+.pcex .ex{top:-14px}
+.pcex-hd{margin:8px 16px 0;font-size:var(--t-head);font-weight:800;color:var(--ink)}
+.pcex-sub{margin:4px 16px 0;font-size:var(--t-small);font-weight:600;color:var(--ink)}
+.pcex-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 16px}
+.pcex-nums div{background:var(--s);border:1.5px solid var(--b);border-radius:12px;padding:10px 6px;text-align:center}
+.pcex-nums b{display:block;font-size:26px;line-height:1.2;color:var(--c)}
+.pcex-nums span{display:block;font-size:16px;font-weight:700;line-height:1.35;color:var(--ink)}
+.pcex-list{list-style:none;margin:0;padding:0 16px}
+.pcex-list li{border-top:1.5px solid var(--line);padding:11px 0;font-size:var(--t-small);font-weight:600;line-height:1.5;color:var(--ink)}
+.pcex-list li b{display:block;font-size:var(--t-body);font-weight:800}
+.pcex-list li em{display:block;font-style:normal;font-weight:800;color:var(--c)}
+.pcex-note{margin:0;padding:10px 16px 14px;font-size:15px;font-weight:600;color:var(--ink)}
+
+/* 12/1 장부 예시 화면은 잘리지 않게 전체를 보여 준다 */
+@media (min-width:601px){
+  .jb-shot img{aspect-ratio:1/2;object-fit:contain;object-position:top center;background:#fff;max-width:340px;margin:0 auto}
+  .jb .in{align-items:start}
+}
+
+/* 12/1 15쪽 예시: 꽃집 홈페이지 올리기 3일 (그림 대신 글씨) */
+.host-win{margin:8px 16px 4px;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.host-bar{display:flex;align-items:center;gap:6px;background:#e9ecef;padding:8px 10px}
+.host-bar i{width:10px;height:10px;border-radius:50%;background:#b7bdc4;flex:none}
+.host-bar span{margin-left:6px;flex:1;min-width:0;background:#fff;border-radius:99px;padding:3px 12px;font-size:15px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.host-hero{padding:18px 14px;text-align:center;background:var(--s)}
+.host-hero b{display:block;font-size:26px;color:var(--ink)}
+.host-hero span{display:block;font-size:16px;font-weight:600;color:var(--ink)}
+.hostex .pcex-nums b{font-size:24px}
 /* 12/1 휴대폰: 글씨 굵게, 좁은 칸은 아래로, 예시 그림 화면 가득 */
 @media (max-width:600px){
   body{font-weight:500}
@@ -287,6 +318,13 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
   .jb-shot,.two .thumb,.pics{margin-left:-16px;margin-right:-16px}
   .jb-shot img,.two .thumb img,.pics img{border-radius:0;border-left:0;border-right:0}
   .jb-shot .ex{margin-left:16px}
+  .jb-shot{padding-top:0}
+  .jb-shot .ex,.pics .ex,.two .ex{position:static;display:inline-block;margin:0 0 8px 16px}
+  .toc a i,.all i,.prod i{filter:brightness(.7)}
+  .ft-logo small{font-size:15px}
+  .chatex b,.price b{white-space:nowrap}
+  .pics .ex{align-self:flex-start}
+  .pics img[src*="s-host"]{display:none}
 }
 </style>
 </head>
@@ -509,31 +547,43 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
     </div>
   </div>
 </section>
-<section class="pg" data-no="8" style="--c:#2d8066;--cd:#1f5745;--b:#c0d9d1;--s:#f0f6f4" aria-label="7 / 10 컴퓨터 지킴이와 업무 자동화">
+<section class="pg jb" data-no="8" style="--c:#2d8066;--cd:#1f5745;--b:#c0d9d1;--s:#f0f6f4" aria-label="컴퓨터 지킴이와 업무 자동화">
   <div class="in">
-    <div class="wide">
+    <div>
       <span class="no">컴퓨터·업무 자동화</span>
       <h2>컴퓨터는 지키고, 엑셀 일은 자동으로</h2>
+      <p class="one">느려진 컴퓨터는 <b>원격으로</b> 고치고, 매일 손으로 하던 엑셀 일은 <b>버튼 하나</b>로 끝나게 만들어 드립니다.</p>
+      <div class="when"><h3>이럴 때 맡기세요</h3><ul><li>컴퓨터가 느리고 광고 창이 자꾸 뜰 때</li><li>프린터가 자꾸 안 될 때</li><li>발주·주문 엑셀을 매일 손으로 나눌 때</li><li>매주 같은 보고서를 다시 만들 때</li></ul></div>
+      <h3 class="how-h">원격 점검은 이렇게 해요</h3>
+      <ol class="how"><li><i>1</i><div><b class="t">전화·카톡으로 <b>시간 약속</b></b><span>방문하지 않아요. 사무실 컴퓨터 앞에 계시기만 하면 돼요</span></div></li><li><i>2</i><div><b class="t"><b>원격 연결</b></b><span>안내해 드리는 프로그램 하나만 켜 주시면, 화면을 같이 보면서 해요</span></div></li><li><i>3</i><div><b class="t">점검·정리</b><span>시작 프로그램, 광고 프로그램, 윈도우·백신 업데이트, 프린터까지</span></div></li><li><i>4</i><div><b class="t"><b>점검 결과</b>를 보내 드려요</b><span>무엇을 고쳤는지 한 장으로 정리하고, 원격 연결은 바로 닫아요</span></div></li></ol>
+      <div class="price">
+        <h4>🖥️ 컴퓨터 지킴이 · 원격 점검 + 견적서</h4>
+        <div><span>기본<small>PC 1대 · 견적서 품목 20개</small></span><b>7<i>만 원</i></b></div>
+        <div><span>표준<small>PC 3대 + 프린터 · 품목 50개</small></span><b>13<i>만 원</i></b></div>
+        <div><span>맞춤<small>PC 5대 + 자동 백업</small></span><b>22<i>만 원</i></b></div>
+        <div class="opt"><span>월 관리<small>5대까지 매달 점검</small></span><b>월 5<i>만 원</i></b></div>
+      </div>
     </div>
-    <div class="two">
-      <div>
-        <div class="price">
-          <h4>🖥️ 컴퓨터 지킴이 · 원격 점검 + 견적서</h4>
-          <div><span>기본<small>PC 1대 · 견적서 품목 20개</small></span><b>7<i>만 원</i></b></div>
-          <div><span>표준<small>PC 3대 + 프린터 · 품목 50개</small></span><b>13<i>만 원</i></b></div>
-          <div><span>맞춤<small>PC 5대 + 자동 백업</small></span><b>22<i>만 원</i></b></div>
-          <div class="opt"><span>월 관리<small>5대까지 매달 점검</small></span><b>월 5<i>만 원</i></b></div>
-        </div>
-        <div class="thumb"><img src="app/img/w/smp-tax-pc.jpg?v=1201b" alt="PC 점검 결과 예시"><img src="app/img/w/smp-seolbi-quote.jpg?v=1201b" alt="견적서 예시"></div>
+    <div class="jb-side">
+      <div class="pcex">
+        <span class="ex">예시 · 원격 PC 점검 결과</span>
+        <div class="pcex-hd">원격 PC 점검 결과</div>
+        <p class="pcex-sub">○○사무실 · PC 3대 + 프린터 1대 · 1시간 40분</p>
+        <div class="pcex-nums"><div><b>3대</b><span>점검한 PC</span></div><div><b>11개</b><span>지운 광고·불필요 프로그램</span></div><div><b>3대</b><span>프린터 인쇄 확인</span></div></div>
+        <ul class="pcex-list">
+          <li><b>대표 PC</b>시작 프로그램 9개 → 3개, 윈도우 업데이트<em>켜지는 시간 2분 10초 → 48초</em></li>
+          <li><b>작업용 PC</b>광고 창 원인 프로그램 삭제, 백신 최신화<em>켜지는 시간 1분 30초 → 40초</em></li>
+          <li><b>영상 편집 PC</b>저장 공간 18GB 확보, 프린터 드라이버 다시 설치<em>켜지는 시간 1분 50초 → 52초</em></li>
+        </ul>
+        <p class="pcex-note">※ 설명을 위한 예시 숫자예요. 실제 점검 뒤에는 그 사무실 숫자로 보내 드려요.</p>
       </div>
-      <div>
-        <div class="price">
-          <h4>⚙️ 업무 자동화 · 발주 + 보고서</h4>
-          <div><span>기본<small>발주 엑셀 자동 나누기 · 보고서 1종</small></span><b>13<i>만 원</i></b></div>
-          <div><span>확장<small>+ 쿠팡 주문 수집 · 자료 2종 합치기</small></span><b>32<i>만 원</i></b></div>
-          <div><span>완성<small>+ 발주 사이트 올리기 · 주간+월간 보고서</small></span><b>59<i>만 원</i></b></div>
-        </div>
+      <div class="price">
+        <h4>⚙️ 업무 자동화 · 발주 + 보고서</h4>
+        <div><span>기본<small>발주 엑셀 자동 나누기 · 보고서 1종</small></span><b>13<i>만 원</i></b></div>
+        <div><span>확장<small>+ 쿠팡 주문 수집 · 자료 2종 합치기</small></span><b>32<i>만 원</i></b></div>
+        <div><span>완성<small>+ 발주 사이트 올리기 · 주간+월간 보고서</small></span><b>59<i>만 원</i></b></div>
       </div>
+      <p class="shops"><b>이런 곳에 좋아요</b>컴퓨터가 1~5대인 작은 사무실·학원·병원, 엑셀로 발주와 정산을 하는 쇼핑몰·도매 가게. 전산 담당자가 따로 없는 곳이면 다 좋아요.</p>
     </div>
   </div>
 </section>
@@ -548,7 +598,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
       <ol class="how"><li><i>1</i><div><b class="t"><b>「+ 품목 추가」</b>로 물건을 적어요</b><span>이름·분류·단위·단가, 지금 있는 수(<b>시작 재고</b>), 이 밑으로 떨어지면 안 되는 수(<b>안전 재고</b>)</span></div></li><li><i>2</i><div><b class="t">물건이 들어오면 <b>「+ 입출고 적기」 → 입고</b></b><span>수량만 넣고 저장</span></div></li><li><i>3</i><div><b class="t">팔리거나 쓰면 같은 곳에서 <b>출고</b></b><span>현재 재고가 저절로 줄어요</span></div></li><li><i>4</i><div><b class="t">첫 화면 <b>「품목 재고」</b>에서 확인</b><span>모자란 품목이 숫자로 뜨고, <b>「모자란 것만」</b>을 누르면 주문할 것만 보여요</span></div></li><li><i>5</i><div><b class="t"><b>「날짜별 입출고」</b>에서 날마다 보기</b><span>최근 14일 막대를 누르면 그날 기록이 나와요</span></div></li><li><i>6</i><div><b class="t"><b>「저장·내보내기」</b></b><span>가게 열쇠를 만들면 폰과 가게 컴퓨터에 같은 장부가 보여요. 엑셀로도 받아요</span></div></li></ol>
     </div>
     <div class="jb-side">
-      <div class="jb-shot"><span class="ex">예시 화면</span><img src="app/img/w/jb-stock.jpg?v=1201b" alt="곳간장부 화면 예시"></div>
+      <div class="jb-shot"><span class="ex">예시 화면</span><picture style="display:contents"><source media="(max-width:600px)" srcset="app/img/w/jb-stock-m.jpg?v=1201c"><img src="app/img/w/jb-stock.jpg?v=1201b" alt="곳간장부 화면 예시"></picture></div>
       <p class="shops"><b>이런 가게에 좋아요</b>식재료를 쓰는 식당·카페·반찬가게, 소모품이 많은 사무실·학원, 물건을 쌓아 두고 파는 작은 쇼핑몰. 공책이나 엑셀에 재고를 적던 곳이면 바로 바꿔 쓸 수 있어요.</p>
       <div class="jb-try"><img src="app/img/qr-stock.png" alt="곳간장부 QR코드"><div><b>무료로 써 보기</b><span>휴대폰 카메라로 찍으면<br>프리쎈스 freesense.kr에서 바로 열려요</span></div></div>
       <div class="price"><div><span>우리 가게에 맞게 고치기<small>가게 이름을 넣고, 품목·메뉴·항목을 우리 가게 것으로 미리 채워 드립니다. 휴대폰에 앱으로 깔아 드리고, 처음 쓰는 법도 알려 드려요.</small></span><b>3<i>만 원</i></b></div></div>
@@ -585,7 +635,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
       <ol class="how"><li><i>1</i><div><b class="t">돈이 들어오면 <b>「+ 들어온 돈」</b></b><span>날짜·항목(카드 매출 등)·거래처·금액·결제(카드·현금·이체)</span></div></li><li><i>2</i><div><b class="t">돈이 나가면 <b>「+ 나간 돈」</b></b><span><b>증빙</b>(세금계산서·카드 영수증·없음)도 골라 둬요</span></div></li><li><i>3</i><div><b class="t">위 네 칸은 저절로 계산</b><span><b>들어온 돈 · 나간 돈 · 남은 돈 · 증빙 없는 지출</b></span></div></li><li><i>4</i><div><b class="t"><b>「◀ 전달 · 다음달 ▶」</b>로 달 넘기기</b><span>칸 안 글씨를 바로 고치면 그대로 저장돼요</span></div></li><li><i>5</i><div><b class="t"><b>「한눈에 보기」</b></b><span>최근 12달 막대, 항목별로 나간 돈, 많이 거래한 곳</span></div></li><li><i>6</i><div><b class="t">세금 신고 때 <b>「이 달 장부 엑셀로 받기」</b></b><span>받은 파일을 세무사에게 그대로 보내요</span></div></li></ol>
     </div>
     <div class="jb-side">
-      <div class="jb-shot"><span class="ex">예시 화면</span><img src="app/img/w/jb-money.jpg?v=1201b" alt="돈길장부 화면 예시"></div>
+      <div class="jb-shot"><span class="ex">예시 화면</span><picture style="display:contents"><source media="(max-width:600px)" srcset="app/img/w/jb-money-m.jpg?v=1201c"><img src="app/img/w/jb-money.jpg?v=1201b" alt="돈길장부 화면 예시"></picture></div>
       <p class="shops"><b>이런 가게에 좋아요</b>매출 장부를 따로 안 쓰는 동네 가게, 1인 회사·프리랜서, 영수증을 상자에 모아 두는 곳. 세금 신고 때 세무사에게 넘길 자료가 필요한 곳이면 다 좋아요.</p>
       <div class="jb-try"><img src="app/img/qr-money.png" alt="돈길장부 QR코드"><div><b>무료로 써 보기</b><span>휴대폰 카메라로 찍으면<br>프리쎈스 freesense.kr에서 바로 열려요</span></div></div>
       <div class="price"><div><span>우리 가게에 맞게 고치기<small>가게 이름을 넣고, 품목·메뉴·항목을 우리 가게 것으로 미리 채워 드립니다. 휴대폰에 앱으로 깔아 드리고, 처음 쓰는 법도 알려 드려요.</small></span><b>3<i>만 원</i></b></div></div>
@@ -622,7 +672,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
       <ol class="how"><li><i>1</i><div><b class="t">카톡에 주문이 오면 <b>「+ 주문 적기」</b></b><span>손님 이름·<b>휴대폰 뒷자리</b>·물건·수량·회원가·<b>찾으러 오는 날</b></span></div></li><li><i>2</i><div><b class="t">금액은 저절로</b><span>수량 × 회원가</span></div></li><li><i>3</i><div><b class="t">상태를 누를 때마다 다음 단계로</b><span><b>준비중 → 빼놓음 → 찾아감</b></span></div></li><li><i>4</i><div><b class="t">위에서 골라 보기</b><span><b>오늘 찾으러 옴 · 내일 찾으러 옴 · 날짜 지났는데 안 찾아감</b></span></div></li><li><i>5</i><div><b class="t">손님이 오면 뒷자리로 찾기</b><span>건네고 <b>「찾아감」</b>으로 바꿔요</span></div></li><li><i>6</i><div><b class="t"><b>「엑셀로 받기」</b></b><span>한 달 주문을 파일로 남겨요</span></div></li></ol>
     </div>
     <div class="jb-side">
-      <div class="jb-shot"><span class="ex">예시 화면</span><img src="app/img/w/jb-pickup.jpg?v=1201b" alt="픽업장부 화면 예시"></div>
+      <div class="jb-shot"><span class="ex">예시 화면</span><picture style="display:contents"><source media="(max-width:600px)" srcset="app/img/w/jb-pickup-m.jpg?v=1201c"><img src="app/img/w/jb-pickup.jpg?v=1201b" alt="픽업장부 화면 예시"></picture></div>
       <p class="shops"><b>이런 가게에 좋아요</b>반찬가게·정육점·과일가게·떡집, 아파트 단톡방 공동구매처럼 미리 주문받고 날짜 맞춰 내주는 곳. 주문을 공책이나 카톡 대화창으로만 챙기던 곳에 좋아요.</p>
       <div class="jb-try"><img src="app/img/qr-pickup.png" alt="픽업장부 QR코드"><div><b>무료로 써 보기</b><span>휴대폰 카메라로 찍으면<br>프리쎈스 freesense.kr에서 바로 열려요</span></div></div>
       <div class="price"><div><span>우리 가게에 맞게 고치기<small>가게 이름을 넣고, 품목·메뉴·항목을 우리 가게 것으로 미리 채워 드립니다. 휴대폰에 앱으로 깔아 드리고, 처음 쓰는 법도 알려 드려요.</small></span><b>3<i>만 원</i></b></div></div>
@@ -659,7 +709,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
       <ol class="how"><li><i>1</i><div><b class="t">처음 한 번 <b>「설정」</b></b><span><b>도장 몇 개에 선물</b>(예: 10개에 커피 1잔), <b>안 온 손님 기준</b>(예: 30일)</span></div></li><li><i>2</i><div><b class="t"><b>「계산대」</b>에 손님 휴대폰 <b>뒷자리 4개</b></b><span>회원이면 도장 1개, 처음이면 바로 가입돼요</span></div></li><li><i>3</i><div><b class="t">하루에 도장 1개</b><span>몇 개를 사도 1개. 같은 날 두 번 누르면 한 번 더 물어봐요</span></div></li><li><i>4</i><div><b class="t">도장이 다 차면 <b>「선물 받을 손님」</b>에 떠요</b><span>선물을 드리고 기록해요</span></div></li><li><i>5</i><div><b class="t"><b>「회원 명단」</b>의 주황색 줄</b><span>한 달 넘게 안 온 손님이에요. 카톡으로 안부를 보내요</span></div></li><li><i>6</i><div><b class="t"><b>「엑셀로 받기」</b></b><span>회원 명단·도장 기록을 파일로 받아요</span></div></li></ol>
     </div>
     <div class="jb-side">
-      <div class="jb-shot"><span class="ex">예시 화면</span><img src="app/img/w/jb-stamp.jpg?v=1201b" alt="단골장부 화면 예시"></div>
+      <div class="jb-shot"><span class="ex">예시 화면</span><picture style="display:contents"><source media="(max-width:600px)" srcset="app/img/w/jb-stamp-m.jpg?v=1201c"><img src="app/img/w/jb-stamp.jpg?v=1201b" alt="단골장부 화면 예시"></picture></div>
       <p class="shops"><b>이런 가게에 좋아요</b>카페·미용실·빵집·세탁소·네일숍·분식집처럼 손님이 자주 다시 오는 가게. 종이 쿠폰에 도장을 찍어 주던 곳이면 그대로 바꿔 쓰면 돼요.</p>
       <div class="jb-try"><img src="app/img/qr-stamp.png" alt="단골장부 QR코드"><div><b>무료로 써 보기</b><span>휴대폰 카메라로 찍으면<br>프리쎈스 freesense.kr에서 바로 열려요</span></div></div>
       <div class="price"><div><span>우리 가게에 맞게 고치기<small>가게 이름을 넣고, 품목·메뉴·항목을 우리 가게 것으로 미리 채워 드립니다. 휴대폰에 앱으로 깔아 드리고, 처음 쓰는 법도 알려 드려요.</small></span><b>3<i>만 원</i></b></div></div>
@@ -718,8 +768,8 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
       <p class="vat">부가세 포함</p>
     </div>
     <div class="pics mix"><span class="ex">예시 · 학원 홈페이지</span>
-      <a href="https://hyeonjuno04-star.github.io/homepage-samples/academy.html" target="_blank" rel="noopener"><picture style="display:contents"><source media="(max-width:600px)" srcset="app/img/w/academy.jpg?v=1201b"><img class="pc" src="app/img/w/pc-academy.jpg" alt="학원 홈페이지 예시"></picture></a>
-      <a href="https://hyeonjuno04-star.github.io/homepage-samples/cafe.html" target="_blank" rel="noopener"><img class="ph" src="app/img/w/cafe.jpg?v=1201b" alt="카페 홈페이지 예시"></a>
+      <a href="https://hyeonjuno04-star.github.io/homepage-samples/academy.html" target="_blank" rel="noopener"><picture style="display:contents"><source media="(max-width:600px)" srcset="app/img/w/academy-m.jpg?v=1201c"><img class="pc" src="app/img/w/pc-academy.jpg" alt="학원 홈페이지 예시"></picture></a>
+      <a href="https://hyeonjuno04-star.github.io/homepage-samples/cafe.html" target="_blank" rel="noopener"><picture style="display:contents"><source media="(max-width:600px)" srcset="app/img/w/cafe-m.jpg?v=1201c"><img class="ph" src="app/img/w/cafe.jpg?v=1201b" alt="카페 홈페이지 예시"></picture></a>
     </div>
   </div>
 </section>
@@ -738,9 +788,17 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
       </div>
       <p class="vat">부가세 포함</p>
     </div>
-    <div class="pics"><span class="ex">예시</span>
-      <a href="samples/gongbang.html"><img class="ph" src="app/img/w/smp-gongbang.jpg?v=1201b" alt="주소 연결 완료 보고 예시"></a>
-      <a href="samples/gongbang.html"><img class="ph" src="app/img/s-host.jpg" alt="주소 연결 예시 화면"></a>
+    <div class="pcex hostex">
+      <span class="ex">예시 · 꽃집 홈페이지 올리기 (기본 3일)</span>
+      <div class="host-win"><div class="host-bar"><i></i><i></i><i></i><span>🔒 https://www.○○꽃집.kr</span></div>
+        <div class="host-hero"><b>○○꽃집</b><span>생일·개업 꽃다발 주문 받아요</span></div></div>
+      <ul class="pcex-list">
+        <li><b>1일째 · 파일 받기</b>가지고 계신 홈페이지 파일을 받아서 빠진 그림·깨진 글자를 점검<em>파일만 보내 주시면 돼요</em></li>
+        <li><b>2일째 · 서버에 올리기</b>프리쎈스 서버에 설치하고 휴대폰·컴퓨터 화면을 하나씩 확인<em>느린 곳은 이때 고쳐요</em></li>
+        <li><b>3일째 · 주소 연결</b>www.○○꽃집.kr 주소를 연결하고 자물쇠(https)를 켜요<em>주소를 치면 바로 열려요</em></li>
+      </ul>
+      <div class="pcex-nums"><div><b>✓</b><span>주소 열림</span></div><div><b>✓</b><span>자물쇠 정상</span></div><div><b>✓</b><span>검색 등록</span></div></div>
+      <p class="pcex-note">※ 설명을 위한 예시예요. 실제로는 손님 가게 주소로 연결해 드려요.</p>
     </div>
   </div>
 <footer class="ft">
