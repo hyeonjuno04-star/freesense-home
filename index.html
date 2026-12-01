@@ -228,6 +228,42 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
 .in>.wide{grid-column:1/-1}
 .hd .goods a i{font-style:normal;font-size:13px;font-weight:800;color:#13722c;margin-right:4px}
 .hd .goods a.on{background:#13722c;color:#fff;border-color:#13722c}.hd .goods a.on i{color:#fff}
+
+
+/* 12/1 장부 설명 쪽 (9-1~12-1) */
+.what .def{font-size:var(--t-head);font-weight:700;line-height:1.5;margin:0 0 16px;color:var(--ink)}
+.what .def b{color:var(--c)}
+.what .when p{margin:0;font-size:var(--t-body);line-height:1.6}
+.what .when b{color:var(--c)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px}
+.flow span{border:2px solid var(--b);background:#fff;border-radius:12px;padding:8px 12px;font-weight:700;font-size:var(--t-small)}
+.flow span.mid{background:var(--c);border-color:var(--c);color:#fff}
+.flow i{font-style:normal;font-weight:800;color:var(--c)}
+.vs{width:100%;border-collapse:collapse;font-size:var(--t-small);line-height:1.45}
+.vs th,.vs td{border:1.5px solid var(--b);padding:9px 10px;text-align:left;vertical-align:top}
+.vs tr:first-child td{background:var(--s);font-weight:700}
+.vs th{background:var(--s);width:24%;color:var(--c)}
+.vs td b{color:var(--c)}
+
+.side{width:48px;height:48px;font-size:30px;padding:0 0 4px}
+@media (max-width:1000px){.side{width:44px;height:44px;font-size:28px}}
+/* 12/1 휴대폰 손봄 */
+.pg .ft{height:auto;margin:30px 0 0;padding:20px 0;border-radius:14px;border:2px solid #b8d5c0;border-top:3px solid #13722c}
+@media (max-width:1000px){.pg .ft .ft-in{flex-direction:column;align-items:flex-start;gap:12px}.pg .ft .ft-logo{display:flex}.pg .ft .ft-info{font-size:15px;line-height:1.7}}
+@media (max-width:600px){
+  .side{width:34px;height:34px;font-size:22px;padding:0 0 3px;bottom:16px;box-shadow:0 3px 10px rgba(0,0,0,.2)}
+  .side.l{left:10px}.side.r{right:10px}
+  .cnt{bottom:18px;padding:5px 14px}
+  .jb-side{display:flex;flex-direction:column;gap:14px}
+  .jb-shot{display:block;grid-row:auto}
+  .jb-shot img{flex:none;height:auto;min-height:0;aspect-ratio:3/4}
+  .jb-try{flex-direction:row;align-items:center}
+  .two .thumb{flex-direction:column}
+  .two .thumb img{width:100%;aspect-ratio:3/4}
+  .pics{flex-direction:column;align-items:stretch}
+  .pics .ph,.pics.mix .ph{position:static;width:100%;max-width:none;aspect-ratio:3/4}
+  .pics .pc{aspect-ratio:16/10}
+}
 </style>
 </head>
 <body>
@@ -244,9 +280,13 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
     <a href="#p7"><i>7</i>공공기관·학교</a>
     <a href="#p8"><i>8</i>컴퓨터·업무 자동화</a>
     <a href="#p9"><i>9</i>곳간장부(재고)</a>
+    <a href="#p9-1"><i>9-1</i>곳간장부란</a>
     <a href="#p10"><i>10</i>돈길장부(매출·지출)</a>
+    <a href="#p10-1"><i>10-1</i>돈길장부란</a>
     <a href="#p11"><i>11</i>픽업장부(카톡 주문)</a>
+    <a href="#p11-1"><i>11-1</i>픽업장부란</a>
     <a href="#p12"><i>12</i>단골장부(도장 적립)</a>
+    <a href="#p12-1"><i>12-1</i>단골장부란</a>
     <a href="#p13"><i>13</i>하는 일 한눈에</a>
     <a href="#p14"><i>14</i>홈페이지</a>
     <a href="#p15"><i>15</i>서버 올리기·주소 연결</a>
@@ -257,7 +297,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
 <main class="deck" id="deck">
 <div class="pages" id="pages">
 
-<section class="pg" style="--c:#2c4587;--b:#c0c7db;--s:#f0f2f7" aria-label="2 / 10 회사 소개">
+<section class="pg" data-no="1" style="--c:#2c4587;--b:#c0c7db;--s:#f0f2f7" aria-label="2 / 10 회사 소개">
   <div class="in">
     <div>
       <span class="no">회사 소개</span>
@@ -284,7 +324,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
     </div>
   </div>
 </section>
-<section class="pg cover" style="--c:#13722c;--b:#b8d5c0;--s:#eef5f0" aria-label="표지">
+<section class="pg cover" data-no="2" style="--c:#13722c;--b:#b8d5c0;--s:#eef5f0" aria-label="표지">
   <div class="in">
     <div>
       <span class="no">프리쎈스</span>
@@ -321,7 +361,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
   </div>
 </section>
 
-<section class="pg" style="--c:#13722c;--b:#c0d9d1;--s:#f0f6f4" aria-label="3 / 9 상품 소개 1">
+<section class="pg" data-no="3" style="--c:#13722c;--b:#c0d9d1;--s:#f0f6f4" aria-label="3 / 9 상품 소개 1">
   <div class="in">
     <div class="wide">
       <span class="no">상품 소개</span>
@@ -343,7 +383,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
     </div>
   </div>
 </section>
-<section class="pg" style="--c:#7b6a24;--b:#c0d9d1;--s:#f0f6f4" aria-label="4 / 9 상품 소개 2">
+<section class="pg" data-no="4" style="--c:#7b6a24;--b:#c0d9d1;--s:#f0f6f4" aria-label="4 / 9 상품 소개 2">
   <div class="in">
     <div class="wide">
       <span class="no">상품 소개</span>
@@ -366,7 +406,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
     </div>
   </div>
 </section>
-<section class="pg" style="--c:#7a1a1c;--b:#d7babb;--s:#f6efef" aria-label="약속과 일하는 순서">
+<section class="pg" data-no="5" style="--c:#7a1a1c;--b:#d7babb;--s:#f6efef" aria-label="약속과 일하는 순서">
   <div class="in">
     <div>
       <span class="no">약속</span>
@@ -389,7 +429,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
     </div>
   </div>
 </section>
-<section class="pg" style="--c:#a94e14;--b:#e5cab8;--s:#f9f3ef" aria-label="6 / 10 카톡 챗봇과 쇼츠">
+<section class="pg" data-no="6" style="--c:#a94e14;--b:#e5cab8;--s:#f9f3ef" aria-label="6 / 10 카톡 챗봇과 쇼츠">
   <div class="in">
     <div>
       <span class="no">카톡 챗봇·쇼츠</span>
@@ -417,7 +457,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
     </div>
   </div>
 </section>
-<section class="pg" style="--c:#1b6b74;--b:#bbd3d5;--s:#eff5f5" aria-label="9 / 10 공공기관·학교">
+<section class="pg" data-no="7" style="--c:#1b6b74;--b:#bbd3d5;--s:#eff5f5" aria-label="9 / 10 공공기관·학교">
   <div class="in">
     <div>
       <span class="no">공공기관·학교</span>
@@ -445,7 +485,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
     </div>
   </div>
 </section>
-<section class="pg" style="--c:#2d8066;--b:#c0d9d1;--s:#f0f6f4" aria-label="7 / 10 컴퓨터 지킴이와 업무 자동화">
+<section class="pg" data-no="8" style="--c:#2d8066;--b:#c0d9d1;--s:#f0f6f4" aria-label="7 / 10 컴퓨터 지킴이와 업무 자동화">
   <div class="in">
     <div class="wide">
       <span class="no">컴퓨터·업무 자동화</span>
@@ -473,7 +513,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
     </div>
   </div>
 </section>
-<section class="pg jb" style="--c:#5f7a1c;--b:#cfd9b4;--s:#f3f6ec" aria-label="곳간장부">
+<section class="pg jb" data-no="9" style="--c:#5f7a1c;--b:#cfd9b4;--s:#f3f6ec" aria-label="곳간장부">
   <div class="in">
     <div>
       <span class="no">사장님 장부 · 곳간장부</span>
@@ -491,7 +531,26 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
     </div>
   </div>
 </section>
-<section class="pg jb" style="--c:#2a5ea8;--b:#bccbe3;--s:#eef2f9" aria-label="돈길장부">
+<section class="pg jb what" data-no="9-1" style="--c:#5f7a1c;--b:#cfd9b4;--s:#f3f6ec" aria-label="곳간장부란">
+  <div class="in">
+    <div>
+      <span class="no">사장님 장부 · 곳간장부란</span>
+      <h2>🌾 곳간장부는 <small>재고</small></h2>
+      <p class="def">곳간장부는 <b>가게에 물건이 몇 개 남았는지</b> 적어 두는 휴대폰 장부예요.</p>
+      <div class="flow"><span>물건 들어옴</span><i>→</i><span class="mid">곳간장부</span><i>→</i><span>물건 나감</span><i>→</i><span>남은 수 · 모자란 것</span></div>
+      <div class="when"><h3>무엇을 적나요</h3><p>들어온 물건(<b>입고</b>)과 나간 물건(<b>출고</b>)을 숫자로만 적어요.</p></div>
+      <div class="when"><h3>무엇이 저절로 되나요</h3><ul><li>남은 수를 <b>저절로</b> 계산해요</li><li><b>모자란 물건</b>은 숫자로 따로 알려 줘요</li><li>날짜별로 언제 들고 났는지 남아요</li></ul></div>
+      <div class="when"><h3>어디에 남나요</h3><p>적은 내용은 <b>내 휴대폰</b>에 남아요. <b>「가게 열쇠」</b>를 만들면 서버에도 보관돼서, 폰과 가게 컴퓨터에서 같은 장부를 봐요.</p></div>
+    </div>
+    <div class="jb-side">
+      <h3 class="how-h">공책으로 할 때와 비교</h3>
+      <table class="vs"><tr><th></th><td>공책·카톡·종이</td><td><b>곳간장부</b></td></tr><tr><th>남은 수</th><td>창고에 가서 하나씩 센다</td><td><b>휴대폰을 열면 바로 보인다</b></td></tr><tr><th>모자란 물건</th><td>다 떨어지고 나서 안다</td><td><b>정한 수 밑이면 미리 알려 준다</b></td></tr><tr><th>기록</th><td>공책·엑셀에 따로 적는다</td><td><b>입고·출고 한 번 누르면 끝</b></td></tr><tr><th>정리</th><td>월말에 다시 계산한다</td><td><b>엑셀로 바로 받는다</b></td></tr></table>
+      <p class="shops"><b>한 줄로 말하면</b>「몇 개 남았지?」를 세지 않고 휴대폰으로 보는 장부</p>
+      <div class="price"><div><span>우리 가게에 맞게 고치기<small>가게 이름을 넣고, 품목·메뉴·항목을 우리 가게 것으로 미리 채워 드립니다. 휴대폰에 앱으로 깔아 드리고, 처음 쓰는 법도 알려 드려요.</small></span><b>3<i>만 원</i></b></div></div>
+    </div>
+  </div>
+</section>
+<section class="pg jb" data-no="10" style="--c:#2a5ea8;--b:#bccbe3;--s:#eef2f9" aria-label="돈길장부">
   <div class="in">
     <div>
       <span class="no">사장님 장부 · 돈길장부</span>
@@ -509,7 +568,26 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
     </div>
   </div>
 </section>
-<section class="pg jb" style="--c:#2f7d3a;--b:#bcd8c0;--s:#eff6f0" aria-label="픽업장부">
+<section class="pg jb what" data-no="10-1" style="--c:#2a5ea8;--b:#bccbe3;--s:#eef2f9" aria-label="돈길장부란">
+  <div class="in">
+    <div>
+      <span class="no">사장님 장부 · 돈길장부란</span>
+      <h2>💰 돈길장부는 <small>매출·지출</small></h2>
+      <p class="def">돈길장부는 <b>가게 돈이 어디서 들어오고 어디로 나갔는지</b> 적는 휴대폰 가계부예요.</p>
+      <div class="flow"><span>들어온 돈</span><i>→</i><span class="mid">돈길장부</span><i>→</i><span>나간 돈</span><i>→</i><span>이 달 남은 돈</span></div>
+      <div class="when"><h3>무엇을 적나요</h3><p>들어온 돈과 나간 돈을 날짜·항목·금액으로 적어요. 나간 돈에는 <b>영수증 종류</b>(세금계산서·카드 영수증·없음)도 골라요.</p></div>
+      <div class="when"><h3>무엇이 저절로 되나요</h3><ul><li><b>들어온 돈 · 나간 돈 · 남은 돈</b>을 저절로 더해요</li><li><b>영수증 없는 지출</b>을 따로 모아 보여 줘요</li><li>최근 12달 막대와 항목별 지출을 그려 줘요</li></ul></div>
+      <div class="when"><h3>어디에 남나요</h3><p>적은 내용은 <b>내 휴대폰</b>에 남아요. 달마다 <b>「엑셀로 받기」</b>를 누르면 파일로 따로 보관하고 세무사에게 보낼 수 있어요.</p></div>
+    </div>
+    <div class="jb-side">
+      <h3 class="how-h">공책으로 할 때와 비교</h3>
+      <table class="vs"><tr><th></th><td>공책·카톡·종이</td><td><b>돈길장부</b></td></tr><tr><th>이 달 남은 돈</th><td>통장·카드 내역을 다 뒤진다</td><td><b>첫 화면 네 칸에 바로 나온다</b></td></tr><tr><th>영수증</th><td>상자에 모아 두고 찾는다</td><td><b>적을 때 종류를 같이 골라 둔다</b></td></tr><tr><th>세금 신고</th><td>세무사에게 줄 자료를 다시 만든다</td><td><b>이 달 장부를 엑셀로 바로 보낸다</b></td></tr><tr><th>지난달과 비교</th><td>계산기를 두드린다</td><td><b>12달 막대로 한눈에 본다</b></td></tr></table>
+      <p class="shops"><b>한 줄로 말하면</b>「이 달에 얼마 벌고 얼마 썼지?」가 한 장에 나오는 장부</p>
+      <div class="price"><div><span>우리 가게에 맞게 고치기<small>가게 이름을 넣고, 품목·메뉴·항목을 우리 가게 것으로 미리 채워 드립니다. 휴대폰에 앱으로 깔아 드리고, 처음 쓰는 법도 알려 드려요.</small></span><b>3<i>만 원</i></b></div></div>
+    </div>
+  </div>
+</section>
+<section class="pg jb" data-no="11" style="--c:#2f7d3a;--b:#bcd8c0;--s:#eff6f0" aria-label="픽업장부">
   <div class="in">
     <div>
       <span class="no">사장님 장부 · 픽업장부</span>
@@ -527,7 +605,26 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
     </div>
   </div>
 </section>
-<section class="pg jb" style="--c:#8a2d52;--b:#dcbcc9;--s:#f8eff3" aria-label="단골장부">
+<section class="pg jb what" data-no="11-1" style="--c:#2f7d3a;--b:#bcd8c0;--s:#eff6f0" aria-label="픽업장부란">
+  <div class="in">
+    <div>
+      <span class="no">사장님 장부 · 픽업장부란</span>
+      <h2>🛒 픽업장부는 <small>카톡 주문</small></h2>
+      <p class="def">픽업장부는 <b>카톡으로 미리 받은 주문을 누가 언제 찾으러 오는지</b> 정리하는 휴대폰 장부예요.</p>
+      <div class="flow"><span>카톡 주문</span><i>→</i><span class="mid">픽업장부</span><i>→</i><span>준비중 → 빼놓음</span><i>→</i><span>찾아감</span></div>
+      <div class="when"><h3>무엇을 적나요</h3><p>손님 이름, <b>휴대폰 뒷자리</b>, 물건, 수량, 가격, <b>찾으러 오는 날</b>을 적어요.</p></div>
+      <div class="when"><h3>무엇이 저절로 되나요</h3><ul><li>금액(수량 × 가격)을 <b>저절로</b> 계산해요</li><li><b>오늘 · 내일 찾으러 올 손님</b>을 골라 보여 줘요</li><li>날짜가 지났는데 <b>안 찾아간 주문</b>을 알려 줘요</li></ul></div>
+      <div class="when"><h3>어디에 남나요</h3><p>적은 내용은 <b>내 휴대폰</b>에 남아요. <b>「엑셀로 받기」</b>로 한 달 주문을 파일로 남겨 둘 수 있어요.</p></div>
+    </div>
+    <div class="jb-side">
+      <h3 class="how-h">공책으로 할 때와 비교</h3>
+      <table class="vs"><tr><th></th><td>공책·카톡·종이</td><td><b>픽업장부</b></td></tr><tr><th>주문 확인</th><td>카톡 대화창을 위로 올려 찾는다</td><td><b>날짜별로 줄 세워 보인다</b></td></tr><tr><th>손님이 왔을 때</th><td>이름을 듣고 공책을 뒤진다</td><td><b>뒷자리 4개로 바로 찾는다</b></td></tr><tr><th>안 찾아간 주문</th><td>물건이 남고 나서 안다</td><td><b>날짜 지난 것만 따로 뜬다</b></td></tr><tr><th>준비 상태</th><td>머릿속으로 기억한다</td><td><b>누를 때마다 다음 단계로 바뀐다</b></td></tr></table>
+      <p class="shops"><b>한 줄로 말하면</b>「누가 뭘 언제 찾으러 오지?」를 카톡 대신 보는 장부</p>
+      <div class="price"><div><span>우리 가게에 맞게 고치기<small>가게 이름을 넣고, 품목·메뉴·항목을 우리 가게 것으로 미리 채워 드립니다. 휴대폰에 앱으로 깔아 드리고, 처음 쓰는 법도 알려 드려요.</small></span><b>3<i>만 원</i></b></div></div>
+    </div>
+  </div>
+</section>
+<section class="pg jb" data-no="12" style="--c:#8a2d52;--b:#dcbcc9;--s:#f8eff3" aria-label="단골장부">
   <div class="in">
     <div>
       <span class="no">사장님 장부 · 단골장부</span>
@@ -545,7 +642,26 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
     </div>
   </div>
 </section>
-<section class="pg" style="--c:#318122;--b:#c1d9bd;--s:#f1f6f0" aria-label="하는 일 한눈에">
+<section class="pg jb what" data-no="12-1" style="--c:#8a2d52;--b:#dcbcc9;--s:#f8eff3" aria-label="단골장부란">
+  <div class="in">
+    <div>
+      <span class="no">사장님 장부 · 단골장부란</span>
+      <h2>⭐ 단골장부는 <small>도장 적립</small></h2>
+      <p class="def">단골장부는 <b>종이 쿠폰 대신 휴대폰 뒷자리 4개로 도장을 찍어 주는</b> 가게용 적립 장부예요.</p>
+      <div class="flow"><span>손님 뒷자리 4개</span><i>→</i><span class="mid">단골장부</span><i>→</i><span>도장 1개</span><i>→</i><span>다 차면 선물</span></div>
+      <div class="when"><h3>무엇을 적나요</h3><p>계산할 때 손님 <b>휴대폰 뒷자리 4개</b>만 넣어요. 처음 온 손님은 그 자리에서 바로 가입돼요.</p></div>
+      <div class="when"><h3>무엇이 저절로 되나요</h3><ul><li><b>하루 1개씩</b> 도장이 쌓여요</li><li>도장이 다 차면 <b>선물 받을 손님</b>으로 떠요</li><li>한동안 <b>안 온 단골</b>을 주황색으로 알려 줘요</li></ul></div>
+      <div class="when"><h3>어디에 남나요</h3><p>도장 기록은 <b>가게 휴대폰</b>에 남아요. 손님은 앱을 깔지 않아도 되고, 종이 쿠폰도 필요 없어요.</p></div>
+    </div>
+    <div class="jb-side">
+      <h3 class="how-h">공책으로 할 때와 비교</h3>
+      <table class="vs"><tr><th></th><td>공책·카톡·종이</td><td><b>단골장부</b></td></tr><tr><th>쿠폰</th><td>손님이 종이를 잃어버린다</td><td><b>뒷자리만 말하면 된다</b></td></tr><tr><th>선물 줄 때</th><td>쿠폰 칸을 하나씩 센다</td><td><b>다 찬 손님이 따로 뜬다</b></td></tr><tr><th>안 오는 단골</th><td>누가 안 오는지 모른다</td><td><b>한 달 넘으면 주황색으로 뜬다</b></td></tr><tr><th>비용</th><td>쿠폰을 계속 인쇄한다</td><td><b>인쇄할 것이 없다</b></td></tr></table>
+      <p class="shops"><b>한 줄로 말하면</b>종이 쿠폰 없이 단골을 챙기는 도장 장부</p>
+      <div class="price"><div><span>우리 가게에 맞게 고치기<small>가게 이름을 넣고, 품목·메뉴·항목을 우리 가게 것으로 미리 채워 드립니다. 휴대폰에 앱으로 깔아 드리고, 처음 쓰는 법도 알려 드려요.</small></span><b>3<i>만 원</i></b></div></div>
+    </div>
+  </div>
+</section>
+<section class="pg" data-no="13" style="--c:#318122;--b:#c1d9bd;--s:#f1f6f0" aria-label="하는 일 한눈에">
   <div class="in">
     <div class="wide">
       <span class="no">하는 일 한눈에</span>
@@ -562,7 +678,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
     <div class="dom wide-qr"><img src="app/img/qr-freesense.png" alt="freesense.kr QR코드"><div><b>freesense.kr</b><span>QR 찍으시면 홈페이지가 연결됩니다</span></div></div>
   </div>
 </section>
-<section class="pg" style="--c:#13722c;--b:#b8d5c0;--s:#eef5f0" aria-label="5 / 10 홈페이지">
+<section class="pg" data-no="14" style="--c:#13722c;--b:#b8d5c0;--s:#eef5f0" aria-label="5 / 10 홈페이지">
   <div class="in">
     <div>
       <span class="no">홈페이지</span>
@@ -583,7 +699,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
     </div>
   </div>
 </section>
-<section class="pg" style="--c:#667d17;--b:#d1d8b9;--s:#f4f6ef" aria-label="10 / 10 서버 올리기·주소 연결">
+<section class="pg" data-no="15" style="--c:#667d17;--b:#d1d8b9;--s:#f4f6ef" aria-label="10 / 10 서버 올리기·주소 연결">
   <div class="in">
     <div>
       <span class="no">서버 올리기·주소 연결</span>
@@ -603,13 +719,6 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
       <a href="samples/gongbang.html"><img class="ph" src="app/img/s-host.jpg" alt="주소 연결 예시 화면"></a>
     </div>
   </div>
-</section>
-
-</div>
-<button class="side l" type="button" aria-label="이전 쪽">‹</button>
-<button class="side r" type="button" aria-label="다음 쪽">›</button>
-<span class="cnt" hidden><b></b></span>
-</main>
 <footer class="ft">
   <div class="ft-in">
     <div class="ft-logo"><i>F</i><div><b>프리쎈스</b><small>Freesense · IT 서비스 회사</small></div></div>
@@ -621,10 +730,18 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
     </ul>
   </div>
 </footer>
+</section>
+
+</div>
+<button class="side l" type="button" aria-label="이전 쪽">‹</button>
+<button class="side r" type="button" aria-label="다음 쪽">›</button>
+<span class="cnt" hidden><b></b></span>
+</main>
 
 <script>
 (function(){
-var NAMES=[];(function(){var c=document.getElementById("pages").children.length;for(var q=1;q<=c;q++)NAMES.push(q+" / "+c)})();
+var NAMES=[],NOS=[];(function(){var ch=document.getElementById("pages").children,tot=0;for(var q=0;q<ch.length;q++){var no=ch[q].getAttribute("data-no")||String(q+1);NOS.push(no);if(no.indexOf("-")<0)tot++}for(var q=0;q<ch.length;q++)NAMES.push(NOS[q]+" / "+tot)})();
+function idxOf(no){var k=NOS.indexOf(no);return k<0?0:k}
 var wrap=document.getElementById('pages'),pg=wrap.children,n=pg.length,i=0,
     cnt=document.querySelector('.cnt b'),L=document.querySelector('.side.l'),R=document.querySelector('.side.r'),lock=0;
 function show(k){
@@ -632,7 +749,7 @@ function show(k){
   wrap.style.transform='translateX('+(-100*i)+'%)';
   cnt.textContent=NAMES[i];document.querySelectorAll('.hd .goods a').forEach(function(a,k){a.classList.toggle('on',k===i);if(k===i){var g=a.parentNode;var r=a.getBoundingClientRect(),q=g.getBoundingClientRect();g.scrollLeft+=r.left-q.left-(q.width-r.width)/2}});cnt.parentNode.hidden=!NAMES[i];L.disabled=i===0;R.disabled=i===n-1;
   pg[i].scrollTop=0;
-  try{history.replaceState(null,'','#p'+(i+1))}catch(e){}
+  try{history.replaceState(null,'','#p'+NOS[i])}catch(e){}
 }
 var deck=document.getElementById('deck');deck.addEventListener('scroll',function(){if(deck.scrollLeft)deck.scrollLeft=0});
 L.addEventListener('click',function(){show(i-1)});
@@ -658,9 +775,9 @@ wrap.addEventListener('touchend',function(e){
   var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
   if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.2)show(i+(dx<0?1:-1));
 },{passive:true});
-document.querySelectorAll('a[href^="#p"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();show(+a.getAttribute('href').slice(2)-1)})});
-function fromHash(){var h=location.hash;if(h==='#products')h='#p2';var m=h.match(/^#p(\d+)$/);
-  wrap.style.transition='none';show(m?+m[1]-1:0);void wrap.offsetHeight;wrap.style.transition=''}
+document.querySelectorAll('a[href^="#p"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();show(idxOf(a.getAttribute('href').slice(2)))})});
+function fromHash(){var h=location.hash;if(h==='#products')h='#p2';var m=h.match(/^#p(\d+(?:-\d+)?)$/);
+  wrap.style.transition='none';show(m?idxOf(m[1]):0);void wrap.offsetHeight;wrap.style.transition=''}
 window.addEventListener('hashchange',fromHash);
 fromHash();
 })();
