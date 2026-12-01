@@ -307,6 +307,31 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
 .host-hero b{display:block;font-size:26px;color:var(--ink)}
 .host-hero span{display:block;font-size:16px;font-weight:600;color:var(--ink)}
 .hostex .pcex-nums b{font-size:24px}
+
+/* 12/1 9-1 곳간장부 사용법: 엑셀 표 + 막대그래프 */
+.xl{border:1.5px solid #9fb59a;border-radius:10px;overflow:hidden;margin:0 0 16px;background:#fff}
+.xl-top{background:#1d6f42;color:#fff;font-weight:800;font-size:var(--t-small);padding:8px 12px}
+.xl-wrap{overflow-x:auto}
+.xl table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.35}
+.xl th,.xl td{border:1px solid #d0d7cf;padding:8px 8px;text-align:left;white-space:nowrap;color:var(--ink);font-weight:600}
+.xl th{background:#eef1ee;color:#555;width:28px;text-align:center;font-weight:700}
+.xl .xl-col td{background:#eef1ee;color:#555;text-align:center;font-weight:700;padding:4px}
+.xl .xl-head td{background:#e2efda;font-weight:800}
+.xl tr.low td{background:#fde8e6}
+.xl em{font-style:normal;display:inline-block;margin-left:6px;background:#c62828;color:#fff;border-radius:6px;padding:1px 6px;font-size:14px;font-weight:800}
+.chart{border:1.5px solid var(--b);border-radius:14px;background:#fff;padding:14px 14px 10px;margin:0 0 16px}
+.chart-in{position:relative;height:220px;display:flex;align-items:flex-end;gap:12px;border-bottom:2px solid #9aa39a;padding:0 4px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.bar span{display:flex;align-items:flex-start;justify-content:center;width:100%;max-width:64px;background:var(--c);border-radius:8px 8px 0 0;min-height:26px}
+.bar span b{color:#fff;font-size:18px;padding-top:4px}
+.bar.low span{background:#c62828}
+.bar i{position:absolute;bottom:-28px;font-style:normal;font-size:15px;font-weight:700;color:var(--ink);white-space:nowrap}
+.bar{position:relative}
+.safe{position:absolute;left:0;right:0;bottom:20%;border-top:2.5px dashed #c62828}
+.safe span{position:absolute;right:0;top:-24px;background:#fff;color:#c62828;font-weight:800;font-size:14px;padding:0 4px}
+.chart-note{margin:36px 0 0;font-size:var(--t-small);font-weight:600;color:var(--ink);line-height:1.5}
+.in>*{min-width:0}
+@media (max-width:600px){.xl table{font-size:15px}.xl td{white-space:normal;padding:7px 6px}.xl th{width:22px;padding:7px 3px}.xl .xl-col td{padding:3px}.bar i{font-size:14px}}
 /* 12/1 휴대폰: 글씨 굵게, 좁은 칸은 아래로, 예시 그림 화면 가득 */
 @media (max-width:600px){
   body{font-weight:500}
@@ -327,6 +352,14 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
   .pics img[src*="s-host"]{display:none}
   .jb-shot img,.pics .ph,.pics .pc,.two .thumb img{aspect-ratio:auto!important;height:auto!important;min-height:0!important;object-fit:contain}
 }
+
+/* 12/1 휴대폰: 아래 꺽쇠·쪽 표시를 흰 띠 위에 올려 글씨를 가리지 않게 */
+@media (max-width:1000px){
+  .deck::after{content:"";position:absolute;left:0;right:0;bottom:0;height:64px;background:#fff;border-top:1.5px solid var(--line);z-index:4;pointer-events:none}
+  .side{z-index:6}
+  .cnt{z-index:6}
+  .pg{padding-bottom:110px}
+}
 </style>
 </head>
 <body>
@@ -343,7 +376,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
     <a href="#p7"><i>7</i>공공기관·학교</a>
     <a href="#p8"><i>8</i>컴퓨터·업무 자동화</a>
     <a href="#p9"><i>9</i>곳간장부(재고)</a>
-    <a href="#p9-1"><i>9-1</i>곳간장부란</a>
+    <a href="#p9-1"><i>9-1</i>곳간장부 사용법</a>
     <a href="#p10"><i>10</i>돈길장부(매출·지출)</a>
     <a href="#p10-1"><i>10-1</i>돈길장부란</a>
     <a href="#p11"><i>11</i>픽업장부(카톡 주문)</a>
@@ -606,21 +639,29 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
     </div>
   </div>
 </section>
-<section class="pg jb what" data-no="9-1" style="--c:#5f7a1c;--cd:#415313;--b:#cfd9b4;--s:#f3f6ec" aria-label="곳간장부란">
+<section class="pg jb what" data-no="9-1" style="--c:#5f7a1c;--cd:#415313;--b:#cfd9b4;--s:#f3f6ec" aria-label="곳간장부 사용법">
   <div class="in">
     <div>
-      <span class="no">사장님 장부 · 곳간장부란</span>
-      <h2>🌾 곳간장부는 <small>재고</small></h2>
-      <p class="def">곳간장부는 <b>가게에 물건이 몇 개 남았는지</b> 적어 두는 휴대폰 장부예요.</p>
-      <div class="flow"><span>물건 들어옴</span><i>→</i><span class="mid">곳간장부</span><i>→</i><span>물건 나감</span><i>→</i><span>남은 수 · 모자란 것</span></div>
-      <div class="when"><h3>무엇을 적나요</h3><p>들어온 물건(<b>입고</b>)과 나간 물건(<b>출고</b>)을 숫자로만 적어요.</p></div>
-      <div class="when"><h3>무엇이 저절로 되나요</h3><ul><li>남은 수를 <b>저절로</b> 계산해요</li><li><b>모자란 물건</b>은 숫자로 따로 알려 줘요</li><li>날짜별로 언제 들고 났는지 남아요</li></ul></div>
-      <div class="when"><h3>어디에 남나요</h3><p>적은 내용은 <b>내 휴대폰</b>에 남아요. <b>「가게 열쇠」</b>를 만들면 서버에도 보관돼서, 폰과 가게 컴퓨터에서 같은 장부를 봐요.</p></div>
+      <span class="no">사장님 장부 · 곳간장부 사용법</span>
+      <h2>🌾 곳간장부, 이렇게 씁니다 <small>표로 보기</small></h2>
+      <p class="def">생수 한 가지로 3일 동안 써 본 예시예요. <b>누른 버튼</b>마다 <b>남은 수</b>가 저절로 바뀝니다.</p>
+      <div class="xl">
+        <div class="xl-top">📗 곳간장부 · 입출고 기록</div>
+        <div class="xl-wrap"><table>
+          <tr class="xl-col"><th></th><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td></tr>
+          <tr class="xl-head"><th>1</th><td>날짜</td><td>누른 버튼</td><td>품목</td><td>수량</td><td>남은 수</td></tr>
+          <tr><th>2</th><td>12/1</td><td><b>+ 품목 추가</b></td><td>생수 500ml</td><td>시작 50 · 안전 20</td><td><b>50</b></td></tr><tr><th>3</th><td>12/1</td><td><b>입고</b></td><td>생수 500ml</td><td>+30</td><td><b>80</b></td></tr><tr><th>4</th><td>12/2</td><td><b>출고</b></td><td>생수 500ml</td><td>−45</td><td><b>35</b></td></tr><tr class="low"><th>5</th><td>12/3</td><td><b>출고</b></td><td>생수 500ml</td><td>−18</td><td><b>17</b> <em>모자람</em></td></tr><tr><th>6</th><td>12/3</td><td><b>입고</b></td><td>생수 500ml</td><td>+40</td><td><b>57</b></td></tr>
+        </table></div>
+      </div>
+      <div class="when"><h3>표 읽는 법</h3><ul><li><b>입고</b>는 더하고, <b>출고</b>는 빼요. 계산은 장부가 해요</li><li>남은 수가 <b>안전 재고(20)</b> 밑으로 내려가면 빨갛게 <b>「모자람」</b>이 떠요</li><li>「모자란 것만」을 누르면 주문할 물건만 모아 보여요</li></ul></div>
     </div>
     <div class="jb-side">
-      <h3 class="how-h">공책으로 할 때와 비교</h3>
-      <table class="vs"><tr><th></th><td>공책·카톡·종이</td><td><b>곳간장부</b></td></tr><tr><th>남은 수</th><td>창고에 가서 하나씩 센다</td><td><b>휴대폰을 열면 바로 보인다</b></td></tr><tr><th>모자란 물건</th><td>다 떨어지고 나서 안다</td><td><b>정한 수 밑이면 미리 알려 준다</b></td></tr><tr><th>기록</th><td>공책·엑셀에 따로 적는다</td><td><b>입고·출고 한 번 누르면 끝</b></td></tr><tr><th>정리</th><td>월말에 다시 계산한다</td><td><b>엑셀로 바로 받는다</b></td></tr></table>
-      <p class="shops"><b>한 줄로 말하면</b>「몇 개 남았지?」를 세지 않고 휴대폰으로 보는 장부</p>
+      <h3 class="how-h">그래프로 보면</h3>
+      <div class="chart">
+        <div class="chart-in"><div class="bar"><span style="height:80%"><b>80</b></span><i>12/1</i></div><div class="bar"><span style="height:35%"><b>35</b></span><i>12/2</i></div><div class="bar low"><span style="height:17%"><b>17</b></span><i>12/3 낮</i></div><div class="bar"><span style="height:57%"><b>57</b></span><i>12/3 저녁</i></div><div class="safe"><span>안전 재고 20</span></div></div>
+        <p class="chart-note">빨간 막대 = 안전 재고 밑으로 내려간 날. 이날 주문해서 저녁에 다시 채웠어요.</p>
+      </div>
+      <div class="when"><h3>하루에 하는 일은 딱 두 가지</h3><ul><li>물건이 <b>들어오면</b> → 「+ 입출고 적기」 → 입고 → 수량</li><li>물건이 <b>나가면</b> → 「+ 입출고 적기」 → 출고 → 수량</li></ul></div>
       <div class="price"><div><span>우리 가게에 맞게 고치기<small>가게 이름을 넣고, 품목·메뉴·항목을 우리 가게 것으로 미리 채워 드립니다. 휴대폰에 앱으로 깔아 드리고, 처음 쓰는 법도 알려 드려요.</small></span><b>3<i>만 원</i></b></div></div>
     </div>
   </div>
