@@ -275,6 +275,19 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
   .jb .price div>span{flex:1 1 100%}
   .jb .price div>b{margin-left:auto}
 }
+
+/* 12/1 휴대폰: 글씨 굵게, 좁은 칸은 아래로, 예시 그림 화면 가득 */
+@media (max-width:600px){
+  body{font-weight:500}
+  .txt,.one,.how span,.jb-try span,.shops,.when li,.when p,.price span small,.vat,.dom span,.steps li,.prod p,.info th,.info td,.biz,.cert span,.promise span,.work span,.quad b small,.contact span,.ft-info{color:#15181E;font-weight:500}
+  .how span,.jb-try span,.price span small,.vat,.prod p,.work span{font-weight:600}
+  .price div{flex-wrap:wrap;row-gap:4px}
+  .price div>span{flex:1 1 100%}
+  .price div>b{margin-left:auto}
+  .jb-shot,.two .thumb,.pics{margin-left:-16px;margin-right:-16px}
+  .jb-shot img,.two .thumb img,.pics img{border-radius:0;border-left:0;border-right:0}
+  .jb-shot .ex{margin-left:16px}
+}
 </style>
 </head>
 <body>
