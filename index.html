@@ -398,6 +398,19 @@ section[data-no="15"] .p15price{grid-column:1}
 /* 12/1 14쪽 오른쪽 예시 그림 진하게 */
 section[data-no="14"] .pics img{filter:contrast(1.25) saturate(1.1)}
 @media (min-width:601px){section[data-no="14"] .pics.mix .ph{width:34%}}
+
+/* 12/1 14쪽 예시를 그림 대신 글씨로 그린 학원 홈페이지 */
+.wmlink{display:block;text-decoration:none;color:inherit}
+.acad .wb-hero.ac{background:linear-gradient(135deg,#eef3fb,#dfe9f8);color:var(--ink);padding:20px}
+.acad .wb-hero.ac small{display:inline-block;background:#fff;color:var(--c);font-weight:800;font-size:15px;border-radius:99px;padding:3px 12px;margin-bottom:10px}
+.acad .wb-hero.ac b{font-size:28px;line-height:1.3;color:#14213d}
+.acad .wb-hero.ac span{display:block;margin-top:8px;font-size:var(--t-small);font-weight:600;color:#33415c;opacity:1}
+.wb-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.wb-btns em{font-style:normal;font-weight:800;font-size:16px;background:var(--c);color:#fff;border-radius:10px;padding:9px 14px}
+.wb-btns em.o{background:#fff;color:#14213d;border:2px solid #14213d}
+.acad .wb-list li{font-size:var(--t-small)}
+.acad .ch-say{margin:0;padding:12px 20px 16px;font-size:var(--t-small);font-weight:600;border-top:1px solid var(--line)}
+section[data-no="14"] .pics img{filter:none}
 </style>
 </head>
 <body>
@@ -837,10 +850,17 @@ section[data-no="14"] .pics img{filter:contrast(1.25) saturate(1.1)}
       </div>
       <p class="vat">부가세 포함</p>
     </div>
-    <div class="pics mix"><span class="ex">예시 · 학원 홈페이지</span>
-      <a href="https://hyeonjuno04-star.github.io/homepage-samples/academy.html" target="_blank" rel="noopener"><picture style="display:contents"><source media="(max-width:600px)" srcset="app/img/w/academy-m.jpg?v=1201f"><img class="pc" src="app/img/w/pc-academy.jpg" alt="학원 홈페이지 예시"></picture></a>
-      <a href="https://hyeonjuno04-star.github.io/homepage-samples/cafe.html" target="_blank" rel="noopener"><picture style="display:contents"><source media="(max-width:600px)" srcset="app/img/w/cafe-m.jpg?v=1201f"><img class="ph" src="app/img/w/cafe.jpg?v=1201b" alt="카페 홈페이지 예시"></picture></a>
-    </div>
+    <a class="wmlink" href="https://hyeonjuno04-star.github.io/homepage-samples/academy.html" target="_blank" rel="noopener"><div class="webex acad" style="--c:#1d5fbf;--b:#c4d4ee;--s:#eef3fb"><span class="ex">예시 · 학원 홈페이지</span>
+      <div class="wb-bar"><i></i><i></i><i></i><span>🔒 www.바른수학.kr</span></div>
+      <div class="wb-hd"><b>바른수학</b><nav><span>학원 소개</span><span>수업 안내</span><span>수업료</span><span>오시는 길</span></nav></div>
+      <div class="wb-hero ac"><small>초5 ~ 중3 · 반 정원 6명</small><b>틀린 문제를 끝까지<br>다시 푸는 교실</b><span>진도보다 오답을 먼저 봐요. 한 반 6명이라 손 드는 걸 놓치지 않습니다.</span><div class="wb-btns"><em>📞 상담 신청</em><em class="o">수업료 보기</em></div></div>
+      <ul class="wb-list">
+        <li><em>공지</em>겨울방학 특강 수강생 모집<small>12-01</small></li>
+        <li><em>수업</em>중2 오답 클리닉 시간 안내<small>11-28</small></li>
+        <li><em>후기</em>틀린 문제를 다시 보니 점수가 올랐어요<small>11-25</small></li>
+      </ul>
+      <p class="ch-say">휴대폰에서도 이렇게 <b>크고 또렷하게</b> 보이는 홈페이지를 만들어 드립니다.</p>
+    </div></a>
   </div>
 </section>
 <section class="pg" data-no="15" style="--c:#667d17;--cd:#43520f;--b:#d1d8b9;--s:#f4f6ef" aria-label="10 / 10 서버 올리기·주소 연결">
