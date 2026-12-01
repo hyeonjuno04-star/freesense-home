@@ -332,6 +332,14 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
 .chart-note{margin:36px 0 0;font-size:var(--t-small);font-weight:600;color:var(--ink);line-height:1.5}
 .in>*{min-width:0}
 @media (max-width:600px){.xl table{font-size:15px}.xl td{white-space:normal;padding:7px 6px}.xl th{width:22px;padding:7px 3px}.xl .xl-col td{padding:3px}.bar i{font-size:14px}}
+
+/* 12/1 10-1 돈길장부: 위 네 칸 */
+.sum4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:-6px 0 16px}
+.sum4 div{border:1.5px solid var(--b);background:var(--s);border-radius:10px;padding:8px 8px;text-align:center}
+.sum4 span{display:block;font-size:15px;font-weight:700;color:var(--ink)}
+.sum4 b{display:block;font-size:19px;color:var(--c)}
+.sum4 .low{background:#fde8e6;border-color:#e9a39b}.sum4 .low b{color:#c62828}
+@media (max-width:600px){.sum4{grid-template-columns:1fr 1fr}}
 /* 12/1 휴대폰: 글씨 굵게, 좁은 칸은 아래로, 예시 그림 화면 가득 */
 @media (max-width:600px){
   body{font-weight:500}
@@ -378,11 +386,11 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
     <a href="#p9"><i>9</i>곳간장부(재고)</a>
     <a href="#p9-1"><i>9-1</i>곳간장부 사용법</a>
     <a href="#p10"><i>10</i>돈길장부(매출·지출)</a>
-    <a href="#p10-1"><i>10-1</i>돈길장부란</a>
+    <a href="#p10-1"><i>10-1</i>돈길장부 사용법</a>
     <a href="#p11"><i>11</i>픽업장부(카톡 주문)</a>
-    <a href="#p11-1"><i>11-1</i>픽업장부란</a>
+    <a href="#p11-1"><i>11-1</i>픽업장부 사용법</a>
     <a href="#p12"><i>12</i>단골장부(도장 적립)</a>
-    <a href="#p12-1"><i>12-1</i>단골장부란</a>
+    <a href="#p12-1"><i>12-1</i>단골장부 사용법</a>
     <a href="#p13"><i>13</i>하는 일 한눈에</a>
     <a href="#p14"><i>14</i>홈페이지</a>
     <a href="#p15"><i>15</i>서버 올리기·주소 연결</a>
@@ -684,21 +692,19 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
     </div>
   </div>
 </section>
-<section class="pg jb what" data-no="10-1" style="--c:#2a5ea8;--cd:#224d8a;--b:#bccbe3;--s:#eef2f9" aria-label="돈길장부란">
+<section class="pg jb what" data-no="10-1" style="--c:#2a5ea8;--cd:#224d8a;--b:#bccbe3;--s:#eef2f9" aria-label="돈길장부 사용법">
   <div class="in">
     <div>
-      <span class="no">사장님 장부 · 돈길장부란</span>
-      <h2>💰 돈길장부는 <small>매출·지출</small></h2>
-      <p class="def">돈길장부는 <b>가게 돈이 어디서 들어오고 어디로 나갔는지</b> 적는 휴대폰 가계부예요.</p>
-      <div class="flow"><span>들어온 돈</span><i>→</i><span class="mid">돈길장부</span><i>→</i><span>나간 돈</span><i>→</i><span>이 달 남은 돈</span></div>
-      <div class="when"><h3>무엇을 적나요</h3><p>들어온 돈과 나간 돈을 날짜·항목·금액으로 적어요. 나간 돈에는 <b>영수증 종류</b>(세금계산서·카드 영수증·없음)도 골라요.</p></div>
-      <div class="when"><h3>무엇이 저절로 되나요</h3><ul><li><b>들어온 돈 · 나간 돈 · 남은 돈</b>을 저절로 더해요</li><li><b>영수증 없는 지출</b>을 따로 모아 보여 줘요</li><li>최근 12달 막대와 항목별 지출을 그려 줘요</li></ul></div>
-      <div class="when"><h3>어디에 남나요</h3><p>적은 내용은 <b>내 휴대폰</b>에 남아요. 달마다 <b>「엑셀로 받기」</b>를 누르면 파일로 따로 보관하고 세무사에게 보낼 수 있어요.</p></div>
+      <span class="no">사장님 장부 · 돈길장부 사용법</span>
+      <h2>💰 돈길장부, 이렇게 씁니다 <small>표로 보기</small></h2>
+      <p class="def">작은 식당이 사흘 동안 적은 예시예요. 적을 때마다 <b>들어온 돈 · 나간 돈 · 남은 돈</b>이 저절로 더해집니다.</p>
+      <div class="xl"><div class="xl-top">📗 돈길장부 · 12월 장부</div><div class="xl-wrap"><table><tr class="xl-col"><th></th><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td></tr><tr class="xl-head"><th>1</th><td>날짜</td><td>누른 버튼</td><td>항목</td><td>금액</td><td>증빙</td></tr><tr><th>2</th><td>12/1</td><td><b>들어온 돈</b></td><td>카드 매출</td><td>420,000</td><td>카드</td></tr><tr><th>3</th><td>12/1</td><td><b>나간 돈</b></td><td>식자재</td><td>180,000</td><td>세금계산서</td></tr><tr><th>4</th><td>12/2</td><td><b>들어온 돈</b></td><td>현금 매출</td><td>150,000</td><td>현금</td></tr><tr><th>5</th><td>12/2</td><td><b>나간 돈</b></td><td>전기요금</td><td>62,000</td><td>카드 영수증</td></tr><tr class="low"><th>6</th><td>12/3</td><td><b>나간 돈</b></td><td>포장용기</td><td>38,000</td><td>없음 <em>증빙 없음</em></td></tr></table></div></div><div class="sum4"><div><span>들어온 돈</span><b>57만 원</b></div><div><span>나간 돈</span><b>28만 원</b></div><div><span>남은 돈</span><b>29만 원</b></div><div class="low"><span>증빙 없는 지출</span><b>3.8만 원</b></div></div>
+      <div class="when"><h3>표 읽는 법</h3><ul><li><b>들어온 돈</b>은 더하고, <b>나간 돈</b>은 빼요. 위 네 칸은 장부가 계산해요</li><li>영수증이 없는 지출은 빨갛게 따로 모여요. 세금 신고 전에 챙기면 돼요</li><li>달이 끝나면 「이 달 장부 엑셀로 받기」로 세무사에게 보내요</li></ul></div>
     </div>
     <div class="jb-side">
-      <h3 class="how-h">공책으로 할 때와 비교</h3>
-      <table class="vs"><tr><th></th><td>공책·카톡·종이</td><td><b>돈길장부</b></td></tr><tr><th>이 달 남은 돈</th><td>통장·카드 내역을 다 뒤진다</td><td><b>첫 화면 네 칸에 바로 나온다</b></td></tr><tr><th>영수증</th><td>상자에 모아 두고 찾는다</td><td><b>적을 때 종류를 같이 골라 둔다</b></td></tr><tr><th>세금 신고</th><td>세무사에게 줄 자료를 다시 만든다</td><td><b>이 달 장부를 엑셀로 바로 보낸다</b></td></tr><tr><th>지난달과 비교</th><td>계산기를 두드린다</td><td><b>12달 막대로 한눈에 본다</b></td></tr></table>
-      <p class="shops"><b>한 줄로 말하면</b>「이 달에 얼마 벌고 얼마 썼지?」가 한 장에 나오는 장부</p>
+      <h3 class="how-h">그래프로 보면 · 어디에 돈이 나갔나</h3>
+      <div class="chart"><div class="chart-in"><div class="bar"><span style="height:89%"><b>18만</b></span><i>식자재</i></div><div class="bar"><span style="height:30%"><b>6.2만</b></span><i>전기요금</i></div><div class="bar low"><span style="height:18%"><b>3.8만</b></span><i>포장용기</i></div></div><p class="chart-note">빨간 막대 = 영수증 없이 나간 돈. 「한눈에 보기」를 누르면 이렇게 항목별로 나와요.</p></div>
+      <div class="when"><h3>날마다 하는 일</h3><ul><li>돈이 <b>들어오면</b> → 「+ 들어온 돈」 → 항목·금액</li><li>돈이 <b>나가면</b> → 「+ 나간 돈」 → 항목·금액·증빙</li></ul></div>
       <div class="price"><div><span>우리 가게에 맞게 고치기<small>가게 이름을 넣고, 품목·메뉴·항목을 우리 가게 것으로 미리 채워 드립니다. 휴대폰에 앱으로 깔아 드리고, 처음 쓰는 법도 알려 드려요.</small></span><b>3<i>만 원</i></b></div></div>
     </div>
   </div>
@@ -721,21 +727,19 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
     </div>
   </div>
 </section>
-<section class="pg jb what" data-no="11-1" style="--c:#2f7d3a;--cd:#215729;--b:#bcd8c0;--s:#eff6f0" aria-label="픽업장부란">
+<section class="pg jb what" data-no="11-1" style="--c:#2f7d3a;--cd:#215729;--b:#bcd8c0;--s:#eff6f0" aria-label="픽업장부 사용법">
   <div class="in">
     <div>
-      <span class="no">사장님 장부 · 픽업장부란</span>
-      <h2>🛒 픽업장부는 <small>카톡 주문</small></h2>
-      <p class="def">픽업장부는 <b>카톡으로 미리 받은 주문을 누가 언제 찾으러 오는지</b> 정리하는 휴대폰 장부예요.</p>
-      <div class="flow"><span>카톡 주문</span><i>→</i><span class="mid">픽업장부</span><i>→</i><span>준비중 → 빼놓음</span><i>→</i><span>찾아감</span></div>
-      <div class="when"><h3>무엇을 적나요</h3><p>손님 이름, <b>휴대폰 뒷자리</b>, 물건, 수량, 가격, <b>찾으러 오는 날</b>을 적어요.</p></div>
-      <div class="when"><h3>무엇이 저절로 되나요</h3><ul><li>금액(수량 × 가격)을 <b>저절로</b> 계산해요</li><li><b>오늘 · 내일 찾으러 올 손님</b>을 골라 보여 줘요</li><li>날짜가 지났는데 <b>안 찾아간 주문</b>을 알려 줘요</li></ul></div>
-      <div class="when"><h3>어디에 남나요</h3><p>적은 내용은 <b>내 휴대폰</b>에 남아요. <b>「엑셀로 받기」</b>로 한 달 주문을 파일로 남겨 둘 수 있어요.</p></div>
+      <span class="no">사장님 장부 · 픽업장부 사용법</span>
+      <h2>🛒 픽업장부, 이렇게 씁니다 <small>표로 보기</small></h2>
+      <p class="def">반찬가게가 단톡방 주문을 적은 예시예요. 상태를 누를 때마다 <b>준비중 → 빼놓음 → 찾아감</b>으로 바뀝니다.</p>
+      <div class="xl"><div class="xl-top">📗 픽업장부 · 12월 3일 주문</div><div class="xl-wrap"><table><tr class="xl-col"><th></th><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td></tr><tr class="xl-head"><th>1</th><td>손님</td><td>뒷자리</td><td>물건</td><td>금액</td><td>찾는 날</td><td>상태</td></tr><tr><th>2</th><td>김○○</td><td>2366</td><td>감자 2kg</td><td>12,000</td><td>12/3</td><td>찾아감</td></tr><tr><th>3</th><td>이○○</td><td>6136</td><td>배추 1포기</td><td>6,500</td><td>12/3</td><td><b>빼놓음</b></td></tr><tr><th>4</th><td>박○○</td><td>2624</td><td>무 2개</td><td>5,000</td><td>12/4</td><td>준비중</td></tr><tr class="low"><th>5</th><td>최○○</td><td>2179</td><td>파 1단</td><td>3,000</td><td>12/2</td><td>안 찾아감 <em>날짜 지남</em></td></tr></table></div></div>
+      <div class="when"><h3>표 읽는 법</h3><ul><li>손님이 오면 <b>뒷자리 4개</b>로 찾고, 상태를 눌러 「찾아감」으로 바꿔요</li><li>찾는 날이 지났는데 안 찾아간 주문은 빨갛게 떠요. 전화 한 통 드리면 돼요</li><li>금액은 수량 × 회원가로 저절로 계산돼요</li></ul></div>
     </div>
     <div class="jb-side">
-      <h3 class="how-h">공책으로 할 때와 비교</h3>
-      <table class="vs"><tr><th></th><td>공책·카톡·종이</td><td><b>픽업장부</b></td></tr><tr><th>주문 확인</th><td>카톡 대화창을 위로 올려 찾는다</td><td><b>날짜별로 줄 세워 보인다</b></td></tr><tr><th>손님이 왔을 때</th><td>이름을 듣고 공책을 뒤진다</td><td><b>뒷자리 4개로 바로 찾는다</b></td></tr><tr><th>안 찾아간 주문</th><td>물건이 남고 나서 안다</td><td><b>날짜 지난 것만 따로 뜬다</b></td></tr><tr><th>준비 상태</th><td>머릿속으로 기억한다</td><td><b>누를 때마다 다음 단계로 바뀐다</b></td></tr></table>
-      <p class="shops"><b>한 줄로 말하면</b>「누가 뭘 언제 찾으러 오지?」를 카톡 대신 보는 장부</p>
+      <h3 class="how-h">그래프로 보면 · 언제 찾으러 오나</h3>
+      <div class="chart"><div class="chart-in"><div class="bar low"><span style="height:44%"><b>1</b></span><i>어제(지남)</i></div><div class="bar"><span style="height:89%"><b>2</b></span><i>오늘</i></div><div class="bar"><span style="height:44%"><b>1</b></span><i>내일</i></div></div><p class="chart-note">빨간 막대 = 날짜가 지났는데 안 찾아간 주문. 위에서 「오늘 찾으러 옴」을 누르면 오늘 것만 보여요.</p></div>
+      <div class="when"><h3>날마다 하는 일</h3><ul><li>카톡 주문이 오면 → 「+ 주문 적기」</li><li>물건을 빼 두면 상태 한 번, 건네면 한 번 더 누르기</li></ul></div>
       <div class="price"><div><span>우리 가게에 맞게 고치기<small>가게 이름을 넣고, 품목·메뉴·항목을 우리 가게 것으로 미리 채워 드립니다. 휴대폰에 앱으로 깔아 드리고, 처음 쓰는 법도 알려 드려요.</small></span><b>3<i>만 원</i></b></div></div>
     </div>
   </div>
@@ -758,21 +762,19 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
     </div>
   </div>
 </section>
-<section class="pg jb what" data-no="12-1" style="--c:#8a2d52;--cd:#872c50;--b:#dcbcc9;--s:#f8eff3" aria-label="단골장부란">
+<section class="pg jb what" data-no="12-1" style="--c:#8a2d52;--cd:#872c50;--b:#dcbcc9;--s:#f8eff3" aria-label="단골장부 사용법">
   <div class="in">
     <div>
-      <span class="no">사장님 장부 · 단골장부란</span>
-      <h2>⭐ 단골장부는 <small>도장 적립</small></h2>
-      <p class="def">단골장부는 <b>종이 쿠폰 대신 휴대폰 뒷자리 4개로 도장을 찍어 주는</b> 가게용 적립 장부예요.</p>
-      <div class="flow"><span>손님 뒷자리 4개</span><i>→</i><span class="mid">단골장부</span><i>→</i><span>도장 1개</span><i>→</i><span>다 차면 선물</span></div>
-      <div class="when"><h3>무엇을 적나요</h3><p>계산할 때 손님 <b>휴대폰 뒷자리 4개</b>만 넣어요. 처음 온 손님은 그 자리에서 바로 가입돼요.</p></div>
-      <div class="when"><h3>무엇이 저절로 되나요</h3><ul><li><b>하루 1개씩</b> 도장이 쌓여요</li><li>도장이 다 차면 <b>선물 받을 손님</b>으로 떠요</li><li>한동안 <b>안 온 단골</b>을 주황색으로 알려 줘요</li></ul></div>
-      <div class="when"><h3>어디에 남나요</h3><p>도장 기록은 <b>가게 휴대폰</b>에 남아요. 손님은 앱을 깔지 않아도 되고, 종이 쿠폰도 필요 없어요.</p></div>
+      <span class="no">사장님 장부 · 단골장부 사용법</span>
+      <h2>⭐ 단골장부, 이렇게 씁니다 <small>표로 보기</small></h2>
+      <p class="def">카페가 도장 10개에 커피 1잔으로 쓰는 예시예요. 손님 <b>뒷자리 4개</b>만 넣으면 도장이 쌓입니다.</p>
+      <div class="xl"><div class="xl-top">📗 단골장부 · 회원 명단</div><div class="xl-wrap"><table><tr class="xl-col"><th></th><td>A</td><td>B</td><td>C</td><td>D</td></tr><tr class="xl-head"><th>1</th><td>뒷자리</td><td>도장</td><td>마지막 방문</td><td>상태</td></tr><tr><th>2</th><td>2366</td><td>10 / 10</td><td>12/3</td><td><b>선물 받을 손님</b></td></tr><tr><th>3</th><td>6136</td><td>7 / 10</td><td>12/2</td><td>단골</td></tr><tr><th>4</th><td>2179</td><td>1 / 10</td><td>12/3</td><td>오늘 가입</td></tr><tr class="low"><th>5</th><td>2624</td><td>4 / 10</td><td>10/28</td><td>안 온 지 한 달 <em>안부 보내기</em></td></tr></table></div></div>
+      <div class="when"><h3>표 읽는 법</h3><ul><li>도장은 <b>하루에 1개</b>씩 쌓여요. 10개가 차면 「선물 받을 손님」에 떠요</li><li>한 달 넘게 안 온 손님은 색이 바뀌어요. 카톡으로 안부를 보내요</li><li>처음 온 손님은 뒷자리만 넣으면 그 자리에서 가입돼요</li></ul></div>
     </div>
     <div class="jb-side">
-      <h3 class="how-h">공책으로 할 때와 비교</h3>
-      <table class="vs"><tr><th></th><td>공책·카톡·종이</td><td><b>단골장부</b></td></tr><tr><th>쿠폰</th><td>손님이 종이를 잃어버린다</td><td><b>뒷자리만 말하면 된다</b></td></tr><tr><th>선물 줄 때</th><td>쿠폰 칸을 하나씩 센다</td><td><b>다 찬 손님이 따로 뜬다</b></td></tr><tr><th>안 오는 단골</th><td>누가 안 오는지 모른다</td><td><b>한 달 넘으면 주황색으로 뜬다</b></td></tr><tr><th>비용</th><td>쿠폰을 계속 인쇄한다</td><td><b>인쇄할 것이 없다</b></td></tr></table>
-      <p class="shops"><b>한 줄로 말하면</b>종이 쿠폰 없이 단골을 챙기는 도장 장부</p>
+      <h3 class="how-h">그래프로 보면 · 선물까지 몇 개 남았나</h3>
+      <div class="chart"><div class="chart-in"><div class="bar"><span style="height:89%"><b>10</b></span><i>2366</i></div><div class="bar"><span style="height:62%"><b>7</b></span><i>6136</i></div><div class="bar low"><span style="height:35%"><b>4</b></span><i>2624</i></div><div class="bar"><span style="height:12%"><b>1</b></span><i>2179</i></div><div class="safe" style="bottom:89%"><span>선물 10개</span></div></div><p class="chart-note">점선까지 차면 선물이에요. 빨간 막대 = 한 달 넘게 안 온 손님.</p></div>
+      <div class="when"><h3>날마다 하는 일</h3><ul><li>손님이 계산할 때 → 「계산대」 → 뒷자리 4개</li><li>「선물 받을 손님」에 뜨면 선물 드리고 기록</li></ul></div>
       <div class="price"><div><span>우리 가게에 맞게 고치기<small>가게 이름을 넣고, 품목·메뉴·항목을 우리 가게 것으로 미리 채워 드립니다. 휴대폰에 앱으로 깔아 드리고, 처음 쓰는 법도 알려 드려요.</small></span><b>3<i>만 원</i></b></div></div>
     </div>
   </div>
