@@ -30,6 +30,9 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
 .hd .goods a:hover{border-color:#13722c;color:#13722c}
 .hd .call{text-decoration:none;white-space:nowrap}
 .hd .call{background:#13722c;color:#fff;padding:7px 13px;border-radius:9px;font-weight:700}
+.hd .acts{display:flex;gap:8px;align-items:center}
+.hd .kakao{text-decoration:none;white-space:nowrap;background:#FEE500;color:#191919;padding:7px 13px;border-radius:9px;font-weight:700}
+@media (max-width:600px){.hd{column-gap:6px}.hd .acts{gap:5px}.hd .kakao,.hd .call{padding:6px 7px;font-size:13px}.hd .kx{display:none}}
 .deck{position:relative;flex:1;min-height:0;overflow:hidden;overflow:clip}
 .pages{display:flex;height:100%;transition:transform .45s ease;will-change:transform}
 .pg{flex:0 0 100%;width:100%;height:100%;overflow-y:auto;background:#fff;border-top:8px solid var(--c,#16202E);padding:28px 96px 96px}
@@ -438,7 +441,8 @@ section[data-no="14"] .pics img{filter:none}
     <a href="#p14"><i>14</i>홈페이지</a>
     <a href="#p15"><i>15</i>서버 올리기·주소 연결</a>
   </nav>
-  <a class="call" href="tel:01046825900">☎ 010-4682-5900</a>
+  <div class="acts"><a class="kakao" href="https://pf.kakao.com/_mDcnX/friend" target="_blank" rel="noopener"><span class="kx">💬 </span>카톡<span class="kx"> 채널</span> 추가</a>
+  <a class="call" href="tel:01046825900">☎ 010-4682-5900</a></div>
 </header>
 
 <main class="deck" id="deck">
