@@ -86,6 +86,13 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
 .work strong{margin-top:auto;font-size:var(--t-body);color:var(--wc)}
 .wide{grid-column:1/-1}
 .promise{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.faqin{max-width:1220px;margin:0 auto}
+.faqs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0;padding:0;list-style:none;counter-reset:q}
+.faqs li{border:2px solid var(--b);background:var(--s);border-radius:14px;padding:12px 16px;counter-increment:q}
+.faqs b{display:block;font-size:var(--t-head);color:var(--c);margin-bottom:2px}
+.faqs b::before{content:"Q" counter(q) ". "}
+.faqs span{font-size:var(--t-body);color:var(--ink)}
+@media (max-width:1000px){.faqs{grid-template-columns:1fr}}
 .steps{display:grid;gap:10px;margin:0;padding:0;list-style:none}
 .steps li{display:flex;gap:14px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:13px 16px;font-size:var(--t-small);color:var(--muted)}
 .steps li b{color:var(--ink)}
@@ -423,10 +430,16 @@ section[data-no="14"] .pics img{filter:none}
 "address":{"@type":"PostalAddress","streetAddress":"담방로21번길 55, 뉴서울아파트상가 2층 225호","addressLocality":"남동구","addressRegion":"인천광역시","addressCountry":"KR"},
 "areaServed":"대한민국","knowsAbout":["홈페이지 제작","카톡 챗봇","컴퓨터 원격 관리","업무 자동화","장부 앱","공공기관 홈페이지"]},
 {"@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"얼마예요?","acceptedAnswer":{"@type":"Answer","text":"가게 홈페이지는 15만·25만·35만 원이고, 가격은 홈페이지에 모두 공개되어 있습니다."}},
-{"@type":"Question","name":"며칠 걸려요?","acceptedAnswer":{"@type":"Answer","text":"모든 작업은 5일 안에 완성합니다."}},
-{"@type":"Question","name":"사진만 보내면 되나요?","acceptedAnswer":{"@type":"Answer","text":"네. 가게 사진과 기본 정보만 보내 주시면 나머지는 프리쎈스가 만듭니다."}},
-{"@type":"Question","name":"관공서·학교도 되나요?","acceptedAnswer":{"@type":"Answer","text":"네. 여성기업·창업기업·SW사업자로 나라장터와 학교장터에 등록되어 있어 기관 계약이 가능합니다."}}
+{"@type": "Question", "name": "얼마예요?", "acceptedAnswer": {"@type": "Answer", "text": "가게 홈페이지는 15만·25만·35만 원입니다(부가세 포함). 모든 가격은 이 홈페이지에 공개되어 있습니다."}},
+{"@type": "Question", "name": "며칠 걸려요?", "acceptedAnswer": {"@type": "Answer", "text": "모든 작업은 5일 안에 끝냅니다."}},
+{"@type": "Question", "name": "사진만 보내면 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 가게 사진을 보내 주시고, 정해진 질문지에 답만 해 주시면 됩니다."}},
+{"@type": "Question", "name": "만든 뒤에 바꾸고 싶으면요?", "acceptedAnswer": {"@type": "Answer", "text": "관리(선택) 월 1만 원으로 사진·글을 바꿔 드립니다. 1년을 미리 내시면 10만 원입니다."}},
+{"@type": "Question", "name": "주소(도메인)도 만들어 주나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 내 주소(도메인)와 서버 1년이 가격에 들어 있습니다."}},
+{"@type": "Question", "name": "휴대폰에서도 잘 보이나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 휴대폰 화면을 먼저 보고 만듭니다."}},
+{"@type": "Question", "name": "네이버·구글에서 찾아지나요?", "acceptedAnswer": {"@type": "Answer", "text": "검색 등록까지 해 드리고, 가게 정보를 꼼꼼히 넣어 검색에 잘 잡히게 만듭니다."}},
+{"@type": "Question", "name": "카톡 문의에 자동으로 답할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 카톡 상담 챗봇이 자주 묻는 질문에 밤에도 바로 답합니다(19만 원부터)."}},
+{"@type": "Question", "name": "관공서·학교도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 여성기업·창업기업·SW사업자로 나라장터·학교장터에 등록되어 있습니다."}},
+{"@type": "Question", "name": "세금계산서 나오나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 사업자 거래는 세금계산서를 발행해 드립니다."}}
 ]}]}
 </script>
 </head>
@@ -453,6 +466,7 @@ section[data-no="14"] .pics img{filter:none}
     <a href="#p12-1"><i>12-1</i>단골장부 사용법</a>
     <a href="#p13"><i>13</i>하는 일 한눈에</a>
     <a href="#p14"><i>14</i>홈페이지</a>
+    <a href="#p14-1"><i>14-1</i>자주 묻는 질문</a>
     <a href="#p15"><i>15</i>서버 올리기·주소 연결</a>
   </nav>
   <div class="acts"><a class="kakao" href="https://pf.kakao.com/_mDcnX/friend" target="_blank" rel="noopener"><span class="kx">💬 </span>카톡<span class="kx"> 채널</span> 추가</a>
@@ -879,6 +893,24 @@ section[data-no="14"] .pics img{filter:none}
       </ul>
       <p class="ch-say">휴대폰에서도 이렇게 <b>크고 또렷하게</b> 보이는 홈페이지를 만들어 드립니다.</p>
     </div></a>
+  </div>
+</section>
+<section class="pg" data-no="14-1" style="--c:#2a8469;--cd:#1d5c49;--b:#bfdad2;--s:#f0f6f4" aria-label="자주 묻는 질문">
+  <div class="faqin">
+      <span class="no">자주 묻는 질문</span>
+      <h2>사장님들이 많이 물어보세요</h2>
+      <ol class="faqs">
+        <li><b>얼마예요?</b><span>가게 홈페이지는 15만·25만·35만 원입니다(부가세 포함). 모든 가격은 이 홈페이지에 공개되어 있습니다.</span></li>
+        <li><b>며칠 걸려요?</b><span>모든 작업은 5일 안에 끝냅니다.</span></li>
+        <li><b>사진만 보내면 되나요?</b><span>네. 가게 사진을 보내 주시고, 정해진 질문지에 답만 해 주시면 됩니다.</span></li>
+        <li><b>만든 뒤에 바꾸고 싶으면요?</b><span>관리(선택) 월 1만 원으로 사진·글을 바꿔 드립니다. 1년을 미리 내시면 10만 원입니다.</span></li>
+        <li><b>주소(도메인)도 만들어 주나요?</b><span>네. 내 주소(도메인)와 서버 1년이 가격에 들어 있습니다.</span></li>
+        <li><b>휴대폰에서도 잘 보이나요?</b><span>네. 휴대폰 화면을 먼저 보고 만듭니다.</span></li>
+        <li><b>네이버·구글에서 찾아지나요?</b><span>검색 등록까지 해 드리고, 가게 정보를 꼼꼼히 넣어 검색에 잘 잡히게 만듭니다.</span></li>
+        <li><b>카톡 문의에 자동으로 답할 수 있나요?</b><span>네. 카톡 상담 챗봇이 자주 묻는 질문에 밤에도 바로 답합니다(19만 원부터).</span></li>
+        <li><b>관공서·학교도 되나요?</b><span>네. 여성기업·창업기업·SW사업자로 나라장터·학교장터에 등록되어 있습니다.</span></li>
+        <li><b>세금계산서 나오나요?</b><span>네. 사업자 거래는 세금계산서를 발행해 드립니다.</span></li>
+      </ol>
   </div>
 </section>
 <section class="pg" data-no="15" style="--c:#667d17;--cd:#43520f;--b:#d1d8b9;--s:#f4f6ef" aria-label="10 / 10 서버 올리기·주소 연결">
