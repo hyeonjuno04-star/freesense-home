@@ -361,6 +361,14 @@
 .ez-msg{font-size:18px;margin:8px 0 16px;min-height:27px}
 .ez-msg.ok{color:#1d6b3a;font-weight:700}.ez-msg.bad{color:#b3261e;font-weight:700}
 </style>
+<style>
+.ebook{margin-top:26px;padding:22px 18px;border:2px solid var(--gold);border-radius:14px;background:#fffaf0;text-align:left}
+.ebook h3{font-size:22px;margin:0 0 10px}.ebook p{font-size:18px;line-height:1.7;margin:0 0 10px}
+.ebook .buy-row,.buy .buy-row{font-size:19px}.ebook .buy-row b,.buy .buy-row b{color:var(--seal)}
+.ebook .cta{display:block;text-align:center;margin-top:10px;font-size:19px}.buy .cta{font-size:19px}
+.ebook .buy-note,.buy-note{font-size:16px;margin:10px 0 0}
+@media print{.ebook{display:none!important}}
+</style>
 </head>
 <body>
 
@@ -428,15 +436,20 @@
           <li>재물운 · 직업 적성 · 애정·결혼운 · 건강</li>
           <li>2027년 정미년, 나에게 어떤 해인가</li>
           <li>10년마다 바뀌는 대운과 앞으로 5년 흐름</li>
+          <li><b>사주 공부 입문 편 23쪽</b></li>
         </ul>
         <div class="buy">
-          <div class="buy-row"><span>내 사주 풀이 문서 (PDF)</span><b>5,000원</b></div>
-          <label class="buy-add"><input type="checkbox" id="addBook">
-            <span><b>＋5,000원 · 사주 공부 전자책 3권 같이 받기</b><small>입문·중급·심화 (휴대폰용 95쪽) — 내 풀이를 직접 읽어 볼 수 있어요</small></span></label>
-          <div class="buy-row total"><span>모두</span><b id="buyTotal">5,000원</b></div>
+          <div class="buy-row"><span>내 사주 풀이 + 입문 편</span><b>5,000원</b></div>
           <a class="cta" id="ctaLink" href="https://pf.kakao.com/_mDcnX/chat" target="_blank" rel="noopener">카톡으로 주문하기 →</a>
-          <p class="buy-note">카톡에 <b>이름(별명) · 양력/음력 · 생년월일 · 태어난 시각 · 성별</b>을 보내 주세요. 3일 안에 PDF로 보내 드려요.</p>
+          <p class="buy-note">카톡에 <b>이름(별명) · 양력/음력 · 생년월일 · 태어난 시각 · 성별</b>을 보내 주세요. 3일 안에 풀이와 입문 편을 PDF로 보내 드려요.</p>
         </div>
+      </div>
+      <div class="ebook">
+        <h3>더 궁금하시면 중급과 심화 과정을 보내 드려요</h3>
+        <p>휴대폰으로 신청하시면 <b>중급 30쪽 · 심화 42쪽</b>을 휴대폰으로 보내 드려요.</p>
+        <div class="buy-row"><span>중급 + 심화 과정</span><b>5,000원</b></div>
+        <a class="cta" href="https://pf.kakao.com/_mDcnX/chat" target="_blank" rel="noopener">카톡으로 주문하기 →</a>
+        <p class="buy-note">카톡에 <b>「중급 심화」</b>라고 보내 주세요.</p>
       </div>
       <p class="disclaimer">
         ※ 연주는 절기상 입춘(立春) 시각을, 월주는 각 달의 절입일을 정밀 계산하여 산출합니다.<br>
@@ -9277,10 +9290,6 @@ document.getElementById('calcBtn').addEventListener('click',function(){
 });
 </script>
 
-<script>
-(function(){var c=document.getElementById('addBook'),t=document.getElementById('buyTotal');
-c.addEventListener('change',function(){t.textContent=(c.checked?'10,000':'5,000')+'원';});})();
-</script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)}, b8=$('b8'), m=$('b8msg'), ts=$('tsel');
