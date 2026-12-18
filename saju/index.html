@@ -353,6 +353,14 @@
   @media(max-width:600px){.locked{padding-left:10px!important;padding-right:10px!important}.buy{padding:12px 10px}.result-card{padding-left:14px!important;padding-right:14px!important}}
   .fs-btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;border-radius:999px;padding:11px 22px;font-weight:700}
 </style>
+<style>
+.ez label,.card>div>label{font-size:17px}.radio-row .radio-pill{font-size:20px;padding:13px 8px}#calcBtn{font-size:22px;padding:17px}
+.ez-in{width:100%;box-sizing:border-box;font-size:24px;padding:14px 12px;border:2px solid var(--line);background:#fff;font-family:inherit;color:inherit;margin-top:4px}
+.ez-in:focus{outline:3px solid #a63a2b55;border-color:#a63a2b}
+.ez-in::placeholder{font-size:19px;color:#8a8175}
+.ez-msg{font-size:18px;margin:8px 0 16px;min-height:27px}
+.ez-msg.ok{color:#1d6b3a;font-weight:700}.ez-msg.bad{color:#b3261e;font-weight:700}
+</style>
 </head>
 <body>
 
@@ -371,30 +379,19 @@
         <label class="radio-pill" data-val="lunar"><input type="radio" name="calType">음력</label>
       </div>
     </div>
-    <div class="field-row">
-      <div class="field" id="dateFieldWrap">
-        <label id="dateLabel" for="bdate">태어난 날짜 (양력)</label>
-        <input type="date" id="bdate" value="1990-05-15">
-        <div id="lunarDateRow" style="display:none;margin-top:8px;">
-          <div style="display:flex;gap:8px;">
-            <input type="number" id="lYear" placeholder="년" value="1990" style="width:33%;padding:11px 8px;border:1px solid var(--line);font-size:14px;">
-            <input type="number" id="lMonth" placeholder="월" value="4" min="1" max="12" style="width:33%;padding:11px 8px;border:1px solid var(--line);font-size:14px;">
-            <input type="number" id="lDay" placeholder="일" value="21" min="1" max="30" style="width:33%;padding:11px 8px;border:1px solid var(--line);font-size:14px;">
-          </div>
-          <label class="time-unknown" style="margin-top:8px;">
-            <input type="checkbox" id="isLeapMonth"> 윤달이에요 (예: 윤4월)
-          </label>
-        </div>
-      </div>
-      <div class="field">
-        <label for="btime">태어난 시각</label>
-        <input type="time" id="btime" value="14:30">
+    <div class="ez">
+      <label id="dateLabel" for="b8">태어난 날 (양력)</label>
+      <input type="text" id="b8" class="ez-in" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="숫자 8개  예) 19600516">
+      <div id="b8msg" class="ez-msg" aria-live="polite">년·월·일을 이어서 숫자만 쳐 주세요</div>
+      <label class="time-unknown" id="leapRow" style="display:none;margin:0 0 14px;font-size:16px;"><input type="checkbox" id="isLeapMonth"> 윤달이에요</label>
+      <label for="tsel">태어난 시각</label>
+      <select id="tsel" class="ez-in"><option value="x">몰라요</option><option value="00:00">밤 12시</option><option value="01:00">새벽 1시</option><option value="02:00">새벽 2시</option><option value="03:00">새벽 3시</option><option value="04:00">새벽 4시</option><option value="05:00">새벽 5시</option><option value="06:00">아침 6시</option><option value="07:00">아침 7시</option><option value="08:00">아침 8시</option><option value="09:00">아침 9시</option><option value="10:00">아침 10시</option><option value="11:00">아침 11시</option><option value="12:00">낮 12시</option><option value="13:00">낮 1시</option><option value="14:00">낮 2시</option><option value="15:00">낮 3시</option><option value="16:00">낮 4시</option><option value="17:00">저녁 5시</option><option value="18:00">저녁 6시</option><option value="19:00">저녁 7시</option><option value="20:00">저녁 8시</option><option value="21:00">밤 9시</option><option value="22:00">밤 10시</option><option value="23:00">밤 11시</option></select>
+      <div hidden>
+        <input type="date" id="bdate"><div id="lunarDateRow"></div>
+        <input type="number" id="lYear"><input type="number" id="lMonth"><input type="number" id="lDay">
+        <input type="time" id="btime"><input type="checkbox" id="timeUnknown" checked>
       </div>
     </div>
-    <label class="time-unknown">
-      <input type="checkbox" id="timeUnknown"> 태어난 시각을 몰라요 (시주 제외하고 확인)
-    </label>
-
     <div style="margin-top:20px;">
       <label>성별</label>
       <div class="radio-row" id="genderRow">
@@ -449,11 +446,6 @@
   </div>
 </div>
 
-<div class="wrap"><div class="fs-card">
-  <div class="fs-t">이 사주 계산기, 프리쎈스가 직접 만들었어요</div>
-  <p>프리쎈스는 작은 가게·회사·기관의 IT 회사예요. 가게 홈페이지, 카톡 챗봇, 장부 프로그램도 이렇게 만들어 드려요.</p>
-  <a class="fs-btn" href="https://freesense.kr/">프리쎈스 구경하기 →</a>
-</div></div>
 <footer>ⓒ 프리쎈스 · freesense.kr<br>사주 풀이는 재미와 참고용이에요. 중요한 결정은 본인의 판단으로 하세요.</footer>
 
 <script>
@@ -9288,6 +9280,38 @@ document.getElementById('calcBtn').addEventListener('click',function(){
 <script>
 (function(){var c=document.getElementById('addBook'),t=document.getElementById('buyTotal');
 c.addEventListener('change',function(){t.textContent=(c.checked?'10,000':'5,000')+'원';});})();
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)}, b8=$('b8'), m=$('b8msg'), ts=$('tsel');
+function lunar(){return document.querySelector('#calTypeRow .active').dataset.val==='lunar'}
+function p2(n){return ('0'+n).slice(-2)}
+function say(t,c){m.textContent=t;m.className='ez-msg '+(c||'')}
+function apply(force){
+  var d=b8.value.replace(/\D/g,''), L=lunar();
+  $('leapRow').style.display=L?'':'none'; if(!L)$('isLeapMonth').checked=false;
+  $('bdate').value='';$('lYear').value='';$('lMonth').value='';$('lDay').value='';
+  if(d.length<8){ if(force) say(d.length?'숫자가 '+d.length+'개예요. 8개를 쳐 주세요. 예) 19600516':'태어난 날을 숫자 8개로 쳐 주세요. 예) 19600516','bad');
+    else say('년·월·일을 이어서 숫자만 쳐 주세요'); return false; }
+  var y=+d.slice(0,4),mo=+d.slice(4,6),da=+d.slice(6,8),ok=y>=1900&&y<=new Date().getFullYear()&&mo>=1&&mo<=12&&da>=1;
+  if(ok&&!L){var t=new Date(y,mo-1,da);ok=t.getMonth()===mo-1&&t.getDate()===da&&t<=new Date();}
+  if(ok&&L){try{Lunar.fromYmd(y,$('isLeapMonth').checked?-mo:mo,da).getSolar();}catch(e){ok=false;}}
+  if(!ok){say('없는 날짜예요. 다시 봐 주세요. 예) 19600516','bad');return false;}
+  $('bdate').value=y+'-'+p2(mo)+'-'+p2(da);$('lYear').value=y;$('lMonth').value=mo;$('lDay').value=da;
+  say((L?'음력 ':'')+y+'년 '+($('isLeapMonth').checked?'윤':'')+mo+'월 '+da+'일','ok');return true;
+}
+function time(){var x=ts.value==='x';$('timeUnknown').checked=x;$('btime').value=x?'':ts.value;}
+b8.addEventListener('input',function(){apply(false)});
+$('isLeapMonth').addEventListener('change',function(){apply(false)});
+document.querySelectorAll('#calTypeRow .radio-pill').forEach(function(p){p.addEventListener('click',function(){setTimeout(function(){apply(false)},0)})});
+ts.addEventListener('change',time);
+document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('#calcBtn')&&e.isTrusted){time();if(!apply(true)){e.stopImmediatePropagation();e.preventDefault();b8.focus();}}},true);
+b8.addEventListener('keydown',function(e){if(e.key==='Enter'){time();if(apply(true))$('calcBtn').click();}});
+// 결제하고 돌아온 손님: 채워진 생일을 새 칸에도 보여 준다
+window.ezFill=function(s){var p=s.split('|'),d=p[2].split('-');b8.value=d[0]+p2(d[1])+p2(d[2]);ts.value=p[3]==='x'?'x':('0'+p[3]).slice(-5).slice(0,2)+':00';var lp=$('isLeapMonth').checked;say((p[1]==='S'?'':'음력 ')+d[0]+'년 '+(lp?'윤':'')+(+d[1])+'월 '+(+d[2])+'일','ok');$('leapRow').style.display=p[1]==='S'?'none':'';};
+// 새로 여는 화면은 빈칸, 시각은 몰라요
+time();
+})();
 </script>
 </body>
 </html>
