@@ -421,6 +421,39 @@ button.dae-chip:focus-visible,.taste summary:focus-visible{outline:3px solid #1c
 .alladv .pgs img{display:block;width:100%;height:auto;margin:0 0 6px}.alladv .pgs{padding:0 6px 10px}
 @media(max-width:600px){.alladv{margin-left:-18px;margin-right:-18px}.alladv>.sec-title,.alladv>.al,.alladv>.bk{padding:0 14px}}
 </style>
+<style>
+.sec p.nai-sub{font-size:17px;line-height:1.7;margin:16px 0 0;color:#3a4a40}
+.nai-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:20px 0 10px}
+.nai-nav b{font-size:20px;color:#2f6b46;text-align:center;line-height:1.35}
+.nai-nav button{border:2px solid #2f6b46;background:#fff;color:#2f6b46;border-radius:10px;font-family:inherit;font-size:17px;font-weight:700;padding:11px 12px;min-height:48px;cursor:pointer;white-space:nowrap}
+.nai-nav button:disabled{visibility:hidden}
+.nai-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.nai-grid button{border:2px solid #cfc6b4;background:#f8f5ee;border-radius:10px;font-family:inherit;color:#2b261f;padding:9px 2px;min-height:66px;cursor:pointer;line-height:1.35}
+.nai-grid button b{display:block;font-size:20px}.nai-grid button span{display:block;font-size:15px;color:#4f463b}
+.nai-grid button.on{border-color:#2f6b46;background:#eef4ef}
+.nai-grid button.sel{background:#2f6b46;border-color:#2f6b46;color:#fff}.nai-grid button.sel span{color:#fff}
+.nai-grid button:focus-visible,.nai-nav button:focus-visible{outline:3px solid #1c1c1c;outline-offset:2px}
+.nai-box{background:#fff;border:2px solid #2f6b46;border-radius:12px;padding:17px 16px;margin-top:12px;font-size:18px;line-height:1.75}
+.nai-box h4{margin:0 0 2px;font-size:18px;color:#4f463b;font-weight:700}.nai-box .t{font-size:23px;font-weight:900;color:#2f6b46;line-height:1.4;margin:0 0 8px}
+.nai-box p{margin:0 0 10px}.nai-box .do{border-top:1px solid #d9e4dc;padding-top:10px}.nai-box .do b{color:#2f6b46}.nai-box .do b.no{color:#a8382a}
+.nai-box small{display:block;font-size:16px;line-height:1.6;color:#4f463b}
+@media(max-width:420px){.nai-grid{gap:6px}.nai-nav button{padding:11px 9px;font-size:16px}.nai-nav b{font-size:18px}}
+@media print{.nai-nav,.nai-grid{display:none!important}}
+</style>
+<style>
+#winBtn{display:block;border:0;width:100%;cursor:pointer;font-family:inherit;background:#a63a2b;color:#fff;border-radius:8px;font-weight:700;font-size:22px;padding:18px 10px;margin:12px 0 4px}
+#win{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#f3ead8;color:#1c1c1c}
+#win::backdrop{background:rgba(0,0,0,.6)}body.win-on{overflow:hidden}
+.win-top{position:sticky;top:0;z-index:2;background:#832c1f;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px}
+.win-top b{font-size:20px;line-height:1.35}.win-top button{border:0;background:#fff;color:#832c1f;font-family:inherit;font-size:18px;font-weight:700;border-radius:8px;padding:11px 18px;min-height:46px;cursor:pointer;white-space:nowrap}
+.win-in{max-width:680px;margin:0 auto;padding:18px 14px 60px}
+.win-in h2{font-size:24px;color:#832c1f;margin:26px 0 10px;line-height:1.4}.win-in h2 small{font-size:18px;color:#4f463b}
+.win-jump{display:grid;grid-template-columns:1fr 1fr;gap:10px}.win-jump button{border:2px solid #832c1f;background:#fff;color:#832c1f;border-radius:10px;font-family:inherit;font-size:19px;font-weight:700;padding:14px 6px;cursor:pointer}
+.win-sec{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:12px;font-size:19px;line-height:1.8}.win-sec h3{font-size:21px;margin:0 0 8px;color:#2f6b46}.win-sec p{margin:0 0 10px}.win-sec img,.win-in .pgs img{display:block;width:100%;height:auto;margin:0 0 6px}
+.win-yr{border-top:1px solid #e4dcc8;padding:10px 0}.win-yr:first-of-type{border-top:0}.win-yr b{color:#832c1f}.win-yr span{display:block;font-size:17px;color:#4f463b;line-height:1.6}
+.win-in .pgs{padding:0 4px 10px}.win-in summary span{flex:1;line-height:1.45;word-break:keep-all}
+.win-top button:focus-visible,.win-jump button:focus-visible,#winBtn:focus-visible{outline:3px solid #1c1c1c;outline-offset:2px}
+</style>
 </head>
 <body>
 
@@ -492,8 +525,8 @@ button.dae-chip:focus-visible,.taste summary:focus-visible{outline:3px solid #1c
 
       <div class="locked">
         <div class="lock-icon">📜</div>
-        <h3>여기서부터는 풀이 문서로 보내 드려요</h3>
-        <p>지금 나온 여덟 글자가 내 인생에서 무슨 뜻인지 A4 3쪽으로 정리해 드려요.</p>
+        <h3>내 사주 풀이 + 입문 편</h3>
+        <p>누르면 새 창이 열리고, 아래 내용을 그 자리에서 바로 읽어요.</p>
         <ul>
           <li>재물운 · 직업 적성 · 애정·결혼운 · 건강</li>
           <li>2027년 정미년, 나에게 어떤 해인가</li>
@@ -502,9 +535,8 @@ button.dae-chip:focus-visible,.taste summary:focus-visible{outline:3px solid #1c
         </ul>
         <div class="buy">
           <div class="buy-row"><span>내 풀이 + 입문 편</span><b>5,000원</b></div>
-          <a class="cta" id="ctaLink" href="https://pf.kakao.com/_mDcnX/chat" target="_blank" rel="noopener">카톡으로 주문하기 →</a>
-          <p class="buy-note" id="sendHow">버튼을 누르면 아래 글이 복사돼요. 카톡 창에 <b>붙여넣기</b>만 하세요. 돈 내는 방법은 카톡으로 알려 드려요. 3일 안에 풀이와 입문 편을 PDF로 보내 드려요.</p>
-          <div class="send" id="sendTxt"></div>
+          <button type="button" class="cta" id="winBtn">풀이 창 열기</button>
+          <p class="buy-note">지금은 결제 준비 중이라 <b>그냥 열려요.</b> 준비가 끝나면 5,000원 결제 뒤에 이 창이 바로 열려요.</p>
         </div>
       </div>
 <div class="alladv taste"><div class="sec-title"><span class="dot"></span>중급 편 · 심화 편 전부 보기</div><p class="al">보고 싶은 장을 누르면 바로 펼쳐져요.</p>
@@ -9172,7 +9204,7 @@ const OHENG_MUCH = {
 
 const PAID = false;
 
-function buildDetail(dGanHangul, counts, ec, isMale, birthYear){
+function buildDetail(dGanHangul, counts, ec, isMale, birthYear, DZ){
   const wrap = document.getElementById('detailBox');
   let html = '';
 
@@ -9192,16 +9224,8 @@ function buildDetail(dGanHangul, counts, ec, isMale, birthYear){
     const list = ec.getYun(isMale?1:0).getDaYun().filter(d=>d.getGanZhi());
     const age = (new Date()).getFullYear() - birthYear + 1;
     let cur=null; list.forEach(d=>{ if(age>=d.getStartAge() && age<=d.getEndAge()) cur=d; });
-    html += '<div class="sec"><div class="sec-title"><span class="dot"></span>지금 나의 시기 — 대운(大運)</div>';
-    if(cur){
-      html += '<div class="dae-now"><div class="big">'+cur.getStartAge()+'세 ~ '+cur.getEndAge()+'세 · '+dko(cur.getGanZhi())+'('+cur.getGanZhi()+') 대운</div>'
-           +  '<div class="why">사주는 열 해마다 흐름이 바뀌어요. 올해 우리 나이로 '+age+'세라서 이 시기를 지나고 있어요.</div></div>';
-    }
-    html += '<p class="dae-ask">나이 칸을 눌러 보세요. 그 10년 풀이가 열려요.</p><div class="dae-list">';
-    list.slice(0,9).forEach(d=>{
-      html += '<button type="button" aria-expanded="false" class="dae-chip'+((cur&&d.getStartAge()===cur.getStartAge())?' on':'')+'" data-gz="'+d.getGanZhi()+'" data-dg="'+dGanHangul+'" data-s="'+d.getStartAge()+'" data-e="'+d.getEndAge()+'" data-age="'+age+'">'+d.getStartAge()+'세 '+dko(d.getGanZhi())+'</button>';
-    });
-    html += '</div><div class="dae-open" id="daeOpen" aria-live="polite"></div></div>';
+    html += '<div class="sec"><div class="sec-title"><span class="dot"></span>지금 나의 시기 — 나이별 풀이</div>';
+    html += '<p class="dae-ask">나이를 눌러 보세요. 한 해 한 해 풀이가 열려요.</p>'+naiInit(dGanHangul,DZ,list,age,birthYear)+'</div>';
   }catch(e){}
   html += tasteHtml(dGanHangul);
 
@@ -9330,11 +9354,10 @@ document.getElementById('calcBtn').addEventListener('click',function(){
 
   try{
     const isMale = document.querySelector('#genderRow .radio-pill.active').dataset.val==='M';
-    buildDetail(dGanHangul, counts, sj.yunEc, isMale, sol[0]);
+    buildDetail(dGanHangul, counts, sj.yunEc, isMale, sol[0], dZhiH);
   }catch(e){ console.warn('해설 생성 실패', e); }
 
-  const ts=document.getElementById('tsel');
-  document.getElementById('sendTxt').textContent='사주 풀이 + 입문 편 주문해요 (5,000원)\n'+(isLunar?'음력 ':'양력 ')+document.getElementById('b8msg').textContent.replace('음력 ','')+'\n태어난 시각: '+ts.options[ts.selectedIndex].text+'\n성별: '+(document.querySelector('#genderRow .active').dataset.val==='M'?'남성':'여성');
+
   document.getElementById('result').style.display='block';
   document.getElementById('result').scrollIntoView({behavior:'smooth',block:'start'});
 });
@@ -9384,7 +9407,7 @@ ts.addEventListener('change',time);
 document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('#calcBtn')&&e.isTrusted){time();if(!apply(true)){e.stopImmediatePropagation();e.preventDefault();b8.focus();}}},true);
 b8.addEventListener('keydown',function(e){if(e.key==='Enter'){time();if(apply(true))$('calcBtn').click();}});
 // 결제하고 돌아온 손님: 채워진 생일을 새 칸에도 보여 준다
-$('ctaLink').addEventListener('click',function(){var t=$('sendTxt').textContent;if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){$('sendHow').innerHTML='<b>복사됐어요.</b> 카톡 창을 길게 눌러 「붙여넣기」 하세요. 돈 내는 방법은 카톡으로 알려 드려요. 3일 안에 풀이와 입문 편을 PDF로 보내 드려요.';},function(){});});
+
 
 window.ezFill=function(s){var p=s.split('|'),d=p[2].split('-');b8.value=d[0]+p2(d[1])+p2(d[2]);apply(false);ts.value=p[3]==='x'?'x':('0'+p[3]).slice(-5).slice(0,2)+':00';var lp=$('isLeapMonth').checked;say((p[1]==='S'?'':'음력 ')+d[0]+'년 '+(lp?'윤':'')+(+d[1])+'월 '+(+d[2])+'일','ok');$('leapRow').style.display=p[1]==='S'?'none':'';time();};
 // 새로 여는 화면은 빈칸, 시각은 몰라요
@@ -9418,6 +9441,95 @@ document.addEventListener('click',e=>{
   const c=e.target.closest('.dae-chip'); if(c) return openDae(c);
 
 });
+</script>
+<script>
+/* 나이별 풀이 : 한 살 = 그해 간지(세운) */
+const NAI_Y={"비견": ["내 뜻대로 서는 해", "남에게 기대기보다 내 힘으로 해 보고 싶어져요. 마음 맞는 사람이 곁에 생기고, 혼자 하던 일에 짝이 붙기도 해요.", "미뤄 둔 내 일을 시작하기", "돈과 몫을 말로만 정하기"], "겁재": ["사람도 지출도 많은 해", "만나는 사람이 늘고 여기저기서 나를 찾아요. 기운은 넘치지만 나가는 돈도 같이 늘기 쉬워요.", "몸을 움직이고 사람들과 어울리기", "보증, 빌려주는 돈, 욱해서 하는 결정"], "식신": ["마음이 편해지는 해", "먹고 자고 일하는 것이 순해져요. 손으로 만들고 말로 풀어내는 일이 잘되고, 꾸준히 한 것이 열매를 맺어요.", "좋아하는 일 하나를 꾸준히 하기", "편하다고 미루기"], "상관": ["재주가 드러나는 해", "하고 싶은 말이 많아지고 솜씨가 눈에 띄어요. 새로운 것을 내놓기 좋은데, 윗사람이나 규칙과는 부딪히기 쉬워요.", "글, 말, 솜씨를 남에게 보여 주기", "홧김에 하는 말, 서류 대충 보기"], "편재": ["크게 움직이는 해", "바깥일이 많아지고 돈이 크게 들어왔다 크게 나가요. 뜻밖의 기회도 오지만 한자리에 오래 머물지는 않아요.", "들어온 돈의 일부를 먼저 떼어 두기", "남의 말만 듣고 큰돈 넣기"], "정재": ["차곡차곡 쌓이는 해", "애쓴 만큼 정직하게 들어와요. 살림과 생활이 자리를 잡고, 작은 것을 모으는 재미가 있어요.", "저축, 살림 정리, 밀린 계산 끝내기", "너무 아끼다 사람 마음 놓치기"], "편관": ["어깨가 무거운 해", "맡는 일과 챙길 사람이 늘어요. 힘은 들어도 이 해를 넘기면 단단해지고, 남들이 나를 다시 봐요.", "일을 줄 세워 급한 것부터 하기", "무리하기, 혼자 다 떠안기"], "정관": ["이름이 바로 서는 해", "맡은 자리에서 인정받고 믿어 주는 사람이 생겨요. 관공서나 문서 일도 순서대로 풀리는 편이에요.", "약속과 날짜를 지키기", "남의 눈만 보다 내 마음 놓치기"], "편인": ["생각이 깊어지는 해", "혼자 있는 시간이 좋아지고 새로 배우고 싶은 것이 생겨요. 느낌이 잘 맞는 대신 걱정도 많아져요.", "배우고 싶던 것 하나 시작하기", "걱정만 하다 때를 넘기기"], "정인": ["도움을 받는 해", "챙겨 주는 사람이 있고 마음이 놓여요. 공부, 자격, 계약 같은 문서 일과 인연이 좋아요.", "도와 달라고 먼저 말하기, 문서 챙기기", "남이 해 주기만 기다리기"]};
+const NAI_Z={"비견": "속으로는 내 자리를 지키고 싶은 마음이 커서, 고집을 조금 덜면 일이 수월해요.", "겁재": "속으로는 남과 견주는 마음이 생기기 쉬우니, 내 걸음으로 가는 것이 이겨요.", "식신": "생활 속에서는 먹을 복이 있고 몸과 마음을 쉬게 할 틈이 나요.", "상관": "생활 속에서는 틀을 바꾸고 싶어져서, 집이나 일하는 방식을 새로 꾸미게 돼요.", "편재": "생활 속에서는 나갈 일과 만날 일이 많아 바쁘게 돌아가요.", "정재": "생활 속에서는 씀씀이가 야무져져서 빈 곳이 메워져요.", "편관": "생활 속에서는 쉴 틈이 적으니, 잠과 끼니를 먼저 지키는 것이 좋아요.", "정관": "생활 속에서는 질서가 잡혀서 정해 둔 일을 지키기 좋아요.", "편인": "생활 속에서는 조용히 나를 돌아보는 시간이 생겨요.", "정인": "생활 속에서는 집안 어른이나 가까운 사람의 도움이 있어요."};
+let NAI=null;
+function yearGz(y){const g=((y-4)%10+10)%10,z=((y-4)%12+12)%12;return GAN_HANJA[g]+ZHI_HANJA[z];}
+function naiInit(dg,dz,list,age,by){
+  const P=list.slice(0,9).map(d=>({s:d.getStartAge(),e:d.getEndAge(),gz:d.getGanZhi()}));
+  if(P.length&&age<P[0].s&&age>0) P.unshift({s:1,e:P[0].s-1,gz:''});
+  let p=P.findIndex(d=>age>=d.s&&age<=d.e);
+  NAI={dg,dz,P,age,by,p:p<0?(age<1?0:P.length-1):p,a:0}; NAI.a=p<0?P[NAI.p].s:age;
+  return '<div class="nai" id="nai">'+naiHtml()+'</div>';
+}
+function naiHtml(){
+  const N=NAI,d=N.P[N.p];let g='';
+  for(let a=d.s;a<=d.e;a++){const y=N.by+a-1;g+='<button type="button" data-a="'+a+'" aria-pressed="'+(a===N.a)+'" class="'+(a===N.age?'on ':'')+(a===N.a?'sel':'')+'"><b>'+a+'세</b><span>'+y+'</span><span>'+(a===N.age?'올해':dko(yearGz(y)))+'</span></button>';}
+  return '<div class="nai-nav"><button type="button" data-go="-1"'+(N.p?'':' disabled')+'>◀ 이전</button><b>'+d.s+'세 ~ '+d.e+'세</b><button type="button" data-go="1"'+(N.p<N.P.length-1?'':' disabled')+'>다음 ▶</button></div>'
+    +'<div class="nai-grid">'+g+'</div><div class="nai-box" aria-live="polite">'+naiText(N.a)+'</div>'
+    +(d.gz?'<p class="nai-sub"><b>이 10년의 큰 흐름 · '+dko(d.gz)+' 대운</b><br>'+DAE_TXT[tenGod(N.dg,d.gz[0])]+'</p>':'');
+}
+function naiText(a){
+  const N=NAI,d=N.P[N.p],y=N.by+a-1,gz=yearGz(y),g=tenGod(N.dg,gz[0]),z=tenGod(N.dg,gz[1]),t=NAI_Y[g];
+  const zi=ZHI_HANJA.indexOf(gz[1]),my=ZHI_HANJA.indexOf(N.dz),grp=x=>({비견:0,겁재:0,식신:1,상관:1,편재:2,정재:2,편관:3,정관:3,편인:4,정인:4})[x];
+  let x='';
+  if((zi+6)%12===my) x+='<p><b>자리가 바뀌기 쉬운 해예요.</b> 이사, 하는 일, 가까운 사람과의 사이에 변화가 생길 수 있으니 미리 준비하면 좋아요.</p>';
+  else if((zi+my)%12===1) x+='<p><b>사람 인연이 좋은 해예요.</b> 가까운 사람과 손발이 잘 맞고, 사이가 멀어졌던 사람과도 풀리기 쉬워요.</p>';
+  if(d.gz){const dz=ZHI_HANJA.indexOf(d.gz[1]);
+    if(grp(tenGod(N.dg,d.gz[0]))===grp(g)) x+='<p>이 10년의 큰 흐름과 같은 기운이 겹쳐서, 다른 해보다 더 크게 느껴져요.</p>';
+    else if((zi+6)%12===dz) x+='<p>이 10년의 큰 흐름과 부딪히는 해라, 계획이 한두 번 바뀔 수 있어요. 여유를 두고 잡으세요.</p>';}
+  if(a<20) x+='<p>어린 나이에는 공부와 친구 쪽으로 보시면 돼요.</p>'; else if(a>=65) x+='<p>이 나이에는 몸 편한 것과 가족, 살림 쪽으로 보시면 돼요.</p>';
+  return '<h4>'+a+'세 · '+y+'년 '+dko(gz)+'년'+(a===N.age?' (올해)':a<N.age?' (지나온 해)':a===N.age+1?' (내년)':'')+'</h4><div class="t">'+t[0]+'</div><p>'+t[1]+'</p><p>'+NAI_Z[z]+'</p>'+x
+    +'<p class="do"><b>하면 좋은 일</b> '+t[2]+'<br><b class="no">조심할 일</b> '+t[3]+'</p><small>'+dko(gz)+'의 두 글자가 나에게 '+(z!==g?g+(/재$/.test(g)?'와 ':'과 ')+z:g)+'이라서 이렇게 봐요. 한 해는 2월 4일쯤(입춘)에 바뀌어요.</small>';
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('#nai button'); if(!b||!NAI) return; const n=document.getElementById('nai');
+  if(b.dataset.go){NAI.p+=+b.dataset.go;const d=NAI.P[NAI.p];NAI.a=NAI.age>=d.s&&NAI.age<=d.e?NAI.age:d.s;n.innerHTML=naiHtml();const k=n.querySelector('[data-go="'+b.dataset.go+'"]');(k.disabled?n.querySelector('.sel'):k).focus({preventScroll:true});}
+  else{NAI.a=+b.dataset.a;n.innerHTML=naiHtml();n.querySelector('.sel').focus({preventScroll:true});n.querySelector('.nai-box').scrollIntoView({behavior:'smooth',block:'nearest'});}
+});
+</script>
+<dialog id="win" aria-label="내 풀이와 입문 편"><div class="win-top"><b>내 풀이 + 입문 편</b><button type="button" id="winX">닫기</button></div>
+<div class="win-in"><div class="win-jump"><button type="button" data-to="winMine">내 풀이 보기</button><button type="button" data-to="winBook">입문 편 보기</button></div>
+<h2 id="winMine">내 풀이</h2><div id="winMy"></div>
+<h2 id="winBook">입문 편 <small>76쪽</small></h2><p style="font-size:18px;margin:0">보고 싶은 장을 누르면 바로 펼쳐져요.</p><div class="taste">
+<details><summary><span>표지와 차례</span></summary><div class="pgs"><img loading="lazy" width="1081" height="861" alt="입문 편 1쪽" src="adv/intro/01.webp?v=1"><img loading="lazy" width="1081" height="2118" alt="입문 편 2쪽" src="adv/intro/02.webp?v=1"></div></details>
+<details><summary><span>1장. 사주명리학이란 무엇인가</span></summary><div class="pgs"><img loading="lazy" width="1081" height="2126" alt="입문 편 3쪽" src="adv/intro/03.webp?v=1"><img loading="lazy" width="1081" height="533" alt="입문 편 4쪽" src="adv/intro/04.webp?v=1"></div></details>
+<details><summary><span>2장. 음양오행, 모든 것의 시작</span></summary><div class="pgs"><img loading="lazy" width="1081" height="1819" alt="입문 편 5쪽" src="adv/intro/05.webp?v=1"></div></details>
+<details><summary><span>3장. 천간(天干)과 지지(地支) 이해하기</span></summary><div class="pgs"><img loading="lazy" width="1081" height="2010" alt="입문 편 6쪽" src="adv/intro/06.webp?v=1"><img loading="lazy" width="1081" height="1999" alt="입문 편 7쪽" src="adv/intro/07.webp?v=1"><img loading="lazy" width="1081" height="208" alt="입문 편 8쪽" src="adv/intro/08.webp?v=1"></div></details>
+<details><summary><span>4장. 나의 사주팔자 세우는 법</span></summary><div class="pgs"><img loading="lazy" width="1081" height="2069" alt="입문 편 9쪽" src="adv/intro/09.webp?v=1"><img loading="lazy" width="1081" height="2029" alt="입문 편 10쪽" src="adv/intro/10.webp?v=1"><img loading="lazy" width="1081" height="975" alt="입문 편 11쪽" src="adv/intro/11.webp?v=1"></div></details>
+<details><summary><span>5장. 오행의 상생과 상극</span></summary><div class="pgs"><img loading="lazy" width="1081" height="2095" alt="입문 편 12쪽" src="adv/intro/12.webp?v=1"><img loading="lazy" width="1081" height="298" alt="입문 편 13쪽" src="adv/intro/13.webp?v=1"></div></details>
+<details><summary><span>6장. 십신(十神), 사주를 읽는 열쇠</span></summary><div class="pgs"><img loading="lazy" width="1081" height="2048" alt="입문 편 14쪽" src="adv/intro/14.webp?v=1"><img loading="lazy" width="1081" height="1162" alt="입문 편 15쪽" src="adv/intro/15.webp?v=1"></div></details>
+<details><summary><span>7장. 격국과 용신 – 나의 그릇 찾기</span></summary><div class="pgs"><img loading="lazy" width="1081" height="2091" alt="입문 편 16쪽" src="adv/intro/16.webp?v=1"><img loading="lazy" width="1081" height="856" alt="입문 편 17쪽" src="adv/intro/17.webp?v=1"></div></details>
+<details><summary><span>8장. 대운과 세운 – 인생의 흐름 읽기</span></summary><div class="pgs"><img loading="lazy" width="1081" height="1585" alt="입문 편 18쪽" src="adv/intro/18.webp?v=1"></div></details>
+<details><summary><span>9장. 실전 사주 풀이 예시</span></summary><div class="pgs"><img loading="lazy" width="1081" height="1850" alt="입문 편 19쪽" src="adv/intro/19.webp?v=1"><img loading="lazy" width="1081" height="1103" alt="입문 편 20쪽" src="adv/intro/20.webp?v=1"></div></details>
+<details><summary><span>10장. 사주로 보는 성격과 적성</span></summary><div class="pgs"><img loading="lazy" width="1081" height="2094" alt="입문 편 21쪽" src="adv/intro/21.webp?v=1"></div></details>
+<details><summary><span>11장. 궁합 보는 법 기초</span></summary><div class="pgs"><img loading="lazy" width="1081" height="1800" alt="입문 편 22쪽" src="adv/intro/22.webp?v=1"></div></details>
+<details><summary><span>12장. 마무리 – 사주를 삶에 활용하는 자세</span></summary><div class="pgs"><img loading="lazy" width="1081" height="1688" alt="입문 편 23쪽" src="adv/intro/23.webp?v=1"></div></details>
+<details><summary><span>부록. 명리 고전으로 깊이 읽기</span></summary><div class="pgs"><img loading="lazy" width="1081" height="1827" alt="입문 편 24쪽" src="adv/intro/24.webp?v=1"><img loading="lazy" width="1081" height="1472" alt="입문 편 25쪽" src="adv/intro/25.webp?v=1"><img loading="lazy" width="1081" height="1548" alt="입문 편 26쪽" src="adv/intro/26.webp?v=1"><img loading="lazy" width="1081" height="1706" alt="입문 편 27쪽" src="adv/intro/27.webp?v=1"></div></details>
+<details><summary><span>2부. 나를 찾아 읽기</span></summary><div class="pgs"><img loading="lazy" width="1081" height="1920" alt="입문 편 28쪽" src="adv/intro/28.webp?v=1"></div></details>
+<details><summary><span>14장. 태어난 날 60가지</span></summary><div class="pgs"><img loading="lazy" width="1081" height="1849" alt="입문 편 29쪽" src="adv/intro/29.webp?v=1"><img loading="lazy" width="1081" height="1952" alt="입문 편 30쪽" src="adv/intro/30.webp?v=1"><img loading="lazy" width="1081" height="1802" alt="입문 편 31쪽" src="adv/intro/31.webp?v=1"><img loading="lazy" width="1081" height="1802" alt="입문 편 32쪽" src="adv/intro/32.webp?v=1"><img loading="lazy" width="1081" height="1802" alt="입문 편 33쪽" src="adv/intro/33.webp?v=1"><img loading="lazy" width="1081" height="1802" alt="입문 편 34쪽" src="adv/intro/34.webp?v=1"><img loading="lazy" width="1081" height="1802" alt="입문 편 35쪽" src="adv/intro/35.webp?v=1"><img loading="lazy" width="1081" height="1726" alt="입문 편 36쪽" src="adv/intro/36.webp?v=1"><img loading="lazy" width="1081" height="1726" alt="입문 편 37쪽" src="adv/intro/37.webp?v=1"><img loading="lazy" width="1081" height="1726" alt="입문 편 38쪽" src="adv/intro/38.webp?v=1"><img loading="lazy" width="1081" height="1802" alt="입문 편 39쪽" src="adv/intro/39.webp?v=1"><img loading="lazy" width="1081" height="1802" alt="입문 편 40쪽" src="adv/intro/40.webp?v=1"><img loading="lazy" width="1081" height="1649" alt="입문 편 41쪽" src="adv/intro/41.webp?v=1"><img loading="lazy" width="1081" height="1649" alt="입문 편 42쪽" src="adv/intro/42.webp?v=1"><img loading="lazy" width="1081" height="1726" alt="입문 편 43쪽" src="adv/intro/43.webp?v=1"><img loading="lazy" width="1081" height="1649" alt="입문 편 44쪽" src="adv/intro/44.webp?v=1"><img loading="lazy" width="1081" height="1649" alt="입문 편 45쪽" src="adv/intro/45.webp?v=1"><img loading="lazy" width="1081" height="1649" alt="입문 편 46쪽" src="adv/intro/46.webp?v=1"><img loading="lazy" width="1081" height="1649" alt="입문 편 47쪽" src="adv/intro/47.webp?v=1"><img loading="lazy" width="1081" height="1649" alt="입문 편 48쪽" src="adv/intro/48.webp?v=1"><img loading="lazy" width="1081" height="1649" alt="입문 편 49쪽" src="adv/intro/49.webp?v=1"><img loading="lazy" width="1081" height="1726" alt="입문 편 50쪽" src="adv/intro/50.webp?v=1"><img loading="lazy" width="1081" height="1649" alt="입문 편 51쪽" src="adv/intro/51.webp?v=1"><img loading="lazy" width="1081" height="1649" alt="입문 편 52쪽" src="adv/intro/52.webp?v=1"><img loading="lazy" width="1081" height="1649" alt="입문 편 53쪽" src="adv/intro/53.webp?v=1"><img loading="lazy" width="1081" height="1649" alt="입문 편 54쪽" src="adv/intro/54.webp?v=1"><img loading="lazy" width="1081" height="1649" alt="입문 편 55쪽" src="adv/intro/55.webp?v=1"><img loading="lazy" width="1081" height="1649" alt="입문 편 56쪽" src="adv/intro/56.webp?v=1"><img loading="lazy" width="1081" height="1649" alt="입문 편 57쪽" src="adv/intro/57.webp?v=1"><img loading="lazy" width="1081" height="1649" alt="입문 편 58쪽" src="adv/intro/58.webp?v=1"><img loading="lazy" width="1081" height="1726" alt="입문 편 59쪽" src="adv/intro/59.webp?v=1"></div></details>
+<details><summary><span>15장. 띠별로 보는 2027년</span></summary><div class="pgs"><img loading="lazy" width="1081" height="1304" alt="입문 편 60쪽" src="adv/intro/60.webp?v=1"><img loading="lazy" width="1081" height="1576" alt="입문 편 61쪽" src="adv/intro/61.webp?v=1"><img loading="lazy" width="1081" height="1576" alt="입문 편 62쪽" src="adv/intro/62.webp?v=1"><img loading="lazy" width="1081" height="1576" alt="입문 편 63쪽" src="adv/intro/63.webp?v=1"><img loading="lazy" width="1081" height="1649" alt="입문 편 64쪽" src="adv/intro/64.webp?v=1"><img loading="lazy" width="1081" height="1576" alt="입문 편 65쪽" src="adv/intro/65.webp?v=1"><img loading="lazy" width="1081" height="820" alt="입문 편 66쪽" src="adv/intro/66.webp?v=1"></div></details>
+<details><summary><span>16장. 2027년 달마다 흐름</span></summary><div class="pgs"><img loading="lazy" width="1081" height="1994" alt="입문 편 67쪽" src="adv/intro/67.webp?v=1"><img loading="lazy" width="1081" height="1893" alt="입문 편 68쪽" src="adv/intro/68.webp?v=1"></div></details>
+<details><summary><span>17장. 자주 묻는 질문 열 가지</span></summary><div class="pgs"><img loading="lazy" width="1081" height="1072" alt="입문 편 69쪽" src="adv/intro/69.webp?v=1"><img loading="lazy" width="1081" height="845" alt="입문 편 70쪽" src="adv/intro/70.webp?v=1"><img loading="lazy" width="1081" height="998" alt="입문 편 71쪽" src="adv/intro/71.webp?v=1"><img loading="lazy" width="1081" height="998" alt="입문 편 72쪽" src="adv/intro/72.webp?v=1"><img loading="lazy" width="1081" height="922" alt="입문 편 73쪽" src="adv/intro/73.webp?v=1"></div></details>
+<details><summary><span>18장. 낱말 풀이</span></summary><div class="pgs"><img loading="lazy" width="1081" height="2028" alt="입문 편 74쪽" src="adv/intro/74.webp?v=1"><img loading="lazy" width="1081" height="1604" alt="입문 편 75쪽" src="adv/intro/75.webp?v=1"></div></details>
+<details><summary><span>19장. 내 사주 노트</span></summary><div class="pgs"><img loading="lazy" width="1081" height="1746" alt="입문 편 76쪽" src="adv/intro/76.webp?v=1"></div></details>
+</div></div></dialog>
+<script>
+(function(){
+  const w=document.getElementById('win'),$=i=>document.getElementById(i),SZ=[[1081, 1952], [1081, 1802], [1081, 1802], [1081, 1802], [1081, 1802], [1081, 1802], [1081, 1726], [1081, 1726], [1081, 1726], [1081, 1802], [1081, 1802], [1081, 1649], [1081, 1649], [1081, 1726], [1081, 1649], [1081, 1649], [1081, 1649], [1081, 1649], [1081, 1649], [1081, 1649], [1081, 1726], [1081, 1649], [1081, 1649], [1081, 1649], [1081, 1649], [1081, 1649], [1081, 1649], [1081, 1649], [1081, 1649], [1081, 1726]];
+  function fill(j){
+    const N=NAI,dg=N.dg,f=j.full[dg],g=tenGod(dg,'丁'),z=tenGod(dg,'未'),sec=(t,h)=>'<div class="win-sec"><h3>'+t+'</h3>'+h+'</div>';
+    let k=0;while(k<60&&!(GAN[k%10]===dg&&ZHI_HANJA[k%12]===N.dz))k++;
+    const p=30+(k>>1),q=SZ[k>>1];let y='';
+    for(let a=2027;a<2032;a++){const t=NAI_Y[tenGod(dg,yearGz(a)[0])];y+='<div class="win-yr"><b>'+a+'년 · '+(a-N.by+1)+'세 · '+t[0]+'</b><span>'+t[1]+'</span></div>';}
+    $('winMy').innerHTML=[['재물운','재물'],['직업 적성','직업'],['애정·결혼운','애정'],['건강','건강']].map(x=>sec(x[0],'<p>'+f[x[1]]+'</p>')).join('')
+      +sec('2027년 정미년, 나에게 어떤 해인가','<p>'+j.sinsu[g]+'</p>'+(z!==g?'<p>'+j.sinsu[z]+'</p>':''))+sec('앞으로 5년 흐름',y)
+      +sec('내가 태어난 날 · '+dg+ZHI[k%12]+'일','<p>아래 두 날 가운데 <b>'+dg+ZHI[k%12]+'('+GAN_HANJA[k%10]+N.dz+')</b> 쪽을 보시면 돼요.</p><img width="'+q[0]+'" height="'+q[1]+'" alt="태어난 날 풀이" src="adv/intro/'+p+'.webp?v=1">');
+  }
+  function openWin(){
+    $('winMy').innerHTML='<div class="win-sec">풀이를 불러오고 있어요…</div>';
+    w.showModal();w.scrollTop=0;document.body.classList.add('win-on');history.pushState({win:1},'');
+    fetch('full.json?v=1').then(r=>{if(!r.ok)throw 0;return r.json();}).then(fill).catch(()=>{$('winMy').innerHTML='<div class="win-sec">풀이를 불러오지 못했어요. 닫고 다시 눌러 주세요.</div>';});
+  }
+  $('winBtn').addEventListener('click',openWin);   // 페이앱 승인 뒤: 결제가 끝나면 openWin()
+  $('winX').addEventListener('click',()=>w.close());
+  w.addEventListener('close',()=>{document.body.classList.remove('win-on');if(history.state&&history.state.win)history.back();$('winBtn').focus({preventScroll:true});});
+  window.addEventListener('popstate',()=>{if(w.open)w.close();});
+  w.addEventListener('click',e=>{const b=e.target.closest('[data-to]');if(b)w.scrollTop=$(b.dataset.to).offsetTop-76;});
+})();
 </script>
 <script>
 (function(){
