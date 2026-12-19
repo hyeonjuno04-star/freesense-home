@@ -441,7 +441,7 @@ button.dae-chip:focus-visible,.taste summary:focus-visible{outline:3px solid #1c
 @media print{.nai-nav,.nai-grid{display:none!important}}
 </style>
 <style>
-#winBtn{display:block;border:0;width:100%;cursor:pointer;font-family:inherit;background:#a63a2b;color:#fff;border-radius:8px;font-weight:700;font-size:22px;padding:18px 10px;margin:12px 0 4px}
+.winBtn{display:block;border:0;width:100%;cursor:pointer;font-family:inherit;background:#a63a2b;color:#fff;border-radius:8px;font-weight:700;font-size:22px;padding:18px 10px;margin:12px 0 4px;line-height:1.4}
 #win{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#f3ead8;color:#1c1c1c}
 #win::backdrop{background:rgba(0,0,0,.6)}body.win-on{overflow:hidden}
 .win-top{position:sticky;top:0;z-index:2;background:#832c1f;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px}
@@ -450,9 +450,12 @@ button.dae-chip:focus-visible,.taste summary:focus-visible{outline:3px solid #1c
 .win-in h2{font-size:24px;color:#832c1f;margin:26px 0 10px;line-height:1.4}.win-in h2 small{font-size:18px;color:#4f463b}
 .win-jump{display:grid;grid-template-columns:1fr 1fr;gap:10px}.win-jump button{border:2px solid #832c1f;background:#fff;color:#832c1f;border-radius:10px;font-family:inherit;font-size:19px;font-weight:700;padding:14px 6px;cursor:pointer}
 .win-sec{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:12px;font-size:19px;line-height:1.8}.win-sec h3{font-size:21px;margin:0 0 8px;color:#2f6b46}.win-sec p{margin:0 0 10px}.win-sec img,.win-in .pgs img{display:block;width:100%;height:auto;margin:0 0 6px}
+.long h3 small{display:block;font-size:24px;color:#832c1f;font-weight:900;margin-top:2px}.long h4{font-size:20px;color:#832c1f;margin:20px 0 6px;padding-top:14px;border-top:1px solid #e4dcc8}.long ol{margin:0;padding-left:26px}.long li{margin:0 0 6px}.long .win-yr span{font-size:18px;line-height:1.7}
 .win-yr{border-top:1px solid #e4dcc8;padding:10px 0}.win-yr:first-of-type{border-top:0}.win-yr b{color:#832c1f}.win-yr span{display:block;font-size:17px;color:#4f463b;line-height:1.6}
 .win-in .pgs{padding:0 4px 10px}.win-in summary span{flex:1;line-height:1.45;word-break:keep-all}
-.win-top button:focus-visible,.win-jump button:focus-visible,#winBtn:focus-visible{outline:3px solid #1c1c1c;outline-offset:2px}
+.win-top button:focus-visible,.win-jump button:focus-visible,.winBtn:focus-visible{outline:3px solid #1c1c1c;outline-offset:2px}
+.win-p{font-size:18px;margin:0}.win-keep{font-size:17px;line-height:1.6;margin:16px 0 0}.long p.long-s{font-size:17px;color:#4f463b;margin-top:14px}.win-next{border:2px solid #832c1f}.adv-ul{font-size:18px;line-height:1.7;margin:0 0 12px;padding-left:22px;text-align:left}
+.win-wait{background:#fffaf0;border:2px solid #832c1f;border-radius:12px;padding:16px;margin:16px 0;text-align:center;font-weight:700;font-size:18px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -528,57 +531,22 @@ button.dae-chip:focus-visible,.taste summary:focus-visible{outline:3px solid #1c
         <h3>내 사주 풀이 + 입문 편</h3>
         <p>누르면 새 창이 열리고, 아래 내용을 그 자리에서 바로 읽어요.</p>
         <ul>
-          <li>재물운 · 직업 적성 · 애정·결혼운 · 건강</li>
-          <li>2027년 정미년, 나에게 어떤 해인가</li>
-          <li>10년마다 바뀌는 대운과 앞으로 5년 흐름</li>
+          <li><b>재물운 · 직업 · 애정·결혼 · 건강</b> · 내 여덟 글자를 다 보고 길게 풀어요</li>
+          <li><b>2027년 정미년</b> · 돈·일·사람·몸과 열두 달 흐름</li>
+          <li>돈이 붙는 나이, 일이 움직이는 나이, 인연이 깊어지는 나이</li>
           <li><b>사주 공부 입문 편 76쪽</b> · 태어난 날 60가지 풀이, 띠별 2027년, 달마다 흐름까지</li>
         </ul>
         <div class="buy">
           <div class="buy-row"><span>내 풀이 + 입문 편</span><b>5,000원</b></div>
-          <button type="button" class="cta" id="winBtn">풀이 창 열기</button>
+          <button type="button" class="winBtn" data-win="basic"></button>
           <p class="buy-note">지금은 결제 준비 중이라 <b>그냥 열려요.</b> 준비가 끝나면 5,000원 결제 뒤에 이 창이 바로 열려요.</p>
         </div>
       </div>
-<div class="alladv taste"><div class="sec-title"><span class="dot"></span>중급 편 · 심화 편 전부 보기</div><p class="al">보고 싶은 장을 누르면 바로 펼쳐져요.</p>
-<h3 class="bk">중급 편 <small>34쪽</small></h3>
-<details><summary><span>1장. 이 책의 위치 – 입문편에서 실전으로</span></summary><div class="pgs"><img loading="lazy" width="1081" height="2236" alt="중급 편 3쪽" src="adv/mid/03.webp?v=3"></div></details>
-<details><summary><span>2장. 격국 8대 유형 실전 해석</span></summary><div class="pgs"><img loading="lazy" width="1081" height="2236" alt="중급 편 4쪽" src="adv/mid/04.webp?v=3"><img loading="lazy" width="1081" height="2228" alt="중급 편 5쪽" src="adv/mid/05.webp?v=3"></div></details>
-<details><summary><span>3장. 재물운 감정법 – 재성으로 읽는 돈의 흐름</span></summary><div class="pgs"><img loading="lazy" width="1081" height="2236" alt="중급 편 6쪽" src="adv/mid/06.webp?v=3"><img loading="lazy" width="1081" height="2236" alt="중급 편 7쪽" src="adv/mid/07.webp?v=3"></div></details>
-<details><summary><span>4장. 직업 적성 심층 분석 – 십신 조합별 진로 매칭</span></summary><div class="pgs"><img loading="lazy" width="1081" height="2236" alt="중급 편 8쪽" src="adv/mid/08.webp?v=3"></div></details>
-<details><summary><span>5장. 애정·결혼운 감정법</span></summary><div class="pgs"><img loading="lazy" width="1081" height="2236" alt="중급 편 9쪽" src="adv/mid/09.webp?v=3"><img loading="lazy" width="1081" height="2226" alt="중급 편 10쪽" src="adv/mid/10.webp?v=3"></div></details>
-<details><summary><span>6장. 육친론 – 부모·형제·자녀운 보는 법</span></summary><div class="pgs"><img loading="lazy" width="1081" height="2236" alt="중급 편 11쪽" src="adv/mid/11.webp?v=3"><img loading="lazy" width="1081" height="2225" alt="중급 편 12쪽" src="adv/mid/12.webp?v=3"><img loading="lazy" width="1081" height="2236" alt="중급 편 13쪽" src="adv/mid/13.webp?v=3"></div></details>
-<details><summary><span>7장. 남녀 사주 해석 차이</span></summary><div class="pgs"><img loading="lazy" width="1081" height="2236" alt="중급 편 14쪽" src="adv/mid/14.webp?v=3"><img loading="lazy" width="1081" height="2226" alt="중급 편 15쪽" src="adv/mid/15.webp?v=3"></div></details>
-<details><summary><span>8장. 건강운 – 오행 불균형과 몸의 신호</span></summary><div class="pgs"><img loading="lazy" width="1081" height="2236" alt="중급 편 16쪽" src="adv/mid/16.webp?v=3"></div></details>
-<details><summary><span>9장. 신살(神殺) 활용법 – 실전에서 자주 쓰는 12가지</span></summary><div class="pgs"><img loading="lazy" width="1081" height="2236" alt="중급 편 17쪽" src="adv/mid/17.webp?v=3"><img loading="lazy" width="1081" height="2228" alt="중급 편 18쪽" src="adv/mid/18.webp?v=3"><img loading="lazy" width="1081" height="2228" alt="중급 편 19쪽" src="adv/mid/19.webp?v=3"></div></details>
-<details><summary><span>10장. 대운 흐름 실전 리딩 – 사례별 분석</span></summary><div class="pgs"><img loading="lazy" width="1081" height="2236" alt="중급 편 20쪽" src="adv/mid/20.webp?v=3"><img loading="lazy" width="1081" height="2236" alt="중급 편 21쪽" src="adv/mid/21.webp?v=3"></div></details>
-<details><summary><span>11장. 일간(日干)별 성격 유형 총정리 – 나는 어떤 나무·불·흙·쇠·물인가</span></summary><div class="pgs"><img loading="lazy" width="1081" height="2236" alt="중급 편 22쪽" src="adv/mid/22.webp?v=3"><img loading="lazy" width="1081" height="2225" alt="중급 편 23쪽" src="adv/mid/23.webp?v=3"><img loading="lazy" width="1081" height="2225" alt="중급 편 24쪽" src="adv/mid/24.webp?v=3"><img loading="lazy" width="1081" height="2225" alt="중급 편 25쪽" src="adv/mid/25.webp?v=3"><img loading="lazy" width="1081" height="2236" alt="중급 편 26쪽" src="adv/mid/26.webp?v=3"></div></details>
-<details><summary><span>12장. 종합 사주풀이 워크시트</span></summary><div class="pgs"><img loading="lazy" width="1081" height="2236" alt="중급 편 27쪽" src="adv/mid/27.webp?v=3"></div></details>
-<details><summary><span>13장. 실전 종합 사례 5편</span></summary><div class="pgs"><img loading="lazy" width="1081" height="2236" alt="중급 편 28쪽" src="adv/mid/28.webp?v=3"><img loading="lazy" width="1081" height="2226" alt="중급 편 29쪽" src="adv/mid/29.webp?v=3"><img loading="lazy" width="1081" height="2226" alt="중급 편 30쪽" src="adv/mid/30.webp?v=3"></div></details>
-<details><summary><span>부록. 명리 고전으로 깊이 읽기</span></summary><div class="pgs"><img loading="lazy" width="1081" height="2085" alt="중급 편 31쪽" src="adv/mid/31.webp?v=3"><img loading="lazy" width="1081" height="1396" alt="중급 편 32쪽" src="adv/mid/32.webp?v=3"><img loading="lazy" width="1081" height="1473" alt="중급 편 33쪽" src="adv/mid/33.webp?v=3"><img loading="lazy" width="1081" height="1631" alt="중급 편 34쪽" src="adv/mid/34.webp?v=3"></div></details>
-<h3 class="bk">심화 편 <small>46쪽</small></h3>
-<details><summary><span>1. 왜 새해 기준이 1월 1일이 아니라 입춘일까?</span></summary><div class="pgs"><img loading="lazy" width="1081" height="2093" alt="심화 편 4쪽" src="adv/deep/04.webp?v=3"><img loading="lazy" width="1081" height="1586" alt="심화 편 5쪽" src="adv/deep/05.webp?v=3"></div></details>
-<details><summary><span>2. 음력 생일과 명리학 날짜는 왜 다르게 계산할까?</span></summary><div class="pgs"><img loading="lazy" width="1081" height="1586" alt="심화 편 5쪽" src="adv/deep/05.webp?v=3"></div></details>
-<details><summary><span>3. 대운수(大運數)는 정확히 어떻게 계산할까?</span></summary><div class="pgs"><img loading="lazy" width="1081" height="2128" alt="심화 편 6쪽" src="adv/deep/06.webp?v=3"><img loading="lazy" width="1081" height="443" alt="심화 편 7쪽" src="adv/deep/07.webp?v=3"></div></details>
-<details><summary><span>4. 지지의 합(合) – 서로 끌어당기는 관계</span></summary><div class="pgs"><img loading="lazy" width="1081" height="1851" alt="심화 편 8쪽" src="adv/deep/08.webp?v=3"></div></details>
-<details><summary><span>5. 지지의 충(沖) – 서로 부딪히는 관계</span></summary><div class="pgs"><img loading="lazy" width="1081" height="1653" alt="심화 편 9쪽" src="adv/deep/09.webp?v=3"></div></details>
-<details><summary><span>6. 지지의 형(刑)·파(破)·해(害) – 미묘한 갈등 신호</span></summary><div class="pgs"><img loading="lazy" width="1081" height="1926" alt="심화 편 10쪽" src="adv/deep/10.webp?v=3"></div></details>
-<details><summary><span>7. 공망(空亡)이란 무엇인가</span></summary><div class="pgs"><img loading="lazy" width="1081" height="1183" alt="심화 편 11쪽" src="adv/deep/11.webp?v=3"></div></details>
-<details><summary><span>8. 십이운성(十二運星) – 기운의 생애 주기</span></summary><div class="pgs"><img loading="lazy" width="1081" height="1997" alt="심화 편 12쪽" src="adv/deep/12.webp?v=3"><img loading="lazy" width="1081" height="540" alt="심화 편 13쪽" src="adv/deep/13.webp?v=3"></div></details>
-<details><summary><span>9. 억부용신과 조후용신, 무엇이 다를까</span></summary><div class="pgs"><img loading="lazy" width="1081" height="1842" alt="심화 편 14쪽" src="adv/deep/14.webp?v=3"></div></details>
-<details><summary><span>10. 신강·신약 판단이 헷갈리는 실제 사례</span></summary><div class="pgs"><img loading="lazy" width="1081" height="1974" alt="심화 편 15쪽" src="adv/deep/15.webp?v=3"><img loading="lazy" width="1081" height="1933" alt="심화 편 16쪽" src="adv/deep/16.webp?v=3"></div></details>
-<details><summary><span>11. 십신이 여러 개 섞였을 때 해석 우선순위</span></summary><div class="pgs"><img loading="lazy" width="1081" height="1933" alt="심화 편 16쪽" src="adv/deep/16.webp?v=3"><img loading="lazy" width="1081" height="208" alt="심화 편 17쪽" src="adv/deep/17.webp?v=3"></div></details>
-<details><summary><span>12. 초보자가 사주 풀이에서 가장 많이 하는 실수 10가지</span></summary><div class="pgs"><img loading="lazy" width="1081" height="1929" alt="심화 편 18쪽" src="adv/deep/18.webp?v=3"><img loading="lazy" width="1081" height="406" alt="심화 편 19쪽" src="adv/deep/19.webp?v=3"></div></details>
-<details><summary><span>13. 특수격(종격) 이해하기 – 신강신약 이론이 통하지 않는 예외 사주</span></summary><div class="pgs"><img loading="lazy" width="1081" height="1909" alt="심화 편 20쪽" src="adv/deep/20.webp?v=3"><img loading="lazy" width="1081" height="840" alt="심화 편 21쪽" src="adv/deep/21.webp?v=3"></div></details>
-<details><summary><span>14. 명리학 3대 고전 비교 – 자평진전·적천수·궁통보감</span></summary><div class="pgs"><img loading="lazy" width="1081" height="2053" alt="심화 편 22쪽" src="adv/deep/22.webp?v=3"><img loading="lazy" width="1081" height="389" alt="심화 편 23쪽" src="adv/deep/23.webp?v=3"></div></details>
-<details><summary><span>15. 대운+세운+월운 3중 타이밍 분석</span></summary><div class="pgs"><img loading="lazy" width="1081" height="1843" alt="심화 편 24쪽" src="adv/deep/24.webp?v=3"><img loading="lazy" width="1081" height="1425" alt="심화 편 25쪽" src="adv/deep/25.webp?v=3"></div></details>
-<details><summary><span>16. 개운법 실전 가이드 – 용신을 삶에 적용하는 법</span></summary><div class="pgs"><img loading="lazy" width="1081" height="2112" alt="심화 편 26쪽" src="adv/deep/26.webp?v=3"><img loading="lazy" width="1081" height="479" alt="심화 편 27쪽" src="adv/deep/27.webp?v=3"></div></details>
-<details><summary><span>17. 택일 기초 – 결혼·이사·개업일 잡는 법</span></summary><div class="pgs"><img loading="lazy" width="1081" height="2058" alt="심화 편 28쪽" src="adv/deep/28.webp?v=3"><img loading="lazy" width="1081" height="2118" alt="심화 편 29쪽" src="adv/deep/29.webp?v=3"><img loading="lazy" width="1081" height="263" alt="심화 편 30쪽" src="adv/deep/30.webp?v=3"></div></details>
-<details><summary><span>18. 자녀 사주 육아 활용법</span></summary><div class="pgs"><img loading="lazy" width="1081" height="2078" alt="심화 편 31쪽" src="adv/deep/31.webp?v=3"><img loading="lazy" width="1081" height="1227" alt="심화 편 32쪽" src="adv/deep/32.webp?v=3"></div></details>
-<details><summary><span>19. 지장간(支藏干) 완전정리 – 지지 속에 숨은 천간</span></summary><div class="pgs"><img loading="lazy" width="1081" height="2044" alt="심화 편 33쪽" src="adv/deep/33.webp?v=3"><img loading="lazy" width="1081" height="2037" alt="심화 편 34쪽" src="adv/deep/34.webp?v=3"><img loading="lazy" width="1081" height="1318" alt="심화 편 35쪽" src="adv/deep/35.webp?v=3"></div></details>
-<details><summary><span>20. 특수 일주(日柱) 총정리 – 괴강·백호·양인·고란</span></summary><div class="pgs"><img loading="lazy" width="1081" height="2034" alt="심화 편 36쪽" src="adv/deep/36.webp?v=3"><img loading="lazy" width="1081" height="1942" alt="심화 편 37쪽" src="adv/deep/37.webp?v=3"></div></details>
-<details><summary><span>부록. 24절기 한글·한자 총정리와 해설</span></summary><div class="pgs"><img loading="lazy" width="1081" height="1926" alt="심화 편 38쪽" src="adv/deep/38.webp?v=3"><img loading="lazy" width="1081" height="1910" alt="심화 편 39쪽" src="adv/deep/39.webp?v=3"><img loading="lazy" width="1081" height="2056" alt="심화 편 40쪽" src="adv/deep/40.webp?v=3"><img loading="lazy" width="1081" height="1408" alt="심화 편 41쪽" src="adv/deep/41.webp?v=3"><img loading="lazy" width="1081" height="489" alt="심화 편 42쪽" src="adv/deep/42.webp?v=3"></div></details>
-<details><summary><span>부록. 명리 고전으로 깊이 읽기</span></summary><div class="pgs"><img loading="lazy" width="1081" height="1904" alt="심화 편 43쪽" src="adv/deep/43.webp?v=3"><img loading="lazy" width="1081" height="1473" alt="심화 편 44쪽" src="adv/deep/44.webp?v=3"><img loading="lazy" width="1081" height="1550" alt="심화 편 45쪽" src="adv/deep/45.webp?v=3"><img loading="lazy" width="1081" height="1680" alt="심화 편 46쪽" src="adv/deep/46.webp?v=3"></div></details>
-</div>
+<div class="ebook"><h3>중급 편 · 심화 편</h3><p>더 깊이 알고 싶으면 이어서 보세요. 누르면 새 창이 열려요.</p>
+        <ul class="adv-ul"><li><b>중급 편 34쪽</b> · 재물·직업·애정·건강운을 직접 보는 법</li><li><b>심화 편 46쪽</b> · 대운수 계산, 합충, 공망까지</li></ul>
+        <div class="buy-row"><span>중급 + 심화 편</span><b>5,000원</b></div>
+        <button type="button" class="winBtn" data-win="adv"></button>
+        <p class="buy-note">지금은 결제 준비 중이라 <b>그냥 열려요.</b> 준비가 끝나면 5,000원 결제 뒤에 이 창이 바로 열려요.</p></div>
       <p class="disclaimer">
         ※ 음력은 한국 달력으로 계산해요. 태어난 시각은 자시·축시처럼 두 시간씩 나누고, 그때 쓰던 한국 시간과 서머타임까지 맞춰요.<br>
         ※ 넣으신 생일은 저장하지 않아요.
@@ -9354,7 +9322,7 @@ document.getElementById('calcBtn').addEventListener('click',function(){
 
   try{
     const isMale = document.querySelector('#genderRow .radio-pill.active').dataset.val==='M';
-    buildDetail(dGanHangul, counts, sj.yunEc, isMale, sol[0], dZhiH);
+    window.SAJU4=[sj.year,sj.month,sj.day,sj.time];window.SAJU_M=isMale; buildDetail(dGanHangul, counts, sj.yunEc, isMale, sol[0], dZhiH);
   }catch(e){ console.warn('해설 생성 실패', e); }
 
 
@@ -9481,54 +9449,81 @@ document.addEventListener('click',e=>{
   else{NAI.a=+b.dataset.a;n.innerHTML=naiHtml();n.querySelector('.sel').focus({preventScroll:true});n.querySelector('.nai-box').scrollIntoView({behavior:'smooth',block:'nearest'});}
 });
 </script>
-<dialog id="win" aria-label="내 풀이와 입문 편"><div class="win-top"><b>내 풀이 + 입문 편</b><button type="button" id="winX">닫기</button></div>
-<div class="win-in"><div class="win-jump"><button type="button" data-to="winMine">내 풀이 보기</button><button type="button" data-to="winBook">입문 편 보기</button></div>
-<h2 id="winMine">내 풀이</h2><div id="winMy"></div>
-<h2 id="winBook">입문 편 <small>76쪽</small></h2><p style="font-size:18px;margin:0">보고 싶은 장을 누르면 바로 펼쳐져요.</p><div class="taste">
-<details><summary><span>표지와 차례</span></summary><div class="pgs"><img loading="lazy" width="1081" height="861" alt="입문 편 1쪽" src="adv/intro/01.webp?v=1"><img loading="lazy" width="1081" height="2118" alt="입문 편 2쪽" src="adv/intro/02.webp?v=1"></div></details>
-<details><summary><span>1장. 사주명리학이란 무엇인가</span></summary><div class="pgs"><img loading="lazy" width="1081" height="2126" alt="입문 편 3쪽" src="adv/intro/03.webp?v=1"><img loading="lazy" width="1081" height="533" alt="입문 편 4쪽" src="adv/intro/04.webp?v=1"></div></details>
-<details><summary><span>2장. 음양오행, 모든 것의 시작</span></summary><div class="pgs"><img loading="lazy" width="1081" height="1819" alt="입문 편 5쪽" src="adv/intro/05.webp?v=1"></div></details>
-<details><summary><span>3장. 천간(天干)과 지지(地支) 이해하기</span></summary><div class="pgs"><img loading="lazy" width="1081" height="2010" alt="입문 편 6쪽" src="adv/intro/06.webp?v=1"><img loading="lazy" width="1081" height="1999" alt="입문 편 7쪽" src="adv/intro/07.webp?v=1"><img loading="lazy" width="1081" height="208" alt="입문 편 8쪽" src="adv/intro/08.webp?v=1"></div></details>
-<details><summary><span>4장. 나의 사주팔자 세우는 법</span></summary><div class="pgs"><img loading="lazy" width="1081" height="2069" alt="입문 편 9쪽" src="adv/intro/09.webp?v=1"><img loading="lazy" width="1081" height="2029" alt="입문 편 10쪽" src="adv/intro/10.webp?v=1"><img loading="lazy" width="1081" height="975" alt="입문 편 11쪽" src="adv/intro/11.webp?v=1"></div></details>
-<details><summary><span>5장. 오행의 상생과 상극</span></summary><div class="pgs"><img loading="lazy" width="1081" height="2095" alt="입문 편 12쪽" src="adv/intro/12.webp?v=1"><img loading="lazy" width="1081" height="298" alt="입문 편 13쪽" src="adv/intro/13.webp?v=1"></div></details>
-<details><summary><span>6장. 십신(十神), 사주를 읽는 열쇠</span></summary><div class="pgs"><img loading="lazy" width="1081" height="2048" alt="입문 편 14쪽" src="adv/intro/14.webp?v=1"><img loading="lazy" width="1081" height="1162" alt="입문 편 15쪽" src="adv/intro/15.webp?v=1"></div></details>
-<details><summary><span>7장. 격국과 용신 – 나의 그릇 찾기</span></summary><div class="pgs"><img loading="lazy" width="1081" height="2091" alt="입문 편 16쪽" src="adv/intro/16.webp?v=1"><img loading="lazy" width="1081" height="856" alt="입문 편 17쪽" src="adv/intro/17.webp?v=1"></div></details>
-<details><summary><span>8장. 대운과 세운 – 인생의 흐름 읽기</span></summary><div class="pgs"><img loading="lazy" width="1081" height="1585" alt="입문 편 18쪽" src="adv/intro/18.webp?v=1"></div></details>
-<details><summary><span>9장. 실전 사주 풀이 예시</span></summary><div class="pgs"><img loading="lazy" width="1081" height="1850" alt="입문 편 19쪽" src="adv/intro/19.webp?v=1"><img loading="lazy" width="1081" height="1103" alt="입문 편 20쪽" src="adv/intro/20.webp?v=1"></div></details>
-<details><summary><span>10장. 사주로 보는 성격과 적성</span></summary><div class="pgs"><img loading="lazy" width="1081" height="2094" alt="입문 편 21쪽" src="adv/intro/21.webp?v=1"></div></details>
-<details><summary><span>11장. 궁합 보는 법 기초</span></summary><div class="pgs"><img loading="lazy" width="1081" height="1800" alt="입문 편 22쪽" src="adv/intro/22.webp?v=1"></div></details>
-<details><summary><span>12장. 마무리 – 사주를 삶에 활용하는 자세</span></summary><div class="pgs"><img loading="lazy" width="1081" height="1688" alt="입문 편 23쪽" src="adv/intro/23.webp?v=1"></div></details>
-<details><summary><span>부록. 명리 고전으로 깊이 읽기</span></summary><div class="pgs"><img loading="lazy" width="1081" height="1827" alt="입문 편 24쪽" src="adv/intro/24.webp?v=1"><img loading="lazy" width="1081" height="1472" alt="입문 편 25쪽" src="adv/intro/25.webp?v=1"><img loading="lazy" width="1081" height="1548" alt="입문 편 26쪽" src="adv/intro/26.webp?v=1"><img loading="lazy" width="1081" height="1706" alt="입문 편 27쪽" src="adv/intro/27.webp?v=1"></div></details>
-<details><summary><span>2부. 나를 찾아 읽기</span></summary><div class="pgs"><img loading="lazy" width="1081" height="1920" alt="입문 편 28쪽" src="adv/intro/28.webp?v=1"></div></details>
-<details><summary><span>14장. 태어난 날 60가지</span></summary><div class="pgs"><img loading="lazy" width="1081" height="1849" alt="입문 편 29쪽" src="adv/intro/29.webp?v=1"><img loading="lazy" width="1081" height="1952" alt="입문 편 30쪽" src="adv/intro/30.webp?v=1"><img loading="lazy" width="1081" height="1802" alt="입문 편 31쪽" src="adv/intro/31.webp?v=1"><img loading="lazy" width="1081" height="1802" alt="입문 편 32쪽" src="adv/intro/32.webp?v=1"><img loading="lazy" width="1081" height="1802" alt="입문 편 33쪽" src="adv/intro/33.webp?v=1"><img loading="lazy" width="1081" height="1802" alt="입문 편 34쪽" src="adv/intro/34.webp?v=1"><img loading="lazy" width="1081" height="1802" alt="입문 편 35쪽" src="adv/intro/35.webp?v=1"><img loading="lazy" width="1081" height="1726" alt="입문 편 36쪽" src="adv/intro/36.webp?v=1"><img loading="lazy" width="1081" height="1726" alt="입문 편 37쪽" src="adv/intro/37.webp?v=1"><img loading="lazy" width="1081" height="1726" alt="입문 편 38쪽" src="adv/intro/38.webp?v=1"><img loading="lazy" width="1081" height="1802" alt="입문 편 39쪽" src="adv/intro/39.webp?v=1"><img loading="lazy" width="1081" height="1802" alt="입문 편 40쪽" src="adv/intro/40.webp?v=1"><img loading="lazy" width="1081" height="1649" alt="입문 편 41쪽" src="adv/intro/41.webp?v=1"><img loading="lazy" width="1081" height="1649" alt="입문 편 42쪽" src="adv/intro/42.webp?v=1"><img loading="lazy" width="1081" height="1726" alt="입문 편 43쪽" src="adv/intro/43.webp?v=1"><img loading="lazy" width="1081" height="1649" alt="입문 편 44쪽" src="adv/intro/44.webp?v=1"><img loading="lazy" width="1081" height="1649" alt="입문 편 45쪽" src="adv/intro/45.webp?v=1"><img loading="lazy" width="1081" height="1649" alt="입문 편 46쪽" src="adv/intro/46.webp?v=1"><img loading="lazy" width="1081" height="1649" alt="입문 편 47쪽" src="adv/intro/47.webp?v=1"><img loading="lazy" width="1081" height="1649" alt="입문 편 48쪽" src="adv/intro/48.webp?v=1"><img loading="lazy" width="1081" height="1649" alt="입문 편 49쪽" src="adv/intro/49.webp?v=1"><img loading="lazy" width="1081" height="1726" alt="입문 편 50쪽" src="adv/intro/50.webp?v=1"><img loading="lazy" width="1081" height="1649" alt="입문 편 51쪽" src="adv/intro/51.webp?v=1"><img loading="lazy" width="1081" height="1649" alt="입문 편 52쪽" src="adv/intro/52.webp?v=1"><img loading="lazy" width="1081" height="1649" alt="입문 편 53쪽" src="adv/intro/53.webp?v=1"><img loading="lazy" width="1081" height="1649" alt="입문 편 54쪽" src="adv/intro/54.webp?v=1"><img loading="lazy" width="1081" height="1649" alt="입문 편 55쪽" src="adv/intro/55.webp?v=1"><img loading="lazy" width="1081" height="1649" alt="입문 편 56쪽" src="adv/intro/56.webp?v=1"><img loading="lazy" width="1081" height="1649" alt="입문 편 57쪽" src="adv/intro/57.webp?v=1"><img loading="lazy" width="1081" height="1649" alt="입문 편 58쪽" src="adv/intro/58.webp?v=1"><img loading="lazy" width="1081" height="1726" alt="입문 편 59쪽" src="adv/intro/59.webp?v=1"></div></details>
-<details><summary><span>15장. 띠별로 보는 2027년</span></summary><div class="pgs"><img loading="lazy" width="1081" height="1304" alt="입문 편 60쪽" src="adv/intro/60.webp?v=1"><img loading="lazy" width="1081" height="1576" alt="입문 편 61쪽" src="adv/intro/61.webp?v=1"><img loading="lazy" width="1081" height="1576" alt="입문 편 62쪽" src="adv/intro/62.webp?v=1"><img loading="lazy" width="1081" height="1576" alt="입문 편 63쪽" src="adv/intro/63.webp?v=1"><img loading="lazy" width="1081" height="1649" alt="입문 편 64쪽" src="adv/intro/64.webp?v=1"><img loading="lazy" width="1081" height="1576" alt="입문 편 65쪽" src="adv/intro/65.webp?v=1"><img loading="lazy" width="1081" height="820" alt="입문 편 66쪽" src="adv/intro/66.webp?v=1"></div></details>
-<details><summary><span>16장. 2027년 달마다 흐름</span></summary><div class="pgs"><img loading="lazy" width="1081" height="1994" alt="입문 편 67쪽" src="adv/intro/67.webp?v=1"><img loading="lazy" width="1081" height="1893" alt="입문 편 68쪽" src="adv/intro/68.webp?v=1"></div></details>
-<details><summary><span>17장. 자주 묻는 질문 열 가지</span></summary><div class="pgs"><img loading="lazy" width="1081" height="1072" alt="입문 편 69쪽" src="adv/intro/69.webp?v=1"><img loading="lazy" width="1081" height="845" alt="입문 편 70쪽" src="adv/intro/70.webp?v=1"><img loading="lazy" width="1081" height="998" alt="입문 편 71쪽" src="adv/intro/71.webp?v=1"><img loading="lazy" width="1081" height="998" alt="입문 편 72쪽" src="adv/intro/72.webp?v=1"><img loading="lazy" width="1081" height="922" alt="입문 편 73쪽" src="adv/intro/73.webp?v=1"></div></details>
-<details><summary><span>18장. 낱말 풀이</span></summary><div class="pgs"><img loading="lazy" width="1081" height="2028" alt="입문 편 74쪽" src="adv/intro/74.webp?v=1"><img loading="lazy" width="1081" height="1604" alt="입문 편 75쪽" src="adv/intro/75.webp?v=1"></div></details>
-<details><summary><span>19장. 내 사주 노트</span></summary><div class="pgs"><img loading="lazy" width="1081" height="1746" alt="입문 편 76쪽" src="adv/intro/76.webp?v=1"></div></details>
-</div></div></dialog>
+<dialog id="win" aria-label="사주 풀이 창"><div class="win-top"><b id="winT"></b><button type="button" id="winX">닫기</button></div><div class="win-in" id="winIn"></div></dialog>
 <script>
 (function(){
-  const w=document.getElementById('win'),$=i=>document.getElementById(i),SZ=[[1081, 1952], [1081, 1802], [1081, 1802], [1081, 1802], [1081, 1802], [1081, 1802], [1081, 1726], [1081, 1726], [1081, 1726], [1081, 1802], [1081, 1802], [1081, 1649], [1081, 1649], [1081, 1726], [1081, 1649], [1081, 1649], [1081, 1649], [1081, 1649], [1081, 1649], [1081, 1649], [1081, 1726], [1081, 1649], [1081, 1649], [1081, 1649], [1081, 1649], [1081, 1649], [1081, 1649], [1081, 1649], [1081, 1649], [1081, 1726]];
-  function fill(j){
-    const N=NAI,dg=N.dg,f=j.full[dg],g=tenGod(dg,'丁'),z=tenGod(dg,'未'),sec=(t,h)=>'<div class="win-sec"><h3>'+t+'</h3>'+h+'</div>';
-    let k=0;while(k<60&&!(GAN[k%10]===dg&&ZHI_HANJA[k%12]===N.dz))k++;
-    const p=30+(k>>1),q=SZ[k>>1];let y='';
-    for(let a=2027;a<2032;a++){const t=NAI_Y[tenGod(dg,yearGz(a)[0])];y+='<div class="win-yr"><b>'+a+'년 · '+(a-N.by+1)+'세 · '+t[0]+'</b><span>'+t[1]+'</span></div>';}
-    $('winMy').innerHTML=[['재물운','재물'],['직업 적성','직업'],['애정·결혼운','애정'],['건강','건강']].map(x=>sec(x[0],'<p>'+f[x[1]]+'</p>')).join('')
-      +sec('2027년 정미년, 나에게 어떤 해인가','<p>'+j.sinsu[g]+'</p>'+(z!==g?'<p>'+j.sinsu[z]+'</p>':''))+sec('앞으로 5년 흐름',y)
-      +sec('내가 태어난 날 · '+dg+ZHI[k%12]+'일','<p>아래 두 날 가운데 <b>'+dg+ZHI[k%12]+'('+GAN_HANJA[k%10]+N.dz+')</b> 쪽을 보시면 돼요.</p><img width="'+q[0]+'" height="'+q[1]+'" alt="태어난 날 풀이" src="adv/intro/'+p+'.webp?v=1">');
+  const PAY=false,API='',V='1',$=i=>document.getElementById(i),w=$('win'),box=$('winIn');
+  const NAME={basic:'내 풀이 + 입문 편',adv:'중급 편 + 심화 편'},KIND={basic:'0',adv:'2'},GOOD={basic:'사주 풀이 + 입문 편',adv:'사주 중급 편 + 심화 편'};
+  const TOK=/^[A-Za-z0-9]{16,40}$/,get=k=>{try{return localStorage.getItem(k);}catch(e){return null;}},put=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
+  const url=(f,t)=>PAY?API+'win?o='+t+'&f='+f:'win/'+f+'?v='+V;
+  const label=b=>{b.textContent=!PAY?(b.dataset.win==='adv'?'중급·심화 창 열기':'풀이 창 열기'):(has(b.dataset.win)?'결제하신 창 다시 열기':'5,000원 결제하고 바로 보기');};
+  const labels=()=>document.querySelectorAll('.winBtn').forEach(label);
+  let scr=null,want='';
+
+  // 지금 화면의 생일 : 종류|달력|날짜|시각|성별
+  function birth(){
+    const lunar=document.querySelector('#calTypeRow .active').dataset.val==='lunar',g=document.querySelector('#genderRow .active');
+    let cal='S',d=$('bdate').value; if(lunar){cal=$('isLeapMonth').checked?'Y':'L';d=$('lYear').value+'-'+$('lMonth').value+'-'+$('lDay').value;}
+    return '0|'+cal+'|'+d+'|'+($('timeUnknown').checked?'x':($('btime').value||'x'))+'|'+(g?g.dataset.val:'M');
   }
-  function openWin(){
-    $('winMy').innerHTML='<div class="win-sec">풀이를 불러오고 있어요…</div>';
-    w.showModal();w.scrollTop=0;document.body.classList.add('win-on');history.pushState({win:1},'');
-    fetch('full.json?v=1').then(r=>{if(!r.ok)throw 0;return r.json();}).then(fill).catch(()=>{$('winMy').innerHTML='<div class="win-sec">풀이를 불러오지 못했어요. 닫고 다시 눌러 주세요.</div>';});
+  function restore(s){
+    const p=s.split('|'),d=p[2].split('-');
+    document.querySelector('#calTypeRow [data-val="'+(p[1]==='S'?'solar':'lunar')+'"]').click();
+    if(p[1]==='S')$('bdate').value=p[2];else{$('lYear').value=d[0];$('lMonth').value=d[1];$('lDay').value=d[2];}
+    $('isLeapMonth').checked=p[1]==='Y';
+    $('timeUnknown').checked=p[3]==='x';if(p[3]!=='x')$('btime').value=('0'+p[3]).slice(-5);
+    $('timeUnknown').dispatchEvent(new Event('change'));
+    document.querySelector('#genderRow [data-val="'+p[4]+'"]').click();
+    if(window.ezFill)ezFill(s); $('calcBtn').click();
   }
-  $('winBtn').addEventListener('click',openWin);   // 페이앱 승인 뒤: 결제가 끝나면 openWin()
+  function has(k){if(!PAY)return 'x';if(k==='adv')return get('sj_adv');if(typeof NAI==='undefined'||!NAI)return null;return get('sj_b_'+birth().slice(2));}
+
+  function loadJs(t){return window.moneyHtml&&window.y27Html?Promise.resolve():new Promise((ok,no)=>{scr=document.createElement('script');scr.src=url('pul.js',t);scr.onload=ok;scr.onerror=no;document.head.appendChild(scr);});}
+  function fill(){
+    const N=Object.assign({S:SAJU4,male:SAJU_M},NAI),dg=N.dg;let k=0;while(k<60&&!(GAN[k%10]===dg&&ZHI_HANJA[k%12]===N.dz))k++;
+    $('winMy').innerHTML=moneyHtml(N)+jobHtml(N)+loveHtml(N)+healthHtml(N)+y27Html(N)
+      +'<div class="win-sec"><h3>내가 태어난 날 · '+dg+ZHI[k%12]+'일</h3><p>아래 두 날 가운데 <b>'+dg+ZHI[k%12]+'('+GAN_HANJA[k%10]+N.dz+')</b> 쪽을 보시면 돼요.</p><div id="winDay"></div></div>';
+    const im=box.querySelector('img[alt="입문 편 '+(30+(k>>1))+'쪽"]').cloneNode();im.loading='eager';$('winDay').appendChild(im);
+  }
+  function open(kind,t){
+    want=kind;$('winT').textContent=NAME[kind];box.innerHTML='<div class="win-sec">불러오고 있어요…</div>';
+    if(!w.open){w.showModal();document.body.classList.add('win-on');history.pushState({win:1},'');} w.scrollTop=0;
+    Promise.all([fetch(url(kind+'.html',t)).then(r=>{if(!r.ok)throw 0;return r.text();}),kind==='basic'?loadJs(t):0]).then(a=>{
+      if(want!==kind)return;
+      box.innerHTML=a[0].replace(/\{\{(.+?)\}\}/g,(m,f)=>url(f,t)); if(kind==='basic')fill();
+      if(PAY)box.insertAdjacentHTML('beforeend','<p class="win-keep">지금 쓰시는 휴대폰이나 컴퓨터에서는 다시 결제하지 않아도 언제든 볼 수 있어요. 화면 주소를 즐겨찾기 해 두시면 더 좋아요.</p>');
+      labels();
+    }).catch(()=>{box.innerHTML='<div class="win-sec">불러오지 못했어요. 닫고 다시 눌러 주세요.</div>';});
+  }
+  function pay(kind){
+    if(!window.PayApp){alert('결제창을 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.');return;}
+    const c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789',r=new Uint32Array(24);crypto.getRandomValues(r);
+    const t=Array.from(r,x=>c[x%c.length]).join(''),b=birth();put('sj_t_'+t,b);
+    PayApp.setDefault('userid','freesense');PayApp.setDefault('shopname','프리쎈스');PayApp.setTarget('_self');
+    PayApp.setParam({goodname:GOOD[kind],price:'5000',var1:t,var2:KIND[kind]+b.slice(1),smsuse:'n',checkretry:'y',skip_cstpage:'y',feedbackurl:API+'feedback',returnurl:location.origin+location.pathname+'?o='+t});
+    (PayApp.call||PayApp.payrequest).call(PayApp);
+  }
+  document.addEventListener('click',e=>{const b=e.target.closest('.winBtn');if(!b)return;const k=b.dataset.win,t=has(k);t?open(k,t):pay(k);});
   $('winX').addEventListener('click',()=>w.close());
-  w.addEventListener('close',()=>{document.body.classList.remove('win-on');if(history.state&&history.state.win)history.back();$('winBtn').focus({preventScroll:true});});
+  w.addEventListener('close',()=>{want='';document.body.classList.remove('win-on');labels();if(history.state&&history.state.win)history.back();});
   window.addEventListener('popstate',()=>{if(w.open)w.close();});
   w.addEventListener('click',e=>{const b=e.target.closest('[data-to]');if(b)w.scrollTop=$(b.dataset.to).offsetTop-76;});
+  $('calcBtn').addEventListener('click',()=>setTimeout(labels,0));
+  labels();
+
+  // 결제하고 돌아왔을 때 : 확인되면 창이 저절로 열린다
+  if(!PAY)return;
+  const o=new URLSearchParams(location.search).get('o'); if(!o||!TOK.test(o))return;
+  const d=document.createElement('div');d.className='win-wait';d.setAttribute('role','status');d.textContent='결제를 확인하고 있어요… 잠시만 기다려 주세요.';
+  const c=document.querySelector('.card');c.parentNode.insertBefore(d,c);d.scrollIntoView({block:'center'});
+  let n=0;const again=()=>{if(++n<45)setTimeout(check,2000);else d.innerHTML='결제 확인이 늦어지고 있어요. <b>다시 결제하지 마시고</b> 조금 뒤 이 화면을 다시 열어 주세요.<br>그래도 안 되면 <a href="https://pf.kakao.com/_mDcnX/chat" target="_blank" rel="noopener">카톡으로 알려 주세요</a>.';};
+  function check(){fetch(API+'check?o='+o).then(r=>r.json()).then(j=>{
+    if(!j.paid){if(/취소/.test(j.state)){d.textContent='결제가 취소되었어요. 다시 보시려면 아래에서 눌러 주세요.';return;}return again();}
+    const b=get('sj_t_'+o)||j.birth,k=j.adv?'adv':'basic';
+    if(b)restore('0'+b.slice(1)); if(k==='adv')put('sj_adv',o);else if(b)put('sj_b_'+b.slice(2),o);
+    d.remove();setTimeout(()=>{if(k==='basic'&&!NAI)return;open(k,o);},300);
+  }).catch(again);}
+  check();
 })();
 </script>
 <script>
