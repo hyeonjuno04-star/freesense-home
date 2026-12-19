@@ -8,6 +8,11 @@
 <meta property="og:title" content="무료 사주 보기 · 2027 정미년 만세력 | 프리쎈스">
 <meta property="og:description" content="생년월일만 넣으면 여덟 글자·오행·대운이 바로. 입력한 생일은 저장되지 않아요.">
 <meta property="og:url" content="https://freesense.kr/saju/">
+<meta property="og:image" content="https://freesense.kr/saju/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://freesense.kr/saju/">
 <style>
   @font-face {
@@ -386,6 +391,13 @@
 @media(max-width:600px){header{padding:34px 20px 26px}.wrap{padding:0 12px 60px}.card{padding:26px 18px}.card::before{top:6px;left:6px;right:6px;bottom:6px}
 .result-card{padding:24px 18px!important}.seal-stamp{display:none}.pillar{padding:14px 2px 12px}}
 </style>
+<style>
+.fam{background:#f0f6f6;border:2px solid #26827b;border-radius:12px;padding:20px 18px;margin:22px 0;text-align:center}
+.fam h3{margin:0 0 6px;font-size:23px;line-height:1.4;color:#1d655f}.fam p{margin:0 0 14px;font-size:18px;line-height:1.6}
+.fam button{display:block;width:100%;border:0;border-radius:10px;background:#26827b;color:#fff;font-family:inherit;font-weight:700;font-size:22px;padding:17px 10px;cursor:pointer}
+.fam button:focus-visible{outline:3px solid #1c1c1c;outline-offset:2px}.fam .fam-msg{margin:12px 0 0;font-weight:700;color:#1d655f}.fam .fam-msg:empty{display:none}
+@media print{.fam{display:none!important}}
+</style>
 </head>
 <body>
 
@@ -447,6 +459,13 @@
       <div class="ilgan-box" id="ilganBox"></div>
       <div id="detailBox"></div>
 
+      <div class="fam">
+        <h3>가족 사주도 궁금하시죠?</h3>
+        <p>내 생일은 안 가요.<br>사주 보는 주소만 가요.</p>
+        <button type="button" id="famBtn">가족에게 보내기</button>
+        <p class="fam-msg" id="famMsg" aria-live="polite"></p>
+      </div>
+
       <div class="locked">
         <div class="lock-icon">📜</div>
         <h3>여기서부터는 풀이 문서로 보내 드려요</h3>
@@ -455,7 +474,7 @@
           <li>재물운 · 직업 적성 · 애정·결혼운 · 건강</li>
           <li>2027년 정미년, 나에게 어떤 해인가</li>
           <li>10년마다 바뀌는 대운과 앞으로 5년 흐름</li>
-          <li><b>사주 공부 입문 편 23쪽</b></li>
+          <li><b>사주 공부 입문 편 27쪽</b></li>
         </ul>
         <div class="buy">
           <div class="buy-row"><span>내 사주 풀이 + 입문 편</span><b>5,000원</b></div>
@@ -466,7 +485,7 @@
       </div>
       <div class="ebook">
         <h3>더 궁금하시면 중급과 심화 과정을 보내 드려요</h3>
-        <p>휴대폰으로 신청하시면 <b>중급 30쪽 · 심화 42쪽</b>을 휴대폰으로 보내 드려요.</p>
+        <p>휴대폰으로 신청하시면 <b>중급 34쪽 · 심화 46쪽</b>을 휴대폰으로 보내 드려요.</p>
         <div class="buy-row"><span>중급 + 심화 과정</span><b>5,000원</b></div>
         <a class="cta" href="https://pf.kakao.com/_mDcnX/chat" target="_blank" rel="noopener">카톡으로 주문하기 →</a>
         <p class="buy-note">카톡에 <b>「중급 심화」</b>라고 보내 주세요.</p>
@@ -9306,6 +9325,20 @@ $('ctaLink').addEventListener('click',function(){var t=$('sendTxt').textContent;
 window.ezFill=function(s){var p=s.split('|'),d=p[2].split('-');b8.value=d[0]+p2(d[1])+p2(d[2]);apply(false);ts.value=p[3]==='x'?'x':('0'+p[3]).slice(-5).slice(0,2)+':00';var lp=$('isLeapMonth').checked;say((p[1]==='S'?'':'음력 ')+d[0]+'년 '+(lp?'윤':'')+(+d[1])+'월 '+(+d[2])+'일','ok');$('leapRow').style.display=p[1]==='S'?'none':'';time();};
 // 새로 여는 화면은 빈칸, 시각은 몰라요
 times(null);
+})();
+</script>
+<script>
+(function(){
+  var U='https://freesense.kr/saju/',T='생일만 넣으면 사주 여덟 글자와 성격, 지금 대운이 바로 나와요. 나는 봤어, 너도 해 봐!';
+  var b=document.getElementById('famBtn'),m=document.getElementById('famMsg');
+  function old(s){var t=document.createElement('textarea');t.value=s;t.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}t.remove();return ok;}
+  function say(ok){m.textContent=ok?'복사됐어요. 카톡 창에 붙여넣기만 하세요.':'이 주소를 보내 주세요: freesense.kr/saju';}
+  function copy(){var s=T+'\n'+U;if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(s).then(function(){say(true);},function(){say(old(s));});else say(old(s));}
+  b.addEventListener('click',function(){
+    m.textContent='';
+    if(navigator.share&&matchMedia('(pointer:coarse)').matches)navigator.share({title:'무료 사주 보기',text:T,url:U}).catch(function(e){if(!e||e.name!=='AbortError')copy();});
+    else copy();
+  });
 })();
 </script>
 </body>
