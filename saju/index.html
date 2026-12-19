@@ -9372,11 +9372,11 @@ function openDae(b){
 function tasteHtml(dg){
   const t=TASTE[dg],g=tenGod(dg,'丁');
   return '<div class="sec taste"><div class="sec-title"><span class="dot"></span>내 풀이 맛보기 — 눌러 보세요</div>'
-   +[['재물운',t[0]],['직업',t[1]],['애정·결혼',t[2]],['건강',t[3]],['2027년 운세',TASTE_YEAR[g]]].map(x=>'<details><summary>'+x[0]+'</summary><div class="in"><p>'+x[1]+'</p><button type="button" class="more">이어지는 풀이 보기 (5,000원)</button></div></details>').join('')+'</div>';
+   +[['재물운',t[0]],['직업',t[1]],['애정·결혼',t[2]],['건강',t[3]],['2027년 운세',TASTE_YEAR[g]]].map(x=>'<details><summary>'+x[0]+'</summary><div class="in"><p>'+x[1]+'</p></div></details>').join('')+'</div>';
 }
 document.addEventListener('click',e=>{
   const c=e.target.closest('.dae-chip'); if(c) return openDae(c);
-  if(e.target.closest('.taste .more')) document.querySelector('.locked').scrollIntoView({behavior:'smooth',block:'start'});
+
 });
 </script>
 <script>
