@@ -449,9 +449,10 @@ button.dae-chip:focus-visible,.taste summary:focus-visible{outline:3px solid #1c
     <div style="margin-top:20px;">
       <label>성별</label>
       <div class="radio-row" id="genderRow">
-        <label class="radio-pill active" data-val="M"><input type="radio" name="gender" checked>남성</label>
+        <label class="radio-pill" data-val="M"><input type="radio" name="gender">남성</label>
         <label class="radio-pill" data-val="F"><input type="radio" name="gender">여성</label>
       </div>
+      <div id="gmsg" class="ez-msg" aria-live="polite"></div>
     </div>
 
     <button class="submit" id="calcBtn">내 사주 보기</button>
@@ -493,9 +494,9 @@ button.dae-chip:focus-visible,.taste summary:focus-visible{outline:3px solid #1c
           <li><b>사주 공부 입문 편 76쪽</b> · 태어난 날 60가지 풀이, 띠별 2027년, 달마다 흐름까지</li>
         </ul>
         <div class="buy">
-          <div class="buy-row"><span>내 사주 풀이 + 입문 편</span><b>5,000원</b></div>
+          <div class="buy-row"><span>내 풀이 + 입문 편</span><b>5,000원</b></div>
           <a class="cta" id="ctaLink" href="https://pf.kakao.com/_mDcnX/chat" target="_blank" rel="noopener">카톡으로 주문하기 →</a>
-          <p class="buy-note" id="sendHow">버튼을 누르면 아래 글이 복사돼요. 카톡 창에 <b>붙여넣기</b>만 하세요. 3일 안에 풀이와 입문 편을 PDF로 보내 드려요.</p>
+          <p class="buy-note" id="sendHow">버튼을 누르면 아래 글이 복사돼요. 카톡 창에 <b>붙여넣기</b>만 하세요. 돈 내는 방법은 카톡으로 알려 드려요. 3일 안에 풀이와 입문 편을 PDF로 보내 드려요.</p>
           <div class="send" id="sendTxt"></div>
         </div>
       </div>
@@ -503,8 +504,8 @@ button.dae-chip:focus-visible,.taste summary:focus-visible{outline:3px solid #1c
         <h3>더 궁금하시면 중급과 심화 과정을 보내 드려요</h3>
         <p>휴대폰으로 신청하시면 <b>중급 34쪽 · 심화 46쪽</b>을 휴대폰으로 보내 드려요.</p>
         <div class="buy-row"><span>중급 + 심화 과정</span><b>5,000원</b></div>
-        <a class="cta" href="https://pf.kakao.com/_mDcnX/chat" target="_blank" rel="noopener">카톡으로 주문하기 →</a>
-        <p class="buy-note">카톡에 <b>「중급 심화」</b>라고 보내 주세요.</p>
+        <a class="cta" id="ctaAdv" href="https://pf.kakao.com/_mDcnX/chat" target="_blank" rel="noopener">카톡으로 주문하기 →</a>
+        <p class="buy-note" id="advHow">버튼을 누르면 주문 글이 복사돼요. 카톡 창에 <b>붙여넣기</b>만 하세요. 돈 내는 방법은 카톡으로 알려 드려요.</p>
       </div>
       <p class="disclaimer">
         ※ 음력은 한국 달력으로 계산해요. 태어난 시각은 자시·축시처럼 두 시간씩 나누고, 그때 쓰던 한국 시간과 서머타임까지 맞춰요.<br>
@@ -9293,7 +9294,7 @@ document.getElementById('calcBtn').addEventListener('click',function(){
   }catch(e){ console.warn('해설 생성 실패', e); }
 
   const ts=document.getElementById('tsel');
-  document.getElementById('sendTxt').textContent='사주 풀이 주문해요\n'+(isLunar?'음력 ':'양력 ')+document.getElementById('b8msg').textContent.replace('음력 ','')+'\n태어난 시각: '+ts.options[ts.selectedIndex].text+'\n성별: '+(document.querySelector('#genderRow .active').dataset.val==='M'?'남성':'여성');
+  document.getElementById('sendTxt').textContent='사주 풀이 + 입문 편 주문해요 (5,000원)\n'+(isLunar?'음력 ':'양력 ')+document.getElementById('b8msg').textContent.replace('음력 ','')+'\n태어난 시각: '+ts.options[ts.selectedIndex].text+'\n성별: '+(document.querySelector('#genderRow .active').dataset.val==='M'?'남성':'여성');
   document.getElementById('result').style.display='block';
   document.getElementById('result').scrollIntoView({behavior:'smooth',block:'start'});
 });
@@ -9331,6 +9332,11 @@ function times(sol){
   ts.innerHTML=h; ts.value=keep; if(!ts.value) ts.value=keep==='23:00'?'22:00':'x'; time();
 }
 function time(){var x=ts.value==='x';$('tmsg').textContent=x?'몰라도 볼 수 있어요. 시주만 빼고 나와요.':NM[ts.value==='23:00'?0:parseInt(ts.value,10)/2]+'시에 태어나셨어요.';$('timeUnknown').checked=x;$('btime').value=x?'':ts.value;}
+// 성별은 손님이 직접 고른다 (안 고르면 알려 준다)
+document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('#calcBtn')&&!document.querySelector('#genderRow .active')){
+  if(!apply(true)) b8.focus(); $('gmsg').textContent='남성인지 여성인지 눌러 주세요. 대운이 달라져요.';$('gmsg').className='ez-msg bad';
+  e.stopImmediatePropagation();e.preventDefault();}},true);
+document.querySelectorAll('#genderRow .radio-pill').forEach(function(p){p.addEventListener('click',function(){$('gmsg').textContent='';})});
 b8.addEventListener('input',function(){apply(false)});
 $('isLeapMonth').addEventListener('change',function(){apply(false)});
 document.querySelectorAll('#calTypeRow .radio-pill').forEach(function(p){p.addEventListener('click',function(){setTimeout(function(){apply(false)},0)})});
@@ -9338,7 +9344,8 @@ ts.addEventListener('change',time);
 document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('#calcBtn')&&e.isTrusted){time();if(!apply(true)){e.stopImmediatePropagation();e.preventDefault();b8.focus();}}},true);
 b8.addEventListener('keydown',function(e){if(e.key==='Enter'){time();if(apply(true))$('calcBtn').click();}});
 // 결제하고 돌아온 손님: 채워진 생일을 새 칸에도 보여 준다
-$('ctaLink').addEventListener('click',function(){var t=$('sendTxt').textContent;if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){$('sendHow').innerHTML='<b>복사됐어요.</b> 카톡 창을 길게 눌러 「붙여넣기」 하세요. 3일 안에 풀이와 입문 편을 PDF로 보내 드려요.';},function(){});});
+$('ctaLink').addEventListener('click',function(){var t=$('sendTxt').textContent;if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){$('sendHow').innerHTML='<b>복사됐어요.</b> 카톡 창을 길게 눌러 「붙여넣기」 하세요. 돈 내는 방법은 카톡으로 알려 드려요. 3일 안에 풀이와 입문 편을 PDF로 보내 드려요.';},function(){});});
+$('ctaAdv').addEventListener('click',function(){if(navigator.clipboard)navigator.clipboard.writeText('중급 + 심화 과정 주문해요 (5,000원)').then(function(){$('advHow').innerHTML='<b>복사됐어요.</b> 카톡 창을 길게 눌러 「붙여넣기」 하세요.';},function(){$('advHow').innerHTML='카톡에 <b>「중급 심화」</b>라고 보내 주세요.';});});
 window.ezFill=function(s){var p=s.split('|'),d=p[2].split('-');b8.value=d[0]+p2(d[1])+p2(d[2]);apply(false);ts.value=p[3]==='x'?'x':('0'+p[3]).slice(-5).slice(0,2)+':00';var lp=$('isLeapMonth').checked;say((p[1]==='S'?'':'음력 ')+d[0]+'년 '+(lp?'윤':'')+(+d[1])+'월 '+(+d[2])+'일','ok');$('leapRow').style.display=p[1]==='S'?'none':'';time();};
 // 새로 여는 화면은 빈칸, 시각은 몰라요
 times(null);
