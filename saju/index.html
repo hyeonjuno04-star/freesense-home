@@ -398,6 +398,22 @@
 .fam button:focus-visible{outline:3px solid #1c1c1c;outline-offset:2px}.fam .fam-msg{margin:12px 0 0;font-weight:700;color:#1d655f}.fam .fam-msg:empty{display:none}
 @media print{.fam{display:none!important}}
 </style>
+<style>
+.sec p.dae-ask{font-size:17px;margin:18px 0 0;font-weight:700;color:#2f6b46}
+button.dae-chip{border:2px solid #cfc6b4;font-family:inherit;cursor:pointer;font-size:17px;padding:10px 11px;min-height:46px}
+button.dae-chip.on{border-color:#2f6b46}button.dae-chip.sel{background:#fff;color:#1f4d32;border-color:#2f6b46;font-weight:700;box-shadow:inset 0 0 0 1px #2f6b46}
+button.dae-chip:focus-visible,.taste summary:focus-visible{outline:3px solid #1c1c1c;outline-offset:2px}
+.dae-open{background:#fff;border:2px solid #2f6b46;border-radius:12px;padding:15px 16px;margin-top:12px;font-size:18px;line-height:1.7}.dae-open:empty{display:none}
+.dae-open b{display:block;font-size:20px;color:#2f6b46;margin-bottom:4px}.dae-open p{margin:0 0 8px}.dae-open small{display:block;font-size:16px;line-height:1.6;color:#4f463b}
+.taste details{border:2px solid var(--line);border-radius:12px;background:#fff;margin-top:10px}.taste details[open]{border-color:var(--seal)}
+.taste summary{list-style:none;cursor:pointer;padding:15px 16px;font-size:20px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.taste summary::-webkit-details-marker{display:none}.taste summary::after{content:'열기';font-size:16px;color:#fff;background:var(--seal);border-radius:8px;padding:4px 11px;white-space:nowrap}
+.taste details[open] summary::after{content:'닫기';background:#6b6155}
+.taste .in{padding:0 16px 16px;font-size:18px;line-height:1.75}.taste .in p{margin:0 0 10px}
+.taste .more{display:block;width:100%;border:0;background:#f7ebe4;color:#832c1f;border-radius:9px;padding:13px 10px;font-family:inherit;font-size:18px;font-weight:700;cursor:pointer}
+.paid~.taste,.taste.off{display:none}
+@media print{.taste,.dae-ask,.dae-open{display:none!important}}
+</style>
 </head>
 <body>
 
@@ -9140,12 +9156,13 @@ function buildDetail(dGanHangul, counts, ec, isMale, birthYear){
       html += '<div class="dae-now"><div class="big">'+cur.getStartAge()+'세 ~ '+cur.getEndAge()+'세 · '+dko(cur.getGanZhi())+'('+cur.getGanZhi()+') 대운</div>'
            +  '<div class="why">사주는 열 해마다 흐름이 바뀌어요. 올해 우리 나이로 '+age+'세라서 이 시기를 지나고 있어요.</div></div>';
     }
-    html += '<div class="dae-list">';
+    html += '<p class="dae-ask">나이 칸을 눌러 보세요. 그 10년 풀이가 열려요.</p><div class="dae-list">';
     list.slice(0,9).forEach(d=>{
-      html += '<span class="dae-chip'+((cur&&d.getStartAge()===cur.getStartAge())?' on':'')+'">'+d.getStartAge()+'세 '+dko(d.getGanZhi())+'</span>';
+      html += '<button type="button" aria-expanded="false" class="dae-chip'+((cur&&d.getStartAge()===cur.getStartAge())?' on':'')+'" data-gz="'+d.getGanZhi()+'" data-dg="'+dGanHangul+'" data-s="'+d.getStartAge()+'" data-e="'+d.getEndAge()+'" data-age="'+age+'">'+d.getStartAge()+'세 '+dko(d.getGanZhi())+'</button>';
     });
-    html += '</div></div>';
+    html += '</div><div class="dae-open" id="daeOpen" aria-live="polite"></div></div>';
   }catch(e){}
+  html += tasteHtml(dGanHangul);
 
   // (3) 재물·직업·애정·건강 — 유료
   if(PAID){
@@ -9326,6 +9343,34 @@ window.ezFill=function(s){var p=s.split('|'),d=p[2].split('-');b8.value=d[0]+p2(
 // 새로 여는 화면은 빈칸, 시각은 몰라요
 times(null);
 })();
+</script>
+<script>
+/* 누르면 열리는 나이 칸 + 맛보기 (맨 앞 한두 줄만 여기 둔다. 전체 글은 두지 않는다) */
+const TASTE={"갑": ["갑목에게 재물은 흙(土)입니다. 나무가 땅에 뿌리를 깊이 내려야 크게 자라듯, 한 번에 크게 버는 것보다 <b>오래 붙들고 키워서 얻는 재물</b>이 맞습니다.", "곧게 위로 뻗는 성질이라 잔소리를 들으며 시키는 일만 하는 자리보다 <b>방향을 정하고 이끄는 자리</b>가 맞습니다.", "마음을 숨기지 않고 정면으로 표현합니다. 다만 내 방식이 옳다는 확신이 강해 상대가 숨 쉴 틈을 못 느낄 때가 있습니다.", "간·담(쓸개)과 눈, 그리고 <b>근육과 힘줄</b>이 갑목의 자리입니다."], "을": ["을목의 재물도 흙(土)입니다. 갑목이 곧게 자란다면 을목은 <b>덩굴처럼 감고 올라갑니다.</b>", "유연하고 눈치가 빨라 <b>사람을 상대하는 일</b>에 강합니다.", "부드럽고 잘 맞춰주어 관계가 쉽게 시작됩니다. 다만 속으로 참다가 한 번에 터뜨리는 편이라, <b>쌓이기 전에 말하는 습관</b>이 필요합니다.", "간·담과 목·어깨, 그리고 손발이 을목의 자리입니다."], "병": ["병화의 재물은 쇠(金)입니다. 밝게 드러내는 성질이라 <b>사람이 모이는 곳에서 돈이 생깁니다.</b>", "앞에 나서서 알리는 일에 강합니다. 강의·방송·영업·홍보·행사처럼 <b>사람 앞에 서는 자리</b>가 맞습니다.", "표현이 시원시원하고 정이 많습니다. 다만 감정 기복이 그대로 드러나 상대가 눈치를 봅니다.", "심장·소장과 혈압, 눈이 병화의 자리입니다. 무리하면 가슴이 두근거리고 얼굴이 달아오릅니다."], "정": ["정화의 재물도 쇠(金)입니다. 크게 벌이기보다 <b>한자리에서 꾸준히 쌓는 재물</b>이 맞습니다.", "세심하고 끈질겨서 손으로 다루거나 깊이 파는 일에 강합니다.", "겉으로는 조용하지만 속정이 깊습니다. 한 번 마음을 주면 오래 가는 대신 서운함도 오래 담아둡니다.", "심장과 눈, 그리고 잠이 정화의 자리입니다. 생각이 많아 밤에 잠들기 어려운 편입니다."], "무": ["무토의 재물은 물(水)입니다. 크게 움직이지 않아도 <b>자리를 지키면 재물이 모입니다.</b>", "묵직하고 신뢰를 주어 사람들이 맡기고 싶어 합니다.", "든든하지만 표현이 적어 상대가 답답해합니다.", "비장·위와 소화가 무토의 자리입니다. 스트레스가 곧장 위로 갑니다."], "기": ["기토의 재물도 물(水)입니다. 크게 버는 쪽보다 <b>새는 것을 막아 모으는 쪽</b>입니다.", "포용력이 있어 사람을 돌보는 일에 강합니다.", "잘 맞춰주고 헌신적입니다. 다만 다 받아주다 혼자 지치는 일이 잦습니다.", "소화기와 살, 그리고 당(糖)이 기토의 자리입니다."], "경": ["경금의 재물은 나무(木)입니다. 결단이 빨라 기회를 잡는 힘이 있습니다.", "원칙이 분명하고 위기에 강합니다.", "무뚝뚝해 보여도 의리가 깊습니다.", "폐·대장과 호흡기, 뼈가 경금의 자리입니다. 담배와 건조한 공기에 특히 약합니다."], "신": ["신금의 재물도 나무(木)입니다. 눈이 높고 감각이 좋아 좋은 것을 알아봅니다.", "섬세하고 완벽을 추구해 디테일이 중요한 일에 강합니다.", "깔끔하고 자존심이 강합니다. 상처를 겉으로 드러내지 않지만 오래 담아둡니다.", "폐와 피부, 그리고 목이 신금의 자리입니다."], "임": ["임수의 재물은 불(火)입니다. 스케일이 커서 크게 벌 수 있지만 크게 나가기도 합니다.", "사교적이고 정보가 빨라 사람과 소식이 오가는 일에 강합니다.", "폭이 넓고 사람을 편하게 해줍니다. 다만 두루 지내는 성향이라 오해를 살 수 있습니다.", "신장·방광과 뼈, 귀가 임수의 자리입니다. 몸이 차가워지면 <b>허리와 무릎부터 신호</b>가 옵니다."], "계": ["계수의 재물도 불(火)입니다. 크게 벌이기보다 <b>조용히 스며들어 모으는 쪽</b>입니다.", "직관이 뛰어나고 속을 잘 읽어 사람을 상대하는 일에 강합니다.", "섬세하고 상대의 기분을 잘 압니다. 그만큼 상처도 잘 받고 혼자 삭이는 편입니다.", "신장·방광과 <b>뼈·관절</b>, 그리고 수분이 계수의 자리입니다."]};
+const TASTE_YEAR={"비견": "나와 같은 기운이 들어오는 해입니다.", "겁재": "경쟁과 지출이 늘기 쉬운 해입니다.", "식신": "하고 싶은 일을 펼치고 손재주·말재주가 빛나는 해입니다.", "상관": "표현력과 재능이 크게 드러나는 해입니다.", "편재": "돈이 크게 오가고 활동 범위가 넓어지는 해입니다.", "정재": "성실하게 모은 만큼 쌓이는 해입니다.", "편관": "책임과 압박이 커지는 해입니다.", "정관": "이름과 자리가 올라가는 해입니다.", "편인": "생각이 깊어지고 배움에 끌리는 해입니다.", "정인": "도와주는 사람과 문서운이 따르는 해입니다."};
+const DAE_TXT={"비견": "내 힘으로 서려는 마음이 커지는 때예요. 뜻 맞는 사람과 함께하면 힘이 되고, 돈과 몫은 미리 글로 정해 두면 좋아요.", "겁재": "사람도 많고 경쟁도 많은 때예요. 힘껏 뛰되, 보증이나 큰돈 거래는 한 번 더 따져 보면 좋아요.", "식신": "먹고사는 일이 편안해지고 손재주와 말재주가 살아나는 때예요. 좋아하는 일을 꾸준히 하면 좋아요.", "상관": "재주와 표현이 크게 드러나는 때예요. 말이 앞서기 쉬우니 한 박자 쉬고 말하면 좋아요.", "편재": "움직이는 만큼 돈과 사람이 크게 오가는 때예요. 들어온 돈을 먼저 묶어 두면 좋아요.", "정재": "성실하게 일한 만큼 차곡차곡 쌓이는 때예요. 저축과 살림을 정돈하기 좋아요.", "편관": "맡은 일이 무거워지고 단단해지는 때예요. 무리하지 말고 몸을 먼저 챙기면 좋아요.", "정관": "이름과 자리가 바로 서는 때예요. 약속과 원칙을 지키면 믿음이 쌓여요.", "편인": "생각이 깊어지고 배움에 끌리는 때예요. 새 기술이나 공부가 잘 맞고, 고민은 나누면 가벼워져요.", "정인": "도와주는 사람이 있고 마음이 안정되는 때예요. 공부, 문서, 자격과 인연이 좋아요."};
+function tenGod(dg,han){
+  const Z=[9,5,0,1,4,2,3,5,6,7,4,8], d=GAN.indexOf(dg), i=GAN_HANJA.indexOf(han), o=i>=0?i:Z[ZHI_HANJA.indexOf(han)];
+  return [['비견','겁재'],['식신','상관'],['편재','정재'],['편관','정관'],['편인','정인']][(Math.floor(o/2)-Math.floor(d/2)+5)%5][d%2===o%2?0:1];
+}
+function openDae(b){
+  const gz=b.dataset.gz,g=tenGod(b.dataset.dg,gz[0]),z=tenGod(b.dataset.dg,gz[1]),s=+b.dataset.s,e=+b.dataset.e,a=+b.dataset.age,box=document.getElementById('daeOpen'),was=b.classList.contains('sel');
+  document.querySelectorAll('.dae-chip').forEach(c=>{c.classList.remove('sel');c.setAttribute('aria-expanded','false');});
+  if(was){box.innerHTML='';return;}
+  b.classList.add('sel');b.setAttribute('aria-expanded','true');
+  box.innerHTML='<b>'+s+'세 ~ '+e+'세 · '+dko(gz)+' 대운'+(a>e?' (지나온 때)':a<s?' (앞으로 올 때)':' (지금)')+'</b><p>'+DAE_TXT[g]+'</p>'+(z!==g?'<p>'+DAE_TXT[z]+'</p>':'')
+    +'<small>'+dko(gz)+'의 두 글자가 나에게 '+(z!==g?g+(/재$/.test(g)?'와 ':'과 ')+z:g)+'이라서 이렇게 봐요.</small>';
+  box.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function tasteHtml(dg){
+  const t=TASTE[dg],g=tenGod(dg,'丁');
+  return '<div class="sec taste"><div class="sec-title"><span class="dot"></span>내 풀이 맛보기 — 눌러 보세요</div>'
+   +[['재물운',t[0]],['직업',t[1]],['애정·결혼',t[2]],['건강',t[3]],['2027년 운세',TASTE_YEAR[g]]].map(x=>'<details><summary>'+x[0]+'</summary><div class="in"><p>'+x[1]+'</p><button type="button" class="more">이어지는 풀이 보기 (5,000원)</button></div></details>').join('')+'</div>';
+}
+document.addEventListener('click',e=>{
+  const c=e.target.closest('.dae-chip'); if(c) return openDae(c);
+  if(e.target.closest('.taste .more')) document.querySelector('.locked').scrollIntoView({behavior:'smooth',block:'start'});
+});
 </script>
 <script>
 (function(){
