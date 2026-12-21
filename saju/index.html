@@ -9468,7 +9468,10 @@ document.addEventListener('click',e=>{
   function rnd(){const c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789',r=new Uint32Array(24);crypto.getRandomValues(r);return Array.from(r,x=>c[x%c.length]).join('');}
   const DEV=(()=>{let d=get('sj_dev');if(!TOK.test(d||'')){d=rnd();put('sj_dev',d);}return d;})();   // 이 기기 번호 : 한 주문은 3대까지만 열린다
   const url=(f,t)=>PAY?API+'win?o='+t+'&d='+DEV+'&f='+f:'win/'+f+'?v='+V;
-  const label=b=>{b.textContent=!PAY?(b.dataset.win==='adv'?'중급·심화 창 열기':'풀이 창 열기'):(has(b.dataset.win)?'결제하신 창 다시 열기':'5,000원 결제하고 바로 보기');};
+  // 무료 보기 코드 (?c=map : MAP 원우 카톡방 주소). 한 번 들어오면 이 기기에 기억
+  const FREE=(()=>{const c=new URLSearchParams(location.search).get('c');if(c&&/^[a-z0-9]{2,20}$/i.test(c))put('sj_free',c.toLowerCase());return get('sj_free')||'';})();
+  if(FREE)document.querySelectorAll('.buy-row,.buy-note').forEach(e=>e.remove());   // 무료 주소: 값·결제 글은 아예 안 보인다
+  const label=b=>{b.textContent=!PAY?(b.dataset.win==='adv'?'중급·심화 창 열기':'풀이 창 열기'):(has(b.dataset.win)?'결제하신 창 다시 열기':(FREE?(b.dataset.win==='adv'?'중급 + 심화 편 보기':'내 풀이 + 입문 편 보기'):'5,000원 결제하고 바로 보기'));};
   const labels=()=>document.querySelectorAll('.winBtn').forEach(label);
   let scr=null,want='';
 
@@ -9493,8 +9496,9 @@ document.addEventListener('click',e=>{
   function loadJs(t){return window.moneyHtml&&window.y27Html?Promise.resolve():new Promise((ok,no)=>{scr=document.createElement('script');scr.src=url('pul.js',t);scr.onload=ok;scr.onerror=no;document.head.appendChild(scr);});}
   function fill(){
     const N=Object.assign({S:SAJU4,male:SAJU_M},NAI),dg=N.dg;let k=0;while(k<60&&!(GAN[k%10]===dg&&ZHI_HANJA[k%12]===N.dz))k++;
-    $('winMy').innerHTML=moneyHtml(N)+jobHtml(N)+loveHtml(N)+healthHtml(N)+y27Html(N)
+    $('winMy').innerHTML='<div class="win-sec win-man"><h3>내 만세력</h3></div>'+moneyHtml(N)+jobHtml(N)+loveHtml(N)+healthHtml(N)+y27Html(N)
       +'<div class="win-sec"><h3>내가 태어난 날 · '+dg+ZHI[k%12]+'일</h3><p>아래 두 날 가운데 <b>'+dg+ZHI[k%12]+'('+GAN_HANJA[k%10]+N.dz+')</b> 쪽을 보시면 돼요.</p><div id="winDay"></div></div>';
+    {const m=$('winMy').querySelector('.win-man');['#pillars','#edgeBox','.result-card .oheng-section','#ilganBox'].forEach(q=>{const e=document.querySelector(q);if(e&&e.offsetHeight){const k=e.cloneNode(true);k.removeAttribute('id');k.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));m.appendChild(k);}});if(m.children.length<2)m.remove();}
     const im=box.querySelector('img[alt="입문 편 '+(30+(k>>1))+'쪽"]').cloneNode();im.loading='eager';$('winDay').appendChild(im);
   }
   function open(kind,t){
@@ -9518,6 +9522,7 @@ document.addEventListener('click',e=>{
   document.addEventListener('keydown',e=>{if(PAY&&w.open&&(e.ctrlKey||e.metaKey)&&/^[spcu]$/i.test(e.key))e.preventDefault();},true);
   if(PAY)w.classList.add('keep');
   function pay(kind){
+    if(FREE){const b=KIND[kind]+birth().slice(1);fetch(API+'free?c='+FREE+'&b='+encodeURIComponent(b)).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;put('sj_t_'+j.o,birth());location.replace(location.pathname+'?o='+j.o);}).catch(()=>{try{localStorage.removeItem('sj_free')}catch(e){}alert('무료 보기 기간이 끝났어요.');location.replace(location.pathname);});return;}
     if(!window.PayApp){alert('결제창을 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.');return;}
     const t=rnd(),b=birth();put('sj_t_'+t,b);put('sj_pend',t+'|'+Date.now());
     PayApp.setDefault('userid','freesense');PayApp.setDefault('shopname','프리쎈스');PayApp.setTarget('_self');
@@ -9539,7 +9544,7 @@ document.addEventListener('click',e=>{
   let o=new URLSearchParams(location.search).get('o'),quiet=false;
   if(!o||!TOK.test(o)){const p=(get('sj_pend')||'').split('|');if(!(p[0]&&TOK.test(p[0])&&Date.now()-(+p[1]||0)<36e5))return;o=p[0];quiet=true;}
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&quiet)check();});
-  const d=document.createElement('div');d.className='win-wait';d.setAttribute('role','status');d.textContent='결제를 확인하고 있어요… 잠시만 기다려 주세요.';
+  const d=document.createElement('div');d.className='win-wait';d.setAttribute('role','status');d.textContent=FREE?'창을 열고 있어요… 잠시만 기다려 주세요.':'결제를 확인하고 있어요… 잠시만 기다려 주세요.';
   if(!quiet){const c=document.querySelector('.card');c.parentNode.insertBefore(d,c);d.scrollIntoView({block:'center'});}
   let n=0;const again=()=>{if(quiet){if(Date.now()-(+(get('sj_pend')||'|0').split('|')[1]||0)<36e5)setTimeout(check,3000);return;}if(++n<300)setTimeout(check,2000);else d.innerHTML='결제 확인이 늦어지고 있어요. <b>다시 결제하지 마시고</b> 조금 뒤 이 화면을 다시 열어 주세요.<br>그래도 안 되면 <a href="https://pf.kakao.com/_mDcnX/chat" target="_blank" rel="noopener">카톡으로 알려 주세요</a>.';};
   function check(){fetch(API+'check?o='+o+'&d='+DEV).then(r=>r.json()).then(j=>{
