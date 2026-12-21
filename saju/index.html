@@ -9519,7 +9519,7 @@ document.addEventListener('click',e=>{
   if(PAY)w.classList.add('keep');
   function pay(kind){
     if(!window.PayApp){alert('결제창을 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.');return;}
-    const t=rnd(),b=birth();put('sj_t_'+t,b);
+    const t=rnd(),b=birth();put('sj_t_'+t,b);put('sj_pend',t+'|'+Date.now());
     PayApp.setDefault('userid','freesense');PayApp.setDefault('shopname','프리쎈스');PayApp.setTarget('_self');
     PayApp.setParam({goodname:GOOD[kind],price:'5000',var1:t,var2:KIND[kind]+b.slice(1),smsuse:'y',checkretry:'y',skip_cstpage:'y',feedbackurl:API+'feedback',returnurl:location.origin+location.pathname+'?o='+t});
     (PayApp.call||PayApp.payrequest).call(PayApp);
@@ -9534,14 +9534,18 @@ document.addEventListener('click',e=>{
 
   // 결제하고 돌아왔을 때 : 확인되면 창이 저절로 열린다
   if(!PAY)return;
-  const o=new URLSearchParams(location.search).get('o'); if(!o||!TOK.test(o))return;
+  // 카톡 결제창에서 결제하고 「확인」으로 닫으면 이 화면으로 안 돌아온다 → 결제 누른 주문을 기억해 두고 이 화면이 다시 보일 때 스스로 확인
+  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
+  let o=new URLSearchParams(location.search).get('o'),quiet=false;
+  if(!o||!TOK.test(o)){const p=(get('sj_pend')||'').split('|');if(!(p[0]&&TOK.test(p[0])&&Date.now()-(+p[1]||0)<36e5))return;o=p[0];quiet=true;}
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&quiet)check();});
   const d=document.createElement('div');d.className='win-wait';d.setAttribute('role','status');d.textContent='결제를 확인하고 있어요… 잠시만 기다려 주세요.';
-  const c=document.querySelector('.card');c.parentNode.insertBefore(d,c);d.scrollIntoView({block:'center'});
-  let n=0;const again=()=>{if(++n<300)setTimeout(check,2000);else d.innerHTML='결제 확인이 늦어지고 있어요. <b>다시 결제하지 마시고</b> 조금 뒤 이 화면을 다시 열어 주세요.<br>그래도 안 되면 <a href="https://pf.kakao.com/_mDcnX/chat" target="_blank" rel="noopener">카톡으로 알려 주세요</a>.';};
+  if(!quiet){const c=document.querySelector('.card');c.parentNode.insertBefore(d,c);d.scrollIntoView({block:'center'});}
+  let n=0;const again=()=>{if(quiet){if(Date.now()-(+(get('sj_pend')||'|0').split('|')[1]||0)<36e5)setTimeout(check,3000);return;}if(++n<300)setTimeout(check,2000);else d.innerHTML='결제 확인이 늦어지고 있어요. <b>다시 결제하지 마시고</b> 조금 뒤 이 화면을 다시 열어 주세요.<br>그래도 안 되면 <a href="https://pf.kakao.com/_mDcnX/chat" target="_blank" rel="noopener">카톡으로 알려 주세요</a>.';};
   function check(){fetch(API+'check?o='+o+'&d='+DEV).then(r=>r.json()).then(j=>{
-    if(!j.paid){if(/취소/.test(j.state)){d.textContent='결제가 취소되었어요. 다시 보시려면 아래에서 눌러 주세요.';return;}return again();}
+    if(!j.paid){if(/취소/.test(j.state)){if(quiet)return;d.textContent='결제가 취소되었어요. 다시 보시려면 아래에서 눌러 주세요.';return;}return again();}
     if(!j.open){d.innerHTML='이 주문은 휴대폰·컴퓨터 <b>3대까지만</b> 열려요. 결제하신 분이 기기를 바꾸셨다면 <a href="https://pf.kakao.com/_mDcnX/chat" target="_blank" rel="noopener">카톡으로 알려 주세요</a>.';return;}
-    const b=get('sj_t_'+o)||j.birth,k=j.kind;
+    if(get('sj_pend')&&get('sj_pend').split('|')[0]===o)try{localStorage.removeItem('sj_pend')}catch(e){};quiet=false;const b=get('sj_t_'+o)||j.birth,k=j.kind;
     if(b)restore('0'+b.slice(1)); if(k==='adv')put('sj_adv',o);else if(b)put('sj_b_'+b.slice(2),o);
     d.remove();setTimeout(()=>{if(k==='basic'&&!NAI)return;open(k,o);},300);
   }).catch(again);}
