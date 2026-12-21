@@ -9512,8 +9512,7 @@ document.addEventListener('click',e=>{
       if(want!==kind)return;
       box.innerHTML=a[0].replace(/\{\{(.+?)\}\}/g,(m,f)=>url(f,t)); if(kind==='basic')fill();
       if(FREE){const nx=box.querySelector('.win-next');if(nx)nx.remove();const at=get('sj_adv');
-        if(kind==='basic'&&at)fetch(API+'check?o='+at+'&d='+DEV).then(()=>fetch(url('adv.html',at))).then(r=>r.ok?r.text():'').then(h=>{if(want!=='basic')return;box.insertAdjacentHTML('beforeend',(h?'<div class="win-adv">'+h.replace(/\{\{(.+?)\}\}/g,(m,f)=>url(f,at))+'</div>':'')+ME);}).catch(()=>box.insertAdjacentHTML('beforeend',ME));
-        else box.insertAdjacentHTML('beforeend',ME);}
+        if(kind==='basic'&&at)fetch(API+'check?o='+at+'&d='+DEV).then(()=>fetch(url('adv.html',at))).then(r=>r.ok?r.text():'').then(h=>{if(want!=='basic')return;if(h){box.insertAdjacentHTML('beforeend','<div class="win-adv">'+h.replace(/\{\{(.+?)\}\}/g,(m,f)=>url(f,at))+'</div>');box.querySelectorAll('.win-adv details').forEach(d=>{if(/24절기/.test(d.querySelector('summary').textContent))d.open=true;});}}).catch(()=>{});}
       if(PAY&&!FREE)box.insertAdjacentHTML('beforeend','<p class="win-keep">지금 쓰시는 휴대폰이나 컴퓨터에서는 다시 결제하지 않아도 언제든 볼 수 있어요. 한 번 결제로 휴대폰·컴퓨터 3대까지 열려요. 내용을 복사하거나 남에게 나눠 주실 수는 없어요.</p>');
       if(PAY)mark(t);
       labels();
