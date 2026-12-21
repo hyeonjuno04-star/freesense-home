@@ -9428,7 +9428,7 @@ function naiInit(dg,dz,list,age,by){
 }
 function naiHtml(){
   const N=NAI,d=N.P[N.p];let g='';
-  for(let a=d.s;a<=d.e;a++){const y=N.by+a-1;g+='<button type="button" data-a="'+a+'" aria-pressed="'+(a===N.a)+'" class="'+(a===N.age?'on ':'')+(a===N.a?'sel':'')+'"><b>'+a+'세</b><span>'+y+'</span><span>'+(a===N.age?'올해':dko(yearGz(y)))+'</span></button>';}
+  for(let a=d.s;a<=d.e;a++){const y=N.by+a-1;g+='<button type="button" data-a="'+a+'" aria-pressed="'+(a===N.a)+'" class="'+(a===N.age?'on ':'')+(a===N.a?'sel':'')+'"><b>'+a+'세</b><span>'+y+'</span><span>'+dko(yearGz(y))+'</span>'+(a===N.age?'<span><b style="font-size:15px;display:inline">올해</b></span>':'')+'</button>';}
   return '<div class="nai-nav"><button type="button" data-go="-1"'+(N.p?'':' disabled')+'>◀ 이전</button><b>'+d.s+'세 ~ '+d.e+'세</b><button type="button" data-go="1"'+(N.p<N.P.length-1?'':' disabled')+'>다음 ▶</button></div>'
     +'<div class="nai-grid">'+g+'</div><div class="nai-box" aria-live="polite">'+naiText(N.a)+'</div>'
     +(d.gz?'<p class="nai-sub"><b>이 10년의 큰 흐름 · '+dko(d.gz)+' 대운</b><br>'+DAE_TXT[tenGod(N.dg,d.gz[0])]+'</p>':'');
