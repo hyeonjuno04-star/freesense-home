@@ -455,6 +455,9 @@ button.dae-chip:focus-visible,.taste summary:focus-visible{outline:3px solid #1c
 .win-in .pgs{padding:0 4px 10px}.win-in summary span{flex:1;line-height:1.45;word-break:keep-all}
 .win-top button:focus-visible,.win-jump button:focus-visible,.winBtn:focus-visible{outline:3px solid #1c1c1c;outline-offset:2px}
 .win-p{font-size:18px;margin:0}.win-keep{font-size:17px;line-height:1.6;margin:16px 0 0}.long p.long-s{font-size:17px;color:#4f463b;margin-top:14px}.win-next{border:2px solid #832c1f}.adv-ul{font-size:18px;line-height:1.7;margin:0 0 12px;padding-left:22px;text-align:left}
+.win-mark{position:absolute;inset:0;pointer-events:none;z-index:1}.win-in{position:relative}
+#win.keep{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#win.keep img{pointer-events:none;-webkit-user-drag:none}
+@media print{#win.keep,#win.keep *{display:none!important}}
 .win-wait{background:#fffaf0;border:2px solid #832c1f;border-radius:12px;padding:16px;margin:16px 0;text-align:center;font-weight:700;font-size:18px;line-height:1.6}
 </style>
 </head>
@@ -539,17 +542,17 @@ button.dae-chip:focus-visible,.taste summary:focus-visible{outline:3px solid #1c
         <div class="buy">
           <div class="buy-row"><span>내 풀이 + 입문 편</span><b>5,000원</b></div>
           <button type="button" class="winBtn" data-win="basic"></button>
-          <p class="buy-note">지금은 결제 준비 중이라 <b>그냥 열려요.</b> 준비가 끝나면 5,000원 결제 뒤에 이 창이 바로 열려요.</p>
+          <p class="buy-note">카드·카카오페이·네이버페이로 결제하면 <b>그 자리에서 바로</b> 창이 열려요. 밤에도 새벽에도 됩니다. 한 번 결제로 휴대폰·컴퓨터 3대까지 볼 수 있어요.</p>
         </div>
       </div>
 <div class="ebook"><h3>중급 편 · 심화 편</h3><p>더 깊이 알고 싶으면 이어서 보세요. 누르면 새 창이 열려요.</p>
         <ul class="adv-ul"><li><b>중급 편 34쪽</b> · 재물·직업·애정·건강운을 직접 보는 법</li><li><b>심화 편 46쪽</b> · 대운수 계산, 합충, 공망까지</li></ul>
         <div class="buy-row"><span>중급 + 심화 편</span><b>5,000원</b></div>
         <button type="button" class="winBtn" data-win="adv"></button>
-        <p class="buy-note">지금은 결제 준비 중이라 <b>그냥 열려요.</b> 준비가 끝나면 5,000원 결제 뒤에 이 창이 바로 열려요.</p></div>
+        <p class="buy-note">카드·카카오페이·네이버페이로 결제하면 <b>그 자리에서 바로</b> 창이 열려요. 밤에도 새벽에도 됩니다. 한 번 결제로 휴대폰·컴퓨터 3대까지 볼 수 있어요.</p></div>
       <p class="disclaimer">
         ※ 음력은 한국 달력으로 계산해요. 태어난 시각은 자시·축시처럼 두 시간씩 나누고, 그때 쓰던 한국 시간과 서머타임까지 맞춰요.<br>
-        ※ 넣으신 생일은 저장하지 않아요.
+        ※ 무료로 볼 때 넣으신 생일은 저장하지 않아요.
       </p>
     </div>
   </div>
@@ -9450,12 +9453,15 @@ document.addEventListener('click',e=>{
 });
 </script>
 <dialog id="win" aria-label="사주 풀이 창"><div class="win-top"><b id="winT"></b><button type="button" id="winX">닫기</button></div><div class="win-in" id="winIn"></div></dialog>
+<script src="https://lite.payapp.kr/public/api/v2/payapp-lite.js"></script>
 <script>
 (function(){
-  const PAY=false,API='',V='1',$=i=>document.getElementById(i),w=$('win'),box=$('winIn');
+  const PAY=true,API='https://app.m2g.kr/api/saju/',V='1',$=i=>document.getElementById(i),w=$('win'),box=$('winIn');
   const NAME={basic:'내 풀이 + 입문 편',adv:'중급 편 + 심화 편'},KIND={basic:'0',adv:'2'},GOOD={basic:'사주 풀이 + 입문 편',adv:'사주 중급 편 + 심화 편'};
   const TOK=/^[A-Za-z0-9]{16,40}$/,get=k=>{try{return localStorage.getItem(k);}catch(e){return null;}},put=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
-  const url=(f,t)=>PAY?API+'win?o='+t+'&f='+f:'win/'+f+'?v='+V;
+  function rnd(){const c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789',r=new Uint32Array(24);crypto.getRandomValues(r);return Array.from(r,x=>c[x%c.length]).join('');}
+  const DEV=(()=>{let d=get('sj_dev');if(!TOK.test(d||'')){d=rnd();put('sj_dev',d);}return d;})();   // 이 기기 번호 : 한 주문은 3대까지만 열린다
+  const url=(f,t)=>PAY?API+'win?o='+t+'&d='+DEV+'&f='+f:'win/'+f+'?v='+V;
   const label=b=>{b.textContent=!PAY?(b.dataset.win==='adv'?'중급·심화 창 열기':'풀이 창 열기'):(has(b.dataset.win)?'결제하신 창 다시 열기':'5,000원 결제하고 바로 보기');};
   const labels=()=>document.querySelectorAll('.winBtn').forEach(label);
   let scr=null,want='';
@@ -9491,14 +9497,23 @@ document.addEventListener('click',e=>{
     Promise.all([fetch(url(kind+'.html',t)).then(r=>{if(!r.ok)throw 0;return r.text();}),kind==='basic'?loadJs(t):0]).then(a=>{
       if(want!==kind)return;
       box.innerHTML=a[0].replace(/\{\{(.+?)\}\}/g,(m,f)=>url(f,t)); if(kind==='basic')fill();
-      if(PAY)box.insertAdjacentHTML('beforeend','<p class="win-keep">지금 쓰시는 휴대폰이나 컴퓨터에서는 다시 결제하지 않아도 언제든 볼 수 있어요. 화면 주소를 즐겨찾기 해 두시면 더 좋아요.</p>');
+      if(PAY)box.insertAdjacentHTML('beforeend','<p class="win-keep">지금 쓰시는 휴대폰이나 컴퓨터에서는 다시 결제하지 않아도 언제든 볼 수 있어요. 한 번 결제로 휴대폰·컴퓨터 3대까지 열려요. 내용을 복사하거나 남에게 나눠 주실 수는 없어요.</p>');
+      if(PAY)mark(t);
       labels();
     }).catch(()=>{box.innerHTML='<div class="win-sec">불러오지 못했어요. 닫고 다시 눌러 주세요.</div>';});
   }
+  // 화면마다 주문번호를 옅게 깔아 둔다 (사진 찍어 돌리면 누구 것인지 보인다)
+  function mark(t){
+    const m=document.createElement('div');m.className='win-mark';m.setAttribute('aria-hidden','true');
+    const s="<svg xmlns='http://www.w3.org/2000/svg' width='300' height='210'><text x='20' y='130' transform='rotate(-24 150 105)' font-family='sans-serif' font-size='17' fill='#832c1f' fill-opacity='.13'>프리쎈스 · 주문 "+t.slice(0,8)+"</text></svg>";
+    m.style.backgroundImage='url("data:image/svg+xml,'+encodeURIComponent(s)+'")';box.appendChild(m);
+  }
+  ['contextmenu','copy','cut','dragstart','selectstart'].forEach(n=>w.addEventListener(n,e=>{if(PAY)e.preventDefault();}));
+  document.addEventListener('keydown',e=>{if(PAY&&w.open&&(e.ctrlKey||e.metaKey)&&/^[spcu]$/i.test(e.key))e.preventDefault();},true);
+  if(PAY)w.classList.add('keep');
   function pay(kind){
     if(!window.PayApp){alert('결제창을 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.');return;}
-    const c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789',r=new Uint32Array(24);crypto.getRandomValues(r);
-    const t=Array.from(r,x=>c[x%c.length]).join(''),b=birth();put('sj_t_'+t,b);
+    const t=rnd(),b=birth();put('sj_t_'+t,b);
     PayApp.setDefault('userid','freesense');PayApp.setDefault('shopname','프리쎈스');PayApp.setTarget('_self');
     PayApp.setParam({goodname:GOOD[kind],price:'5000',var1:t,var2:KIND[kind]+b.slice(1),smsuse:'n',checkretry:'y',skip_cstpage:'y',feedbackurl:API+'feedback',returnurl:location.origin+location.pathname+'?o='+t});
     (PayApp.call||PayApp.payrequest).call(PayApp);
@@ -9517,9 +9532,10 @@ document.addEventListener('click',e=>{
   const d=document.createElement('div');d.className='win-wait';d.setAttribute('role','status');d.textContent='결제를 확인하고 있어요… 잠시만 기다려 주세요.';
   const c=document.querySelector('.card');c.parentNode.insertBefore(d,c);d.scrollIntoView({block:'center'});
   let n=0;const again=()=>{if(++n<45)setTimeout(check,2000);else d.innerHTML='결제 확인이 늦어지고 있어요. <b>다시 결제하지 마시고</b> 조금 뒤 이 화면을 다시 열어 주세요.<br>그래도 안 되면 <a href="https://pf.kakao.com/_mDcnX/chat" target="_blank" rel="noopener">카톡으로 알려 주세요</a>.';};
-  function check(){fetch(API+'check?o='+o).then(r=>r.json()).then(j=>{
+  function check(){fetch(API+'check?o='+o+'&d='+DEV).then(r=>r.json()).then(j=>{
     if(!j.paid){if(/취소/.test(j.state)){d.textContent='결제가 취소되었어요. 다시 보시려면 아래에서 눌러 주세요.';return;}return again();}
-    const b=get('sj_t_'+o)||j.birth,k=j.adv?'adv':'basic';
+    if(!j.open){d.innerHTML='이 주문은 휴대폰·컴퓨터 <b>3대까지만</b> 열려요. 결제하신 분이 기기를 바꾸셨다면 <a href="https://pf.kakao.com/_mDcnX/chat" target="_blank" rel="noopener">카톡으로 알려 주세요</a>.';return;}
+    const b=get('sj_t_'+o)||j.birth,k=j.kind;
     if(b)restore('0'+b.slice(1)); if(k==='adv')put('sj_adv',o);else if(b)put('sj_b_'+b.slice(2),o);
     d.remove();setTimeout(()=>{if(k==='basic'&&!NAI)return;open(k,o);},300);
   }).catch(again);}
