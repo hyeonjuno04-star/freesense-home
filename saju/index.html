@@ -392,11 +392,6 @@
 .result-card{padding:24px 18px!important}.seal-stamp{display:none}.pillar{padding:14px 2px 12px}}
 </style>
 <style>
-.fam{background:#f0f6f6;border:2px solid #26827b;border-radius:12px;padding:20px 18px;margin:22px 0;text-align:center}
-.fam h3{margin:0 0 6px;font-size:23px;line-height:1.4;color:#1d655f}.fam p{margin:0 0 14px;font-size:18px;line-height:1.6}
-.fam button{display:block;width:100%;border:0;border-radius:10px;background:#26827b;color:#fff;font-family:inherit;font-weight:700;font-size:22px;padding:17px 10px;cursor:pointer}
-.fam button:focus-visible{outline:3px solid #1c1c1c;outline-offset:2px}.fam .fam-msg{margin:12px 0 0;font-weight:700;color:#1d655f}.fam .fam-msg:empty{display:none}
-@media print{.fam{display:none!important}}
 </style>
 <style>
 .sec p.dae-ask{font-size:17px;margin:18px 0 0;font-weight:700;color:#2f6b46}
@@ -459,6 +454,12 @@ button.dae-chip:focus-visible,.taste summary:focus-visible{outline:3px solid #1c
 #win.keep{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#win.keep img{pointer-events:none;-webkit-user-drag:none}
 @media print{#win.keep,#win.keep *{display:none!important}}
 .win-wait{background:#fffaf0;border:2px solid #832c1f;border-radius:12px;padding:16px;margin:16px 0;text-align:center;font-weight:700;font-size:18px;line-height:1.6}
+.fam{background:#f0f6f6;border:2px solid #26827b;border-radius:12px;padding:20px 18px;margin:22px 0;text-align:center}
+.fam h3{margin:0 0 6px;font-size:23px;line-height:1.4;color:#1d655f}.fam p{margin:0 0 14px;font-size:18px;line-height:1.6}
+.fam .fb{display:block;width:100%;box-sizing:border-box;border:0;border-radius:10px;font-family:inherit;font-weight:700;font-size:22px;padding:17px 10px;margin:0 0 10px;cursor:pointer;text-decoration:none}
+.fam .fk{background:#fee500;color:#191919}.fam .fs{background:#26827b;color:#fff}
+.fam .fb:focus-visible{outline:3px solid #1c1c1c;outline-offset:2px}.fam .fam-msg{margin:4px 0 0;font-weight:700;color:#1d655f}.fam .fam-msg:empty{display:none}
+@media print{.fam{display:none!important}}
 </style>
 </head>
 <body>
@@ -484,7 +485,7 @@ button.dae-chip:focus-visible,.taste summary:focus-visible{outline:3px solid #1c
       <div id="b8msg" class="ez-msg" aria-live="polite">년·월·일을 이어서 숫자만 쳐 주세요</div>
       <label class="time-unknown" id="leapRow" style="display:none;margin:0 0 14px;font-size:16px;"><input type="checkbox" id="isLeapMonth"> 윤달이에요</label>
       <label for="tsel">태어난 시각</label>
-      <div class="ez-msg" style="margin:-4px 0 10px">옆을 눌러 태어난 시간을 고르세요. 한 칸이 1시간이에요.<br>사주에서는 2시간이 한 「시」예요. 예) 새벽 1시 30분 ~ 3시 30분 = 축시</div>
+      <div class="ez-msg" style="margin:-4px 0 10px">옆을 눌러 태어난 시간을 고르세요.<br>사주에서는 2시간이 한 「시」라서 자시·축시처럼 같은 이름이 두 번씩 나와요.</div>
       <select id="tsel" class="ez-in"><option value="x">옆을 누르세요</option></select>
       <div id="tmsg" aria-live="polite"></div>
       <div hidden>
@@ -526,7 +527,8 @@ button.dae-chip:focus-visible,.taste summary:focus-visible{outline:3px solid #1c
       <div class="fam">
         <h3>가족 사주도 궁금하시죠?</h3>
         <p>내 생일은 안 가요.<br>사주 보는 주소만 가요.</p>
-        <button type="button" id="famBtn">가족에게 보내기</button>
+        <button type="button" class="fb fk" id="famKakao">카톡으로 보내기</button>
+        <a class="fb fs" id="famSms" href="#">문자로 보내기</a>
         <p class="fam-msg" id="famMsg" aria-live="polite"></p>
       </div>
 
@@ -9362,13 +9364,14 @@ function clock(min,w){var t=(min+1440)%1440,h=Math.floor(t/60),r=t%60,k=h%12||12
 var TS=30;
 function times(sol){
   var s=sol?krShift(sol[0],sol[1],sol[2]):30;TS=s;var keep=ts.value,h='<option value="x">옆을 누르세요</option>';
-  function o(v,a,b){if(b>a)h+='<option value="'+v+'">'+clock(a,1)+' ~ '+clock(b)+'</option>';}
-  o('00:00',0,s); o('00:01',s,60+s);
-  for(var i=2;i<=22;i+=2){var a=i*60-60+s; o(p2(i)+':00',a,a+60); o(p2(i)+':01',a+60,a+120);}
-  if(s<60) o('23:00',1380+s,1440);
-  ts.innerHTML=h; ts.value=keep; if(!ts.value) ts.value=keep==='23:00'?'22:01':'x'; time();
+  function o(v,k,a,b){h+='<option value="'+v+'">'+NM[k]+'시 · '+clock(a,1)+' ~ '+clock(b)+'</option>';}
+  if(s<60){o('23:00',0,s-60,s);o('00:00',0,s,s+60);}else{o('00:00',0,s-60,s);o('00:01',0,s,s+60);}
+  for(var i=2;i<=22;i+=2){var a=i*60-60+s; o(p2(i)+':00',i/2,a,a+60); o(p2(i)+':01',i/2,a+60,a+120);}
+  ts.innerHTML=h; ts.value=keep; if(!ts.value) ts.value=/^00/.test(keep)?'00:00':keep==='23:00'?'23:00':'x'; time();
 }
-function time(){var x=ts.value==='x';var k=ts.value==='23:00'?0:Math.floor(parseInt(ts.value,10)/2);$('tmsg').textContent=x?'고르지 않아도 사주는 나와요. 태어난 시각 칸(시주)만 빠져요.':NM[k]+'시에 태어나셨어요. '+NM[k]+'시는 '+clock(k*120-60+TS,1)+' ~ '+clock(k*120+60+TS,1)+'이에요.';$('timeUnknown').checked=x;$('btime').value=x?'':ts.value;}
+function time(){var v=ts.value,x=v==='x';var k=v==='23:00'?0:Math.floor(parseInt(v,10)/2);
+  $('tmsg').textContent=x?'고르지 않아도 사주는 나와요. 태어난 시각 칸(시주)만 빠져요.':NM[k]+'시에 태어나셨어요. '+NM[k]+'시는 '+clock(k*120-60+TS,1)+' ~ '+clock(k*120+60+TS,1)+'이에요.';
+  $('timeUnknown').checked=x;$('btime').value=x?'':v;}
 // 성별은 손님이 직접 고른다 (안 고르면 알려 준다)
 document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('#calcBtn')&&!document.querySelector('#genderRow .active')){
   if(!apply(true)) b8.focus(); $('gmsg').textContent='남성인지 여성인지 눌러 주세요. 대운이 달라져요.';$('gmsg').className='ez-msg bad';
@@ -9547,16 +9550,14 @@ document.addEventListener('click',e=>{
 </script>
 <script>
 (function(){
-  var U='https://freesense.kr/saju/',T='생일만 넣으면 사주 여덟 글자와 성격, 지금 대운이 바로 나와요. 나는 봤어, 너도 해 봐!';
-  var b=document.getElementById('famBtn'),m=document.getElementById('famMsg');
-  function old(s){var t=document.createElement('textarea');t.value=s;t.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}t.remove();return ok;}
-  function say(ok){m.textContent=ok?'복사됐어요. 카톡 창에 붙여넣기만 하세요.':'이 주소를 보내 주세요: freesense.kr/saju';}
-  function copy(){var s=T+'\n'+U;if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(s).then(function(){say(true);},function(){say(old(s));});else say(old(s));}
-  b.addEventListener('click',function(){
-    m.textContent='';
-    if(navigator.share&&matchMedia('(pointer:coarse)').matches)navigator.share({title:'무료 사주 보기',text:T,url:U}).catch(function(e){if(!e||e.name!=='AbortError')copy();});
-    else copy();
-  });
+  var U='https://freesense.kr/saju/',T='생일만 넣으면 사주 여덟 글자와 성격, 지금 대운이 바로 나와요. 나는 봤어, 너도 해 봐!',S=T+'\n'+U;
+  var m=document.getElementById('famMsg'),k=document.getElementById('famKakao'),s=document.getElementById('famSms');
+  if(!k)return;
+  var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/i.test(ua),mob=ios||/Android/i.test(ua);
+  s.href='sms:'+(ios?'&':'?')+'body='+encodeURIComponent(S); if(!mob)s.style.display='none';
+  function old(){var t=document.createElement('textarea');t.value=S;t.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}t.remove();return ok;}
+  function done(ok){m.textContent=ok?'글이 복사됐어요. 카톡에서 보낼 분 대화창을 열고 붙여넣기 하세요.':'이 주소를 보내 주세요: freesense.kr/saju';if(ok&&mob)setTimeout(function(){location.href='kakaotalk://launch';},700);}
+  k.addEventListener('click',function(){m.textContent='';if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(S).then(function(){done(true);},function(){done(old());});else done(old());});
 })();
 </script>
 </body>
