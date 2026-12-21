@@ -484,7 +484,7 @@ button.dae-chip:focus-visible,.taste summary:focus-visible{outline:3px solid #1c
       <div id="b8msg" class="ez-msg" aria-live="polite">년·월·일을 이어서 숫자만 쳐 주세요</div>
       <label class="time-unknown" id="leapRow" style="display:none;margin:0 0 14px;font-size:16px;"><input type="checkbox" id="isLeapMonth"> 윤달이에요</label>
       <label for="tsel">태어난 시각</label>
-      <select id="tsel" class="ez-in"><option value="x">몰라요</option></select>
+      <select id="tsel" class="ez-in"><option value="x">옆을 누르세요</option></select>
       <div id="tmsg" aria-live="polite"></div>
       <div hidden>
         <input type="date" id="bdate"><div id="lunarDateRow"></div>
@@ -9357,13 +9357,14 @@ function apply(force){
 // 태어난 시각 목록: 그날 한국 시계에 맞춰 두 시간씩 (보통 30분 어긋남)
 var NM='자축인묘진사오미신유술해';
 function clock(min,w){var t=(min+1440)%1440,h=Math.floor(t/60),r=t%60,k=h%12||12;
-  return (w?(h<1?'밤 ':h<5?'새벽 ':h<11?'아침 ':h<17?'낮 ':h<20?'저녁 ':'밤 '):'')+k+'시'+(r?' 반':'');}
+  return (w?(h<1?'밤 ':h<5?'새벽 ':h<11?'아침 ':h<17?'낮 ':h<20?'저녁 ':'밤 '):'')+k+'시'+(r?' 30분':'');}
 function times(sol){
-  var s=sol?krShift(sol[0],sol[1],sol[2]):30,keep=ts.value,h='<option value="x">몰라요</option>';
-  h+='<option value="00:00">밤 12시 ~ '+clock(60+s)+'</option>';
-  for(var i=2;i<=22;i+=2) h+='<option value="'+p2(i)+':00">'+clock(i*60-60+s,1)+' ~ '+clock(i*60+60+s)+'</option>';
-  if(s<60) h+='<option value="23:00">'+clock(1380+s,1)+' ~ 12시</option>';
-  ts.innerHTML=h; ts.value=keep; if(!ts.value) ts.value=keep==='23:00'?'22:00':'x'; time();
+  var s=sol?krShift(sol[0],sol[1],sol[2]):30,keep=ts.value,h='<option value="x">옆을 누르세요</option>';
+  function o(v,a,b){if(b>a)h+='<option value="'+v+'">'+clock(a,1)+' ~ '+clock(b)+'</option>';}
+  o('00:00',0,s); o('00:01',s,60+s);
+  for(var i=2;i<=22;i+=2){var a=i*60-60+s; o(p2(i)+':00',a,a+60); o(p2(i)+':01',a+60,a+120);}
+  if(s<60) o('23:00',1380+s,1440);
+  ts.innerHTML=h; ts.value=keep; if(!ts.value) ts.value=keep==='23:00'?'22:01':'x'; time();
 }
 function time(){var x=ts.value==='x';$('tmsg').textContent=x?'몰라도 볼 수 있어요. 시주만 빼고 나와요.':NM[ts.value==='23:00'?0:parseInt(ts.value,10)/2]+'시에 태어나셨어요.';$('timeUnknown').checked=x;$('btime').value=x?'':ts.value;}
 // 성별은 손님이 직접 고른다 (안 고르면 알려 준다)
