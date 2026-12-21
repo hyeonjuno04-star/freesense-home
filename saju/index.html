@@ -542,14 +542,14 @@ button.dae-chip:focus-visible,.taste summary:focus-visible{outline:3px solid #1c
         <div class="buy">
           <div class="buy-row"><span>내 풀이 + 입문 편</span><b>5,000원</b></div>
           <button type="button" class="winBtn" data-win="basic"></button>
-          <p class="buy-note">카드·카카오페이·네이버페이로 결제하면 <b>그 자리에서 바로</b> 창이 열려요. 밤에도 새벽에도 됩니다. 한 번 결제로 휴대폰·컴퓨터 3대까지 볼 수 있어요.</p>
+          <p class="buy-note">카드·네이버페이·토스페이로 결제하면 <b>그 자리에서 바로</b> 창이 열려요. 밤에도 새벽에도 됩니다. 한 번 결제로 휴대폰·컴퓨터 3대까지 볼 수 있어요. 컴퓨터에서 누르시면 휴대폰 문자로 결제창이 가요.</p>
         </div>
       </div>
 <div class="ebook"><h3>중급 편 · 심화 편</h3><p>더 깊이 알고 싶으면 이어서 보세요. 누르면 새 창이 열려요.</p>
         <ul class="adv-ul"><li><b>중급 편 34쪽</b> · 재물·직업·애정·건강운을 직접 보는 법</li><li><b>심화 편 46쪽</b> · 대운수 계산, 합충, 공망까지</li></ul>
         <div class="buy-row"><span>중급 + 심화 편</span><b>5,000원</b></div>
         <button type="button" class="winBtn" data-win="adv"></button>
-        <p class="buy-note">카드·카카오페이·네이버페이로 결제하면 <b>그 자리에서 바로</b> 창이 열려요. 밤에도 새벽에도 됩니다. 한 번 결제로 휴대폰·컴퓨터 3대까지 볼 수 있어요.</p></div>
+        <p class="buy-note">카드·네이버페이·토스페이로 결제하면 <b>그 자리에서 바로</b> 창이 열려요. 밤에도 새벽에도 됩니다. 한 번 결제로 휴대폰·컴퓨터 3대까지 볼 수 있어요. 컴퓨터에서 누르시면 휴대폰 문자로 결제창이 가요.</p></div>
       <p class="disclaimer">
         ※ 음력은 한국 달력으로 계산해요. 태어난 시각은 자시·축시처럼 두 시간씩 나누고, 그때 쓰던 한국 시간과 서머타임까지 맞춰요.<br>
         ※ 무료로 볼 때 넣으신 생일은 저장하지 않아요.
@@ -9515,7 +9515,7 @@ document.addEventListener('click',e=>{
     if(!window.PayApp){alert('결제창을 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.');return;}
     const t=rnd(),b=birth();put('sj_t_'+t,b);
     PayApp.setDefault('userid','freesense');PayApp.setDefault('shopname','프리쎈스');PayApp.setTarget('_self');
-    PayApp.setParam({goodname:GOOD[kind],price:'5000',var1:t,var2:KIND[kind]+b.slice(1),smsuse:'n',checkretry:'y',skip_cstpage:'y',feedbackurl:API+'feedback',returnurl:location.origin+location.pathname+'?o='+t});
+    PayApp.setParam({goodname:GOOD[kind],price:'5000',var1:t,var2:KIND[kind]+b.slice(1),smsuse:(/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'n':'y'),checkretry:'y',skip_cstpage:'y',feedbackurl:API+'feedback',returnurl:location.origin+location.pathname+'?o='+t});
     (PayApp.call||PayApp.payrequest).call(PayApp);
   }
   document.addEventListener('click',e=>{const b=e.target.closest('.winBtn');if(!b)return;const k=b.dataset.win,t=has(k);t?open(k,t):pay(k);});
@@ -9531,7 +9531,7 @@ document.addEventListener('click',e=>{
   const o=new URLSearchParams(location.search).get('o'); if(!o||!TOK.test(o))return;
   const d=document.createElement('div');d.className='win-wait';d.setAttribute('role','status');d.textContent='결제를 확인하고 있어요… 잠시만 기다려 주세요.';
   const c=document.querySelector('.card');c.parentNode.insertBefore(d,c);d.scrollIntoView({block:'center'});
-  let n=0;const again=()=>{if(++n<45)setTimeout(check,2000);else d.innerHTML='결제 확인이 늦어지고 있어요. <b>다시 결제하지 마시고</b> 조금 뒤 이 화면을 다시 열어 주세요.<br>그래도 안 되면 <a href="https://pf.kakao.com/_mDcnX/chat" target="_blank" rel="noopener">카톡으로 알려 주세요</a>.';};
+  let n=0;const again=()=>{if(++n<300)setTimeout(check,2000);else d.innerHTML='결제 확인이 늦어지고 있어요. <b>다시 결제하지 마시고</b> 조금 뒤 이 화면을 다시 열어 주세요.<br>그래도 안 되면 <a href="https://pf.kakao.com/_mDcnX/chat" target="_blank" rel="noopener">카톡으로 알려 주세요</a>.';};
   function check(){fetch(API+'check?o='+o+'&d='+DEV).then(r=>r.json()).then(j=>{
     if(!j.paid){if(/취소/.test(j.state)){d.textContent='결제가 취소되었어요. 다시 보시려면 아래에서 눌러 주세요.';return;}return again();}
     if(!j.open){d.innerHTML='이 주문은 휴대폰·컴퓨터 <b>3대까지만</b> 열려요. 결제하신 분이 기기를 바꾸셨다면 <a href="https://pf.kakao.com/_mDcnX/chat" target="_blank" rel="noopener">카톡으로 알려 주세요</a>.';return;}
