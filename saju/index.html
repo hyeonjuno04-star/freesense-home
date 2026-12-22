@@ -462,6 +462,27 @@ button.dae-chip:focus-visible,.taste summary:focus-visible{outline:3px solid #1c
 .fam .fb:focus-visible{outline:3px solid #1c1c1c;outline-offset:2px}.fam .fam-msg{margin:4px 0 0;font-weight:700;color:#1d655f}.fam .fam-msg:empty{display:none}
 @media print{.fam{display:none!important}}
 </style>
+<style>
+.pg-off,body.pgm header,body.pgm .pg-in,body.pgm .result-head,body.pgm .taste .sec-title,body.pgm .locked .winBtn,body.pgm .locked .lock-icon{display:none!important}
+#pgTop,#pgNav,#pg27,body:not(.pgm) #pgRe{display:none}
+body.pgm .wrap{padding-top:14px;padding-bottom:130px}body.pgm #result{margin-top:0}
+body.pgm #pgTop{display:block;text-align:center;margin:0 0 14px}
+#pgTop b{display:block;font-size:30px;line-height:1.35;color:var(--ink)}#pgTop .dots{display:flex;gap:6px;margin:0 0 12px}
+#pgTop .dots i{flex:1;height:7px;border-radius:4px;background:var(--line)}#pgTop .dots i.on{background:var(--seal)}
+#pgRe{border:0;background:none;font:inherit;font-size:17px;color:var(--ink-soft);text-decoration:underline;padding:10px;cursor:pointer}
+body.pgm .result-card{min-height:46vh;display:flex;flex-direction:column}body.pgm .fam{order:8}body.pgm .disclaimer{order:9}body.pgm #detailBox>*{border-top:0!important;margin-top:0!important;padding-top:0!important}body.pgm .locked{margin-top:0}
+body.pgm .pillar{min-width:0}body.pgm .pillar .hanja:not([style]){font-size:50px;line-height:1.2;width:1.1em;margin:6px auto;letter-spacing:0;word-break:break-all}body.pgm .pillar .hangul{font-size:22px}body.pgm .pillar .label{font-size:18px}
+body.pgm .oheng-name,body.pgm .oheng-count{font-size:21px;width:auto;min-width:24px}body.pgm .oheng-track{height:18px}
+body.pgm .ilgan-box{font-size:21px;line-height:1.75}body.pgm .ilgan-box .name{font-size:24px;line-height:1.45}
+body.pgm .taste details{border-color:var(--line)}body.pgm .taste summary{font-size:24px;pointer-events:none;color:var(--seal)}body.pgm .taste summary::after{display:none}body.pgm .taste .in{font-size:21px}
+body.pgm #pg27:not(.pg-off){display:block;font-size:20px;line-height:1.7}#pg27 h4{font-size:19px;margin:0 0 6px;color:var(--ink-soft)}#pg27 .t{font-size:29px;font-weight:700;color:var(--seal);margin:0 0 10px}#pg27 p{margin:0 0 12px}#pg27 .do{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}#pg27 small{font-size:16px;color:var(--ink-soft)}
+body.pgm #pgNav{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:12px 12px calc(12px + env(safe-area-inset-bottom));background:#fffaf0;border-top:1px solid var(--line);justify-content:center}
+#pgNav button{font-family:inherit;font-weight:700;border-radius:12px;font-size:23px;padding:17px 10px;cursor:pointer;margin:0;line-height:1.3}
+#pgPrev{flex:0 0 104px;background:#fff;border:2px solid var(--line);color:var(--ink)}#pgPrev:disabled{opacity:.35}
+#pgNext,#pgNav .winBtn{flex:1;max-width:520px;border:0;background:var(--seal);color:#fff}
+#pgNav button:focus-visible,#pgRe:focus-visible{outline:3px solid #1c1c1c;outline-offset:2px}
+@media print{#pgNav,#pgTop{display:none!important}.pg-off{display:block!important}}
+</style>
 </head>
 <body>
 
@@ -507,6 +528,7 @@ button.dae-chip:focus-visible,.taste summary:focus-visible{outline:3px solid #1c
     <button class="submit" id="calcBtn">내 사주 보기</button>
   </div>
 
+  <div id="pgTop"><div class="dots" id="pgDots"></div><b id="pgT" tabindex="-1"></b></div>
   <div id="result">
     <div class="result-head">
       <div class="tag">내 사주 결과</div>
@@ -524,6 +546,7 @@ button.dae-chip:focus-visible,.taste summary:focus-visible{outline:3px solid #1c
 
       <div class="ilgan-box" id="ilganBox"></div>
       <div id="detailBox"></div>
+      <div id="pg27"></div>
 
       <div class="fam">
         <h3>가족 사주도 궁금하시죠?</h3>
@@ -9503,7 +9526,7 @@ document.addEventListener('click',e=>{
     const N=Object.assign({S:SAJU4,male:SAJU_M},NAI),dg=N.dg;let k=0;while(k<60&&!(GAN[k%10]===dg&&ZHI_HANJA[k%12]===N.dz))k++;
     $('winMy').innerHTML='<div class="win-sec win-man"><h3>내 만세력</h3></div>'+moneyHtml(N)+jobHtml(N)+loveHtml(N)+healthHtml(N)+y27Html(N)
       +'<div class="win-sec"><h3>내가 태어난 날 · '+dg+ZHI[k%12]+'일</h3><p>아래 두 날 가운데 <b>'+dg+ZHI[k%12]+'('+GAN_HANJA[k%10]+N.dz+')</b> 쪽을 보시면 돼요.</p><div id="winDay"></div></div>';
-    {const m=$('winMy').querySelector('.win-man');if(FREE)m.remove();else ['#pillars','#edgeBox','.result-card .oheng-section','#ilganBox'].forEach(q=>{const e=document.querySelector(q);if(e&&e.offsetHeight){const k=e.cloneNode(true);k.removeAttribute('id');k.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));m.appendChild(k);}});if(m.children.length<2)m.remove();}
+    {const m=$('winMy').querySelector('.win-man');if(FREE)m.remove();else ['#pillars','#edgeBox','.result-card .oheng-section','#ilganBox'].forEach(q=>{const e=document.querySelector(q);if(e&&e.innerHTML.trim()){const k=e.cloneNode(true);k.classList.remove('pg-off');k.removeAttribute('id');k.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));m.appendChild(k);}});if(m.children.length<2)m.remove();}
     const im=box.querySelector('img[alt="입문 편 '+(30+(k>>1))+'쪽"]').cloneNode();im.loading='eager';$('winDay').appendChild(im);
   }
   function open(kind,t){
@@ -9579,6 +9602,51 @@ document.addEventListener('click',e=>{
   function old(){var t=document.createElement('textarea');t.value=S;t.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}t.remove();return ok;}
   function done(ok){m.textContent=ok?'글이 복사됐어요. 카톡에서 보낼 분 대화창을 열고 붙여넣기 하세요.':'이 주소를 보내 주세요: freesense.kr/saju';if(ok&&mob)setTimeout(function(){location.href='kakaotalk://launch';},700);}
   k.addEventListener('click',function(){m.textContent='';if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(S).then(function(){done(true);},function(){done(old());});else done(old());});
+})();
+</script>
+<div id="pgNav"><button type="button" id="pgPrev">◀ 이전</button><button type="button" id="pgNext">다음 ▶</button><button type="button" class="winBtn" id="pgPay" data-win="basic"></button></div>
+<script>
+/* 한 장씩 넘겨 보기 : 내용은 그대로 두고 그 장에 해당하는 칸만 보인다. 무료 주소(?c=)는 예전처럼 쭉 펼친다 */
+(function(){
+  var $=function(i){return document.getElementById(i)},R=$('result'),card=R.querySelector('.result-card'),cur=0,N=8;
+  var T=['내 만세력이에요','내가 타고난 기운','나는 이런 사람이에요','돈과 일','사랑과 건강','나이마다 흐름이 달라요','2027년, 나는','더 자세히 보시겠어요?'];
+  var free=function(){try{return !!(new URLSearchParams(location.search).get('c')||sessionStorage.getItem('sj_free'));}catch(e){return false;}};
+  var inp=document.querySelector('.wrap .card:not(.result-card)');inp.classList.add('pg-in');
+  $('pgDots').innerHTML=Array(N+1).join('<i></i>');
+  var re=document.createElement('button');re.type='button';re.id='pgRe';re.textContent='생일 다시 넣기';R.appendChild(re);
+  function map(){
+    var m=[],q=function(s,p){card.querySelectorAll(s).forEach(function(e){m.push([e,p]);});};
+    q('#pillars',[0]);q('#edgeBox',[0]);q('.oheng-section',[1]);q('#ilganBox',[2]);
+    Array.from($('detailBox').children).forEach(function(e){m.push([e,e.querySelector('#nai')?[5]:e.classList.contains('taste')?[3,4,6]:[1]]);});
+    q('#detailBox',[1,3,4,5,6]);
+    card.querySelectorAll('.taste details').forEach(function(d,i){d.open=true;m.push([d,[[3],[3],[4],[4]][i]||($('pg27').innerHTML?[]:[6])]);});
+    q('#pg27',[6]);q('.locked',[7]);q('.ebook',[7]);q('.fam',[7]);q('.disclaimer',[7]);
+    return m;
+  }
+  function show(n,quiet){
+    cur=Math.max(0,Math.min(N-1,n));
+    map().forEach(function(x){x[0].classList.toggle('pg-off',x[1].indexOf(cur)<0);});
+    $('pgT').textContent=T[cur];
+    Array.from($('pgDots').children).forEach(function(d,i){d.className=i<=cur?'on':'';});
+    $('pgPrev').disabled=!cur;$('pgNext').style.display=cur<N-1?'':'none';$('pgPay').style.display=cur<N-1?'none':'';
+    $('pgNext').textContent=cur===N-2?'긴 풀이 보기 ▶':'다음 ▶';
+    window.scrollTo(0,0);if(!quiet)$('pgT').focus({preventScroll:true});
+  }
+  function y27(){
+    var n=NAI,a=2027-n.by+1,p=n.P.findIndex(function(d){return a>=d.s&&a<=d.e;}),o=n.p;
+    if(p<0){$('pg27').innerHTML='';return;} n.p=p;try{$('pg27').innerHTML=naiText(a);}finally{n.p=o;}
+  }
+  function off(){document.body.classList.remove('pgm');map().forEach(function(x){x[0].classList.remove('pg-off');});}
+  $('calcBtn').addEventListener('click',function(){
+    if(free()||$('b8msg').classList.contains('bad')||R.style.display!=='block'||typeof NAI==='undefined'||!NAI)return;
+    y27();document.body.classList.add('pgm');show(0);setTimeout(function(){window.scrollTo(0,0);},60);
+  });
+  $('pgNext').addEventListener('click',function(){show(cur+1);});
+  $('pgPrev').addEventListener('click',function(){show(cur-1);});
+  re.addEventListener('click',function(){off();R.style.display='none';window.scrollTo(0,0);$('b8').focus();});
+  var x0=null,y0=0;
+  R.addEventListener('touchstart',function(e){x0=e.touches.length===1?e.touches[0].clientX:null;y0=e.touches[0].clientY;},{passive:true});
+  R.addEventListener('touchend',function(e){if(x0===null||!document.body.classList.contains('pgm'))return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy))show(cur+(dx<0?1:-1));},{passive:true});
 })();
 </script>
 </body>
