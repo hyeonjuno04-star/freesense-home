@@ -425,19 +425,31 @@ section[data-no="14"] .pics img{filter:contrast(1.25) saturate(1.1)}
 section[data-no="14"] .pics img{filter:none}
 .pg.sj{padding:0;overflow:hidden}.sj iframe{display:block;width:100%;height:100%;border:0}
 @media (max-width:1000px){.pg.sj{padding:0 0 64px}}
-.gd{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.gd a,.gd .mk div{display:flex;flex-direction:column;height:100%;text-decoration:none;border:1.5px solid var(--b);border-radius:14px;overflow:hidden;background:#fff}
-.gd a:hover{border-color:var(--c)}
-.gd img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
-.gx{display:flex;flex-direction:column;gap:2px;padding:12px 14px;flex:1}
+.gd{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.gd li{border-bottom:1px solid var(--line)}
+.gd button{display:flex;gap:16px;align-items:center;width:100%;padding:14px 0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.gd img{flex:none;width:150px;height:150px;object-fit:cover;border-radius:12px}
+.gx{display:flex;flex-direction:column;gap:3px;min-width:0}
 .gd b{font-size:var(--t-head);line-height:1.3}
-.gx span,.gd .mk span{font-size:var(--t-small);color:var(--muted);line-height:1.4}
-.gd strong{font-size:var(--t-head);color:var(--c)}
-.gd em{font-style:normal;font-weight:700;font-size:var(--t-small);margin-top:auto;padding-top:6px}
-.gd .mk div{justify-content:center;gap:8px;padding:18px;background:var(--c);color:#fff}
-.gd .mk span,.gd .mk strong{color:#fff}.gd .mk b{font-size:var(--t-num)}
-@media (max-width:1000px){.gd{grid-template-columns:1fr 1fr;gap:10px}.gx{padding:10px}.gd .mk{grid-column:1/-1}}
-@media (max-width:1000px){.gd li:nth-child(7){grid-column:1/-1}.gd li:nth-child(7) img{aspect-ratio:16/8}}
+.gx span{font-size:var(--t-small);color:var(--muted);line-height:1.4}
+.gd strong{font-size:var(--t-head);color:var(--c);line-height:1.3}
+.gx .dd{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;color:var(--ink)}
+.gwv{padding:16px 20px 0}.gwv p{font-weight:700;margin:0 0 6px}.gwv video{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;background:#000;margin-bottom:14px}
+.gd button:hover b{text-decoration:underline}
+.gd button:focus-visible,#gw button:focus-visible,#gw a:focus-visible{outline:3px solid #15181E;outline-offset:2px}
+.gd .mk{border:0;padding:14px 0}.gd .mk div{display:flex;flex-direction:column;justify-content:center;gap:4px;height:100%;padding:16px 18px;border-radius:12px;background:var(--c);color:#fff}
+.gd .mk span{font-size:var(--t-small)}.gd .mk strong{color:#fff}
+#gw{width:min(520px,100vw);max-width:100vw;max-height:92dvh;padding:0;border:0;border-radius:18px;overflow:auto;color:var(--ink);overscroll-behavior:contain}
+#gw::backdrop{background:rgba(0,0,0,.55)}
+#gw img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+#gwx{position:sticky;top:0;float:right;margin:10px 10px -58px 0;z-index:2;border:0;border-radius:99px;background:#15181E;color:#fff;font:inherit;font-weight:700;padding:8px 18px;cursor:pointer}
+.gwi{padding:18px 20px 22px}.gwi h3{font-size:26px;line-height:1.3}.gwi .p{font-size:24px;font-weight:800;color:#13722c;margin:2px 0 10px}.gwi .d{font-size:var(--t-body)}
+.gwi ul{list-style:none;margin:14px 0 0;padding:0}.gwi li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.gwi li b{white-space:nowrap}
+.gwi a{display:block;text-align:center;text-decoration:none;font-weight:700;border-radius:12px;padding:14px;margin-top:12px;border:2px solid #13722c;color:#13722c}.gwi a.go{background:#13722c;color:#fff;margin-top:18px}
+@media (min-width:1001px){.gd{gap:18px}.gd li{border:1.5px solid var(--b);border-radius:16px;overflow:hidden}.gd li:hover{border-color:var(--c)}.gd button{padding:0;gap:0;height:100%;align-items:stretch}.gd img{width:42%;height:auto;min-height:290px;border-radius:0}.gx{flex:1;padding:18px 20px;justify-content:center}.gx .dd{-webkit-line-clamp:5}.gd b{font-size:25px}.gd strong{font-size:27px}
+.gx .pl{margin-top:8px}.gx .pl span{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:4px 0;color:var(--ink)}.gx .pl i{font-style:normal;font-weight:700;white-space:nowrap}.gd .mk{padding:0;border:0}.gd .mk div{padding:24px 28px;border-radius:0;gap:8px}.gd .mk b{font-size:34px}}
+@media (max-width:1000px){.pl{display:none}.gd{grid-template-columns:1fr}.gd img{width:124px;height:140px}.gd button{gap:12px;padding:12px 0}}
+@media (max-width:600px){#gw{margin:auto 0 0;width:100vw;border-radius:18px 18px 0 0}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -564,15 +576,15 @@ section[data-no="14"] .pics img{filter:none}
 <section class="pg" data-no="2-1" style="--c:#13722c;--cd:#0f5922;--b:#b8d5c0;--s:#eef5f0" aria-label="추천 상품과 공동마켓">
   <div class="faqin">
     <span class="no">추천 상품</span>
-    <h2>사진을 누르면 바로 열립니다</h2>
+    <h2>누르면 자세히 나옵니다</h2>
     <ul class="gd">
-      <li><a href="#p2-2"><img src="our/1.jpg" alt="" width="480" height="480"><span class="gx"><b>내 사주팔자 풀이</b><span>무료로 먼저 보고, 긴 풀이는 그때</span><strong>5,000원</strong><em>무료 사주 보기 ›</em></span></a></li>
-      <li><a href="homepage-set.html"><img src="our/2.jpg" alt="" width="480" height="480"><span class="gx"><b>가게 홈페이지</b><span>질문지만 채우면 5일 안에</span><strong>15만 원부터</strong><em>자세히 보기 ›</em></span></a></li>
-      <li><a href="https://app.m2g.kr/v/" target="_blank" rel="noopener"><img src="our/3.jpg" alt="" width="480" height="480"><span class="gx"><b>행사 영상</b><span>사진만 보내 주시면 됩니다</span><strong>39,000원부터</strong><em>견본 영상 보기 ›</em></span></a></li>
-      <li><a href="sunbul/"><img src="our/4.jpg" alt="" width="480" height="480"><span class="gx"><b>선불폰 개통</b><span>집에서 신청, 출장 개통</span><strong>월 12,100원부터</strong><em>요금표 보기 ›</em></span></a></li>
-      <li><a href="care-set.html"><img src="our/5.jpg" alt="" width="480" height="480"><span class="gx"><b>카톡 상담 챗봇</b><span>밤에도 손님께 바로 답합니다</span><strong>19만 원부터</strong><em>자세히 보기 ›</em></span></a></li>
-      <li><a href="office-set.html"><img src="our/6.jpg" alt="" width="480" height="480"><span class="gx"><b>원격 PC 점검</b><span>찾아가지 않고 봐 드립니다</span><strong>7만 원부터</strong><em>자세히 보기 ›</em></span></a></li>
-      <li><a href="auto-set.html"><img src="our/7.jpg" alt="" width="480" height="480"><span class="gx"><b>발주 자동화</b><span>주문 나누기를 컴퓨터가</span><strong>13만 원부터</strong><em>자세히 보기 ›</em></span></a></li>
+      <li><button type="button" data-g="0"><img src="our/1.jpg" alt="" width="480" height="480"><span class="gx"><b>내 사주팔자 풀이</b><strong>5,000원</strong><span>무료로 먼저 보고, 긴 풀이는 그때</span><span class="dd">생년월일시를 넣으면 만세력과 성격, 재물, 직업, 애정, 건강, 2027년 운세를 무료로 먼저 봅니다. 더 긴 풀이가 필요하면 그때 사시면 됩니다.</span><span class="pl"><span>사주 보기<i>무료</i></span><span>내 풀이와 입문 편<i>5,000원</i></span><span>중급과 심화 편<i>5,000원</i></span></span></span></button></li>
+      <li><button type="button" data-g="1"><img src="our/2.jpg" alt="" width="480" height="480"><span class="gx"><b>가게 홈페이지</b><strong>15만 원부터</strong><span>질문지만 채우면 5일 안에</span><span class="dd">휴대폰에 맞춘 가게 홈페이지를 만들고, 가게 주소까지 연결해 드립니다.</span><span class="pl"><span>3쪽<i>150,000원</i></span><span>5쪽<i>250,000원</i></span><span>8쪽<i>350,000원</i></span><span>관리 (선택)<i>월 10,000원</i></span></span></span></button></li>
+      <li><button type="button" data-g="2"><img src="our/3.jpg" alt="" width="480" height="480"><span class="gx"><b>행사 영상</b><strong>39,000원부터</strong><span>사진만 보내 주시면 됩니다</span><span class="dd">졸업식, 퇴임식, 송년회, 시무식 영상을 사진으로 만들어 드립니다. 찍으러 가지 않습니다.</span><span class="pl"><span>1분 영상<i>39,000원</i></span><span>3분 영상<i>79,000원</i></span><span>5분 영상<i>129,000원</i></span></span></span></button></li>
+      <li><button type="button" data-g="3"><img src="our/4.jpg" alt="" width="480" height="480"><span class="gx"><b>선불폰 개통</b><strong>월 12,100원부터</strong><span>집에서 신청, 출장 개통</span><span class="dd">상담 경력 12년입니다. 비대면으로 신청하시거나, 혼자 하기 어려우면 찾아가서 개통해 드립니다.</span></span></button></li>
+      <li><button type="button" data-g="4"><img src="our/5.jpg" alt="" width="480" height="480"><span class="gx"><b>카톡 상담 챗봇</b><strong>19만 원부터</strong><span>밤에도 손님께 바로 답합니다</span><span class="dd">자주 묻는 질문에 카톡이 대신 답하고, 모르는 질문은 사장님께 넘깁니다.</span></span></button></li>
+      <li><button type="button" data-g="5"><img src="our/6.jpg" alt="" width="480" height="480"><span class="gx"><b>원격 PC 점검</b><strong>7만 원부터</strong><span>찾아가지 않고 봐 드립니다</span><span class="dd">컴퓨터를 멀리서 살펴보고, 점검 결과를 한 장으로 드립니다.</span><span class="pl"><span>1대<i>70,000원</i></span><span>3대<i>130,000원</i></span><span>5대<i>220,000원</i></span></span></span></button></li>
+      <li><button type="button" data-g="6"><img src="our/7.jpg" alt="" width="480" height="480"><span class="gx"><b>발주 자동화</b><strong>13만 원부터</strong><span>주문 나누기를 컴퓨터가</span><span class="dd">들어온 주문을 거래처별로 나누고, 같은 주문이 두 번 나가지 않게 막아 줍니다.</span></span></button></li>
       <li class="mk"><div><b>공동마켓</b><span>사고팔기, 일자리, 부동산, 가게 소개를 한곳에서</span><strong>곧 엽니다</strong></div></li>
     </ul>
   </div>
@@ -1042,6 +1054,25 @@ function fromHash(){var h=location.hash;if(h==='#products')h='#p2';var m=h.match
   wrap.style.transition='none';show(m?idxOf(m[1]):0);void wrap.offsetHeight;wrap.style.transition=''}
 window.addEventListener('hashchange',fromHash);
 fromHash();
+})();
+</script>
+<dialog id="gw" aria-labelledby="gwn"><button type="button" id="gwx">닫기</button><div id="gwb"></div></dialog>
+<script>
+/* 추천 상품을 누르면 뜨는 자세한 창 */
+(function(){
+var G=[{"n": "내 사주팔자 풀이", "p": "5,000원", "d": "생년월일시를 넣으면 만세력과 성격, 재물, 직업, 애정, 건강, 2027년 운세를 무료로 먼저 봅니다. 더 긴 풀이가 필요하면 그때 사시면 됩니다.", "l": [["사주 보기", "무료"], ["내 풀이와 입문 편", "5,000원"], ["중급과 심화 편", "5,000원"]], "u": "#p2-2", "g": "사주 보러 가기"}, {"n": "가게 홈페이지", "p": "15만 원부터", "d": "휴대폰에 맞춘 가게 홈페이지를 만들고, 가게 주소까지 연결해 드립니다.", "l": [["3쪽", "150,000원"], ["5쪽", "250,000원"], ["8쪽", "350,000원"], ["관리 (선택)", "월 10,000원"]], "u": "homepage-set.html", "g": "더 알아보기"}, {"n": "행사 영상", "p": "39,000원부터", "d": "졸업식, 퇴임식, 송년회, 시무식 영상을 사진으로 만들어 드립니다. 찍으러 가지 않습니다.", "l": [["1분 영상", "39,000원"], ["3분 영상", "79,000원"], ["5분 영상", "129,000원"]], "u": "tel:01046825900", "g": "전화로 물어보기"}, {"n": "선불폰 개통", "p": "월 12,100원부터", "d": "상담 경력 12년입니다. 비대면으로 신청하시거나, 혼자 하기 어려우면 찾아가서 개통해 드립니다.", "l": [], "u": "sunbul/", "g": "요금표 보기"}, {"n": "카톡 상담 챗봇", "p": "19만 원부터", "d": "자주 묻는 질문에 카톡이 대신 답하고, 모르는 질문은 사장님께 넘깁니다.", "l": [], "u": "care-set.html", "g": "더 알아보기"}, {"n": "원격 PC 점검", "p": "7만 원부터", "d": "컴퓨터를 멀리서 살펴보고, 점검 결과를 한 장으로 드립니다.", "l": [["1대", "70,000원"], ["3대", "130,000원"], ["5대", "220,000원"]], "u": "office-set.html", "g": "더 알아보기"}, {"n": "발주 자동화", "p": "13만 원부터", "d": "들어온 주문을 거래처별로 나누고, 같은 주문이 두 번 나가지 않게 막아 줍니다.", "l": [], "u": "auto-set.html", "g": "더 알아보기"}];
+var w=document.getElementById('gw'),b=document.getElementById('gwb');
+document.querySelector('.gd').addEventListener('click',function(e){
+  var c=e.target.closest('[data-g]');if(!c)return;var i=+c.getAttribute('data-g'),o=G[i],out=/^http/.test(o.u);
+  b.innerHTML=(i===2?'<div class="gwv" style="padding-top:62px">'+[['retire','정년퇴임식 견본, 43초'],['yearend','송년회 견본, 27초']].map(function(x){return '<p>'+x[1]+'</p><video src="our/'+x[0]+'.mp4" poster="our/'+x[0]+'.jpg" controls playsinline preload="none"></video>'}).join('')+'</div>':'<img src="our/'+(i+1)+'.jpg" alt="">')+'<div class="gwi"><h3 id="gwn">'+o.n+'</h3><p class="p">'+o.p+'</p><p class="d">'+o.d+'</p>'
+   +(o.l.length?'<ul>'+o.l.map(function(x){return '<li><span>'+x[0]+'</span><b>'+x[1]+'</b></li>'}).join('')+'</ul>':'')
+   +'<a class="go" href="'+o.u+'"'+(out?' target="_blank" rel="noopener"':'')+'>'+o.g+'</a><a href="sms:01046825900?&body='+encodeURIComponent('['+o.n+'] 문의합니다. ')+'">문자로 물어보기</a></div>';
+  w.showModal();w.scrollTop=0;
+});
+document.getElementById('gwx').addEventListener('click',function(){w.close()});
+w.addEventListener('click',function(e){if(e.target===w)w.close();var a=e.target.closest('a[href^="#p"]');if(a)w.close()});
+w.addEventListener('close',function(){b.innerHTML=''});
+w.addEventListener('keydown',function(e){e.stopPropagation()});
 })();
 </script>
 </body>
