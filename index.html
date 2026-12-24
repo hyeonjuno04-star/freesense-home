@@ -423,6 +423,21 @@ section[data-no="14"] .pics img{filter:contrast(1.25) saturate(1.1)}
 .acad .wb-list li{font-size:var(--t-small)}
 .acad .ch-say{margin:0;padding:12px 20px 16px;font-size:var(--t-small);font-weight:600;border-top:1px solid var(--line)}
 section[data-no="14"] .pics img{filter:none}
+.pg.sj{padding:0;overflow:hidden}.sj iframe{display:block;width:100%;height:100%;border:0}
+@media (max-width:1000px){.pg.sj{padding:0 0 64px}}
+.gd{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.gd a,.gd .mk div{display:flex;flex-direction:column;height:100%;text-decoration:none;border:1.5px solid var(--b);border-radius:14px;overflow:hidden;background:#fff}
+.gd a:hover{border-color:var(--c)}
+.gd img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.gx{display:flex;flex-direction:column;gap:2px;padding:12px 14px;flex:1}
+.gd b{font-size:var(--t-head);line-height:1.3}
+.gx span,.gd .mk span{font-size:var(--t-small);color:var(--muted);line-height:1.4}
+.gd strong{font-size:var(--t-head);color:var(--c)}
+.gd em{font-style:normal;font-weight:700;font-size:var(--t-small);margin-top:auto;padding-top:6px}
+.gd .mk div{justify-content:center;gap:8px;padding:18px;background:var(--c);color:#fff}
+.gd .mk span,.gd .mk strong{color:#fff}.gd .mk b{font-size:var(--t-num)}
+@media (max-width:1000px){.gd{grid-template-columns:1fr 1fr;gap:10px}.gx{padding:10px}.gd .mk{grid-column:1/-1}}
+@media (max-width:1000px){.gd li:nth-child(7){grid-column:1/-1}.gd li:nth-child(7) img{aspect-ratio:16/8}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -452,6 +467,8 @@ section[data-no="14"] .pics img{filter:none}
   <nav class="goods" aria-label="쪽 목록">
     <a href="#p1"><i>1</i>회사 소개</a>
     <a href="#p2"><i>2</i>취급 상품 23가지</a>
+    <a href="#p2-1"><i>2-1</i>추천 상품·공동마켓</a>
+    <a href="#p2-2"><i>2-2</i>사주팔자</a>
     <a href="#p3"><i>3</i>상품 소개 1</a>
     <a href="#p4"><i>4</i>상품 소개 2</a>
     <a href="#p5"><i>5</i>약속·일하는 순서</a>
@@ -544,6 +561,23 @@ section[data-no="14"] .pics img{filter:none}
   </div>
 </section>
 
+<section class="pg" data-no="2-1" style="--c:#13722c;--cd:#0f5922;--b:#b8d5c0;--s:#eef5f0" aria-label="추천 상품과 공동마켓">
+  <div class="faqin">
+    <span class="no">추천 상품</span>
+    <h2>사진을 누르면 바로 열립니다</h2>
+    <ul class="gd">
+      <li><a href="#p2-2"><img src="our/1.jpg" alt="" width="480" height="480"><span class="gx"><b>내 사주팔자 풀이</b><span>무료로 먼저 보고, 긴 풀이는 그때</span><strong>5,000원</strong><em>무료 사주 보기 ›</em></span></a></li>
+      <li><a href="homepage-set.html"><img src="our/2.jpg" alt="" width="480" height="480"><span class="gx"><b>가게 홈페이지</b><span>질문지만 채우면 5일 안에</span><strong>15만 원부터</strong><em>자세히 보기 ›</em></span></a></li>
+      <li><a href="https://app.m2g.kr/v/" target="_blank" rel="noopener"><img src="our/3.jpg" alt="" width="480" height="480"><span class="gx"><b>행사 영상</b><span>사진만 보내 주시면 됩니다</span><strong>39,000원부터</strong><em>견본 영상 보기 ›</em></span></a></li>
+      <li><a href="sunbul/"><img src="our/4.jpg" alt="" width="480" height="480"><span class="gx"><b>선불폰 개통</b><span>집에서 신청, 출장 개통</span><strong>월 12,100원부터</strong><em>요금표 보기 ›</em></span></a></li>
+      <li><a href="care-set.html"><img src="our/5.jpg" alt="" width="480" height="480"><span class="gx"><b>카톡 상담 챗봇</b><span>밤에도 손님께 바로 답합니다</span><strong>19만 원부터</strong><em>자세히 보기 ›</em></span></a></li>
+      <li><a href="office-set.html"><img src="our/6.jpg" alt="" width="480" height="480"><span class="gx"><b>원격 PC 점검</b><span>찾아가지 않고 봐 드립니다</span><strong>7만 원부터</strong><em>자세히 보기 ›</em></span></a></li>
+      <li><a href="auto-set.html"><img src="our/7.jpg" alt="" width="480" height="480"><span class="gx"><b>발주 자동화</b><span>주문 나누기를 컴퓨터가</span><strong>13만 원부터</strong><em>자세히 보기 ›</em></span></a></li>
+      <li class="mk"><div><b>공동마켓</b><span>사고팔기, 일자리, 부동산, 가게 소개를 한곳에서</span><strong>곧 엽니다</strong></div></li>
+    </ul>
+  </div>
+</section>
+<section class="pg sj" data-no="2-2" style="--c:#832c1f;--cd:#832c1f;--b:#e4dcc8;--s:#fbf3e2" aria-label="사주팔자"><iframe data-src="saju/?long=1" title="사주팔자 보기와 결제"></iframe></section>
 <section class="pg" data-no="3" style="--c:#13722c;--cd:#0f5922;--b:#c0d9d1;--s:#f0f6f4" aria-label="3 / 9 상품 소개 1">
   <div class="in">
     <div class="wide">
@@ -976,7 +1010,7 @@ function show(k){
   i=Math.max(0,Math.min(n-1,k));
   wrap.style.transform='translateX('+(-100*i)+'%)';
   cnt.textContent=NAMES[i];document.querySelectorAll('.hd .goods a').forEach(function(a,k){a.classList.toggle('on',k===i);if(k===i){var g=a.parentNode;var r=a.getBoundingClientRect(),q=g.getBoundingClientRect();g.scrollLeft+=r.left-q.left-(q.width-r.width)/2}});cnt.parentNode.hidden=!NAMES[i];L.disabled=i===0;R.disabled=i===n-1;
-  pg[i].scrollTop=0;
+  pg[i].scrollTop=0;var fr=pg[i].querySelector('iframe[data-src]');if(fr){fr.src=fr.getAttribute('data-src');fr.removeAttribute('data-src')}
   try{history.replaceState(null,'','#p'+NOS[i])}catch(e){}
 }
 var deck=document.getElementById('deck');deck.addEventListener('scroll',function(){if(deck.scrollLeft)deck.scrollLeft=0});

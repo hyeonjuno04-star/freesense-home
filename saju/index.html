@@ -475,7 +475,7 @@ body.pgm .pillar{min-width:0}body.pgm .pillar .hanja:not([style]){font-size:50px
 body.pgm .oheng-name,body.pgm .oheng-count{font-size:21px;width:auto;min-width:24px}body.pgm .oheng-track{height:18px}
 body.pgm .ilgan-box{font-size:21px;line-height:1.75}body.pgm .ilgan-box .name{font-size:24px;line-height:1.45}
 body.pgm .taste details{border-color:var(--line)}body.pgm .taste summary{font-size:24px;pointer-events:none;color:var(--seal)}body.pgm .taste summary::after{display:none}body.pgm .taste .in{font-size:21px}
-body.pgm #pg27:not(.pg-off){display:block;font-size:20px;line-height:1.7}#pg27 h4{font-size:19px;margin:0 0 6px;color:var(--ink-soft)}#pg27 .t{font-size:29px;font-weight:700;color:var(--seal);margin:0 0 10px}#pg27 p{margin:0 0 12px}#pg27 .do{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}#pg27 small{font-size:16px;color:var(--ink-soft)}
+body.longm .wrap{padding-bottom:90px}body.longm .taste details[hidden]{display:none}body.longm .taste summary{font-size:22px;pointer-events:none;color:var(--seal)}body.longm .taste summary::after{display:none}body.longm .taste .in{font-size:19px}body.longm #pg27:not(:empty){border-top:1px solid var(--line);margin-top:24px;padding-top:24px}body.longm #pg27:not(:empty),body.pgm #pg27:not(.pg-off){display:block;font-size:20px;line-height:1.7}#pg27 h4{font-size:19px;margin:0 0 6px;color:var(--ink-soft)}#pg27 .t{font-size:29px;font-weight:700;color:var(--seal);margin:0 0 10px}#pg27 p{margin:0 0 12px}#pg27 .do{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}#pg27 small{font-size:16px;color:var(--ink-soft)}
 body.pgm #pgNav{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:12px 12px calc(12px + env(safe-area-inset-bottom));background:#fffaf0;border-top:1px solid var(--line);justify-content:center}
 #pgNav button{font-family:inherit;font-weight:700;border-radius:12px;font-size:23px;padding:17px 10px;cursor:pointer;margin:0;line-height:1.3}
 #pgPrev{flex:0 0 104px;background:#fff;border:2px solid var(--line);color:var(--ink)}#pgPrev:disabled{opacity:.35}
@@ -9555,7 +9555,7 @@ document.addEventListener('click',e=>{
     if(FREE){const bd=birth(),fr=k=>fetch(API+'free?c='+FREE+'&b='+encodeURIComponent(KIND[k]+bd.slice(1))).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;return j.o;});Promise.all([fr('basic'),fr('adv')]).then(([o1,o2])=>fetch(API+'check?o='+o2+'&d='+DEV).then(()=>{put('sj_adv',o2);put('sj_t_'+o1,bd);location.replace(location.pathname+'?o='+o1);})).catch(()=>{try{sessionStorage.removeItem('sj_free')}catch(e){}alert('무료 보기 기간이 끝났어요.');location.replace(location.pathname);});return;}
     if(!window.PayApp){alert('결제창을 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.');return;}
     const t=rnd(),b=birth();put('sj_t_'+t,b);put('sj_pend',t+'|'+Date.now());
-    PayApp.setDefault('userid','freesense');PayApp.setDefault('shopname','프리쎈스');PayApp.setTarget('_self');
+    PayApp.setDefault('userid','freesense');PayApp.setDefault('shopname','프리쎈스');PayApp.setTarget(window.top===window?'_self':'_top');
     PayApp.setParam({goodname:GOOD[kind],price:'5000',var1:t,var2:KIND[kind]+b.slice(1),smsuse:'y',checkretry:'y',skip_cstpage:'y',feedbackurl:API+'feedback',returnurl:location.origin+location.pathname+'?o='+t});
     (PayApp.call||PayApp.payrequest).call(PayApp);
   }
@@ -9610,6 +9610,7 @@ document.addEventListener('click',e=>{
 (function(){
   var $=function(i){return document.getElementById(i)},R=$('result'),card=R.querySelector('.result-card'),cur=0,N=8;
   var T=['내 만세력이에요','내가 타고난 기운','나는 이런 사람이에요','돈과 일','사랑과 건강','나이마다 흐름이 달라요','2027년, 나는','더 자세히 보시겠어요?'];
+  var LONG=new URLSearchParams(location.search).get('long')==='1';if(LONG)document.body.classList.add('longm');
   var free=function(){try{return !!(new URLSearchParams(location.search).get('c')||sessionStorage.getItem('sj_free'));}catch(e){return false;}};
   var inp=document.querySelector('.wrap .card:not(.result-card)');inp.classList.add('pg-in');
   $('pgDots').innerHTML=Array(N+1).join('<i></i>');
@@ -9639,6 +9640,7 @@ document.addEventListener('click',e=>{
   function off(){document.body.classList.remove('pgm');map().forEach(function(x){x[0].classList.remove('pg-off');});}
   $('calcBtn').addEventListener('click',function(){
     if(free()||$('b8msg').classList.contains('bad')||R.style.display!=='block'||typeof NAI==='undefined'||!NAI)return;
+    if(LONG){y27();card.querySelectorAll('.taste details').forEach(function(d,i){d.open=true;d.hidden=i===4&&!!$('pg27').innerHTML;});return;}
     y27();document.body.classList.add('pgm');show(0);setTimeout(function(){window.scrollTo(0,0);},60);
   });
   $('pgNext').addEventListener('click',function(){show(cur+1);});
