@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>인테리어 문의 자동 정리 | 프리쎈스 제작 샘플</title>
+<meta name="description" content="지역·평수·예산·공사 시기를 먼저 묻고, 사장님께 급한 문의부터 정리해 드리는 인테리어 가게용 보기 화면">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2316202E'/><text x='16' y='23' font-size='19' font-family='sans-serif' font-weight='700' fill='%23ffffff' text-anchor='middle'>F</text></svg>">
+<style>
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+body{margin:0;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:18px;color:#222;background:#f5f0f0;line-height:1.55;word-break:keep-all}
+button,input{font-family:inherit;font-size:18px;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #1b6fc2;outline-offset:2px}
+.fsbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:10px;padding:10px 16px;background:#16202E;color:#fff;font-size:15px}
+.fsbar b{background:#772827;padding:2px 10px;border-radius:20px;white-space:nowrap}
+.fsbar span{flex:1;min-width:0}
+.fsbar a{color:#fff;font-weight:700;white-space:nowrap;text-decoration:none;padding:6px 0}
+.top{max-width:1120px;margin:0 auto;padding:28px 16px 6px}
+.top h1{margin:0 0 6px;font-size:30px;line-height:1.3}
+.top p{margin:0;font-size:19px;color:#444}
+.two{max-width:1120px;margin:0 auto;padding:18px 16px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start}
+.pane{background:#fff;border:1px solid #d6bebe;border-radius:12px;overflow:hidden}
+.pane>h2{margin:0;padding:13px 18px;font-size:20px;background:#772827;color:#fff}
+.in{padding:18px}
+#boss{scroll-margin-top:104px}
+.nb{white-space:nowrap}
+.step{margin:0 0 4px;font-size:16px;color:#772827;font-weight:700}
+.q{margin:0 0 14px;font-size:23px;font-weight:800;line-height:1.35}
+.opts{display:grid;gap:10px}
+.opts button{min-height:54px;text-align:left;padding:10px 16px;background:#fff;border:2px solid #d6bebe;border-radius:10px;font-weight:700}
+.opts button:hover{background:#f5f0f0;border-color:#772827}
+.f{display:grid;gap:12px}
+.f label{display:grid;gap:4px;font-weight:700}
+.f input{width:100%;min-height:52px;padding:8px 14px;border:2px solid #d6bebe;border-radius:10px;background:#fff}
+.main{min-height:54px;border:0;border-radius:10px;background:#772827;color:#fff;font-weight:800;padding:10px 20px;width:100%}
+.back{margin-top:14px;border:0;background:none;padding:8px 0;color:#555;text-decoration:underline}
+.err{margin:0;color:#b3261e;font-weight:700}
+.sofar{margin:18px 0 0;padding:12px 0 0;border-top:1px solid #e6d8d8;font-size:16px;color:#555}
+.count{margin:0 0 12px;font-size:18px}
+.lead{border:1px solid #d6bebe;border-radius:10px;padding:14px 16px;margin-bottom:12px}
+.lead.new{border:2px solid #772827;background:#fdf9f9}
+.lead.done{opacity:.6}
+.lh{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.lh b{font-size:20px}
+.tag{border-radius:6px;padding:2px 10px;font-size:16px;font-weight:800;background:#e8e8e8;color:#333}
+.t0{background:#b3261e;color:#fff}.t1{background:#f3d9a4;color:#4a3200}
+.sum{margin:8px 0 0;font-size:18px}
+.sum small{font-size:16px;color:#555}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btns button{min-height:46px;padding:6px 14px;border:2px solid #772827;border-radius:9px;background:#fff;color:#772827;font-size:17px;font-weight:700}
+.reply{margin-top:10px;padding:12px 14px;background:#f5f0f0;border-radius:9px;font-size:17px;white-space:pre-line}
+.fsend{max-width:1120px;margin:8px auto 40px;padding:0 16px}
+.fsend div{background:#fff;border:1px solid #d6bebe;border-radius:12px;padding:22px}
+.fsend h2{margin:0 0 6px;font-size:23px}.fsend p{margin:0 0 14px}
+.go{display:inline-block;background:#772827;color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:9px;margin:4px 6px 0 0;border:2px solid #772827}
+.go.l{background:#fff;color:#772827}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}.top h1{font-size:26px}}
+</style></head>
+<body>
+<div class="fsbar"><b>제작 샘플</b><span>인테리어 가게용 · 여기 적은 내용은 저장되지 않습니다</span><a href="../index.html#p4">← 홈페이지로</a></div>
+<div class="top"><h1>현장에 계셔도 문의가 정리됩니다</h1>
+<p>손님이 네 가지를 고르면, 사장님 화면에 급한 문의부터 올라옵니다.</p></div>
+
+<main class="two">
+<section class="pane"><h2>손님 화면</h2><div class="in" id="ask" aria-live="polite"></div></section>
+<section class="pane" id="boss"><h2>사장님 화면</h2><div class="in"><p class="count" id="count" aria-live="polite"></p><div id="list"></div></div></section>
+</main>
+
+<section class="fsend"><div>
+<h2>사장님 가게 홈페이지에 붙여 드립니다</h2>
+<p>묻는 말과 고르는 칸은 가게에 맞게 바꿔 드립니다. <b>홈페이지에 붙이기 3만 원</b></p>
+<a class="go" href="https://pf.kakao.com/_mDcnX/chat" target="_blank" rel="noopener">카톡으로 물어보기</a><a class="go l" href="tel:01046825900">전화 010-4682-5900</a>
+</div></section>
+
+<script>
+var Q=[
+ {k:'area',q:'어느 지역인가요?',o:['인천 남동구','인천 다른 구','부천·시흥','그 밖의 지역']},
+ {k:'size',q:'몇 평인가요?',o:['10평대','20평대','30평대','40평 이상','잘 모르겠어요']},
+ {k:'cost',q:'생각하신 예산이 있나요?',o:['1천만 원 아래','1천만~3천만 원','3천만~5천만 원','5천만 원 넘게','아직 못 정했어요']},
+ {k:'when',q:'공사는 언제쯤 하고 싶으세요?',o:['한 달 안에','두세 달 안에','그 뒤에','아직 못 정했어요']}
+];
+var RANK={'한 달 안에':0,'두세 달 안에':1,'그 뒤에':2,'아직 못 정했어요':3};
+var TAG=['급함','곧 시작','여유 있음','시기 미정'];
+// 처음에 보이는 세 건은 보기로 넣은 문의
+var L=[
+ {name:'보기 손님 가',phone:'010-0000-0001',area:'인천 남동구',size:'30평대',cost:'3천만~5천만 원',when:'두세 달 안에',n:1},
+ {name:'보기 손님 나',phone:'010-0000-0002',area:'부천·시흥',size:'20평대',cost:'아직 못 정했어요',when:'아직 못 정했어요',n:2},
+ {name:'보기 손님 다',phone:'010-0000-0003',area:'인천 다른 구',size:'10평대',cost:'1천만~3천만 원',when:'한 달 안에',n:3}
+];
+var A={},step=0,ask=document.getElementById('ask');
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function btn(c,x,f){var b=el('button',c,x);b.type='button';b.onclick=f;return b}
+function unsure(v){return /못 정했|모르겠/.test(v)}
+function focusQ(){var h=ask.querySelector('.q');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
+function drawAsk(move){
+ ask.textContent='';
+ if(step<Q.length){
+  var s=Q[step],o=el('div','opts');
+  ask.append(el('p','step','질문 '+(step+1)+' / 5'),el('p','q',s.q));
+  s.o.forEach(function(v){o.append(btn('',v,function(){A[s.k]=v;step++;drawAsk(true)}))});
+  ask.append(o);
+ }else if(step===Q.length){
+  ask.append(el('p','step','질문 5 / 5'),el('p','q','어디로 연락드릴까요?'));
+  var f=el('form','f'),n=el('input'),p=el('input'),l1=el('label','','성함'),l2=el('label','','전화번호'),e=el('p','err');
+  f.noValidate=true;n.maxLength=20;n.value=A.name||'';p.maxLength=20;p.type='tel';p.placeholder='010-0000-0000';p.value=A.phone||'';e.hidden=true;e.setAttribute('role','alert');
+  l1.append(n);l2.append(p);
+  var b=el('button','main','문의 보내기');b.type='submit';
+  f.append(l1,l2,e,b);
+  f.onsubmit=function(ev){ev.preventDefault();A.name=n.value.trim();A.phone=p.value.trim();
+   var bad=!A.name?n:A.phone.replace(/\D/g,'').length<9?p:null;
+   if(bad){e.textContent=bad===n?'성함을 적어 주세요.':'전화번호를 다시 확인해 주세요.';e.hidden=false;bad.focus();return}
+   L.forEach(function(x){x.fresh=false});
+   L.push(Object.assign({n:L.length+1,fresh:true},A));step++;drawAsk(true);drawList();
+  };
+  ask.append(f);
+ }else{
+  ask.append(el('p','q','문의가 들어갔습니다.'),el('p','','사장님이 내용을 보고 연락드립니다.'));
+  ask.append(btn('main','사장님 화면에서 보기',function(){document.getElementById('boss').scrollIntoView({block:'start'})}));
+  ask.append(btn('back','처음부터 다시 해 보기',function(){A={};step=0;drawAsk(true)}));
+  if(move)focusQ();return;
+ }
+ if(step>0){
+  ask.append(btn('back','앞 질문으로',function(){step--;drawAsk(true)}));
+  ask.append(el('p','sofar','고르신 것: '+Q.slice(0,step).map(function(s){return A[s.k]}).join(' / ')));
+ }
+ if(move)focusQ();
+}
+function reply(x){
+ var t='안녕하세요, '+x.name+'님. 문의 주셔서 감사합니다.\n';
+ t+=x.area+(unsure(x.size)?'':' '+x.size)+' 공사로 보았습니다.\n';
+ if(unsure(x.size))t+='평수는 방문해서 재어 드리겠습니다.\n';
+ t+=unsure(x.cost)?'예산은 하고 싶은 공사를 들어 보고 같이 맞춰 보겠습니다.\n':'예산 '+x.cost+'에 맞춰 살펴보겠습니다.\n';
+ t+=RANK[x.when]===0?'한 달 안에 시작하고 싶으시니 먼저 연락드립니다. 이번 주에 방문하기 편한 날을 알려 주세요.':'방문하기 편한 날을 두 개쯤 알려 주시면 맞춰 보겠습니다.';
+ return t;
+}
+function drawList(){
+ var box=document.getElementById('list');box.textContent='';
+ var s=L.slice().sort(function(a,b){return (!!a.done-!!b.done)||(RANK[a.when]-RANK[b.when])||(b.n-a.n)});
+ var left=L.filter(function(x){return !x.done}),hot=left.filter(function(x){return RANK[x.when]===0}).length;
+ document.getElementById('count').textContent='연락할 문의 '+left.length+'건, 그중 급한 문의 '+hot+'건';
+ s.forEach(function(x){
+  var r=RANK[x.when],d=el('article','lead'+(x.fresh?' new':'')+(x.done?' done':'')),h=el('div','lh');
+  h.append(el('span','tag t'+r,TAG[r]),el('b','',x.name),el('span','',x.phone));
+  if(x.fresh)h.append(el('span','tag','방금 들어옴'));
+  var sm=el('p','sum');[x.area,unsure(x.size)?'평수 모름':x.size,unsure(x.cost)?'예산 미정':x.cost,r===3?'시기 미정':x.when].forEach(function(v,i){if(i)sm.append(' / ');sm.append(el('span','nb',v))});
+  d.append(h,sm);
+  var bs=el('div','btns'),rp=el('div','reply',reply(x));rp.hidden=!x.open;
+  var b1=btn('',x.open?'답장 접기':'답장 초안 보기',function(){x.open=!x.open;rp.hidden=!x.open;b1.textContent=x.open?'답장 접기':'답장 초안 보기';b1.setAttribute('aria-expanded',!!x.open)});
+  b1.setAttribute('aria-expanded',!!x.open);
+  bs.append(b1,btn('',x.done?'다시 연락할 문의로':'연락 끝',function(){x.done=!x.done;drawList()}));
+  d.append(bs,rp);box.append(d);
+ });
+}
+drawAsk();drawList();
+</script>
+</body></html>
